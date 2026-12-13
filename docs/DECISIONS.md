@@ -39,3 +39,14 @@ Kaggle would be used for datasets (re-uploads of classic tables are rich real li
 
 ## D-011 Personal cloud environment `datasetdna` (Phase 1, owner approved)
 Created through the environment approval prompt on 2026-12-13. It allows only these hosts: www.openml.org, api.openml.org, data.openml.org, docs.openml.org, openml.github.io, archive.ics.uci.edu, arxiv.org and zenodo.org, plus package registries. The Default environment is unchanged. This puts D-003 into effect.
+
+## D-012 Shape of the mutation contract (Phase 1, assistant proposal, open to owner change)
+- **Mutations do not choose columns.** The generator passes `column=...`. This keeps each mutation small and easy to test. The randomness inside a mutation covers only sampling, permutations, mappings and noise.
+- **`Step.params` hold only the keyword arguments, never cell values.** Recipes committed to `benchmark/manifests/` therefore contain no data. Value mappings live in `Transform.params`, in memory only.
+- **ID columns count as EXACT_COPY.** `add_id_column` alone is labelled EXACT_COPY, because the canonicalizer drops ID columns. In `compose`, EXACT_COPY is removed whenever any other label is present. This matches the golden B labels.
+- **Missing target values are refused.** `change_target` raises on a target with missing values, rather than inventing a policy for them.
+
+## D-013 OpenML downloads use Parquet from data.openml.org, without an API key (Phase 1, assistant)
+- The OpenML data description gives a `parquet_url` on data.openml.org, which is allowed. The ARFF link sits on bare openml.org, which is not.
+- OpenML's authentication docs say reading needs no account.
+- If a key turns out to be needed, the assistant asks the owner first.

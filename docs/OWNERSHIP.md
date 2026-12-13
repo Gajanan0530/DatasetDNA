@@ -13,7 +13,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 
 | Path | Owner | Phase | Status |
 |---|---|---|---|
-| `benchmark/mutations.py` | OWNER | 1 | not started |
+| `benchmark/mutations.py` | OWNER | 1 | contract + tests ready; owner implementing |
 | `datasetdna/canonical/types.py` | OWNER | 2 | not started |
 | `datasetdna/canonical/canonicalize.py` | OWNER | 2 | not started |
 | `datasetdna/fingerprint/hashing.py` | OWNER | 2 | not started |

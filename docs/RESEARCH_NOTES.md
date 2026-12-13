@@ -1,22 +1,49 @@
-# Research notes (Phase 0)
+# Research notes
 
 Rule for this file: a fact is listed only with the URL it was read from. Anything that could not be read is marked **not verified**. Nothing is filled in from memory.
 
-Read on 2026-12-13 from this cloud session. The session's network blocks arxiv.org, zenodo.org, openml.org, docs.openml.org, openml.github.io and archive.ics.uci.edu, so those sources are not verified yet.
+History:
+- **Pass 1 (Phase 0, 2026-12-13):** arxiv.org, zenodo.org, openml.org and archive.ics.uci.edu were blocked, so only the GitHub sources were read.
+- **Pass 2 (Phase 1, 2026-12-13):** run after the `datasetdna` environment allowed those hosts (D-011). Pages were read through a fetch helper.
 
-## SimClone (arXiv 2407.12802; replication package Zenodo 7613379)
-**Not verified.** arxiv.org and zenodo.org could not be reached. Open items:
-- Does the method return direction, or only clone / not clone?
-- Which features does it use?
-- Is Zenodo record 7613379 really its replication package, and under what license?
+## SimClone
+Sources: https://arxiv.org/abs/2407.12802 and https://arxiv.org/pdf/2407.12802
 
-Until the license is checked, the Phase 5 baseline is planned as a reimplementation from the paper, with no code reused.
+**What it is**
+- Title: "SimClone: Detecting Tabular Data Clones using Value Similarity".
+- Authors: Xu Yang, Gopi Krishnan Rajbahadur, Dayi Lin, Shaowei Wang and Zhen Ming (Jack) Jiang.
+- Submitted 24 Jun 2024.
 
-## TabSketchFM and LakeBench (arXiv 2407.01619)
-**Not verified.** arxiv.org could not be reached. Whether it is a feasible baseline (code, models and license) is still open. It is a stretch baseline anyway.
+**What it outputs**
+- The input is a pair of datasets. The output is a binary clone / not-clone result, plus a visualization of where the clone is.
+- **It gives no direction.** This confirms the positioning in our spec.
+
+**Method**
+- 14 value-similarity features from 6 metrics: Jaccard, TextRank, Simhash, Levenshtein, mean similarity and std-deviation similarity.
+- These are computed over row-to-row and column-to-column similarity matrices, reduced with Mean Top-K pooling (K = 10).
+- Supervised classifiers: random forest, XGBoost, CatBoost and LightGBM.
+- Trained on synthetic clone pairs injected into UCI datasets.
+- SHAP values are combined with the similarity matrices to locate the clone.
+
+**Replication package**
+- The paper cites https://zenodo.org/record/7613379. It is titled "SimClone Replication Package", license **CC BY 4.0**, DOI 10.5281/zenodo.7613379.
+- Files: `readme.md`, `data_process.py`, `visualization.py`, `feature_utils.py`, `train.py` and a large pickle of UCI tables.
+- Consequence:
+  - CC BY 4.0 allows reuse with attribution.
+  - The plan is still to reimplement from the paper (spec). We will cite the package and may compare against it.
+  - We will not load the pickle: it is a raw-data dump.
+
+The paper's own headline numbers are not copied here. They are the authors' claims, not our measurements.
+
+## TabSketchFM and LakeBench
+Source: https://arxiv.org/abs/2407.01619
+- Title: "TabSketchFM: Sketch-based Tabular Representation Learning for Data Discovery over Data Lakes" (Khatiwada et al.). v1 from 28 Jun 2024, revised Aug 2025.
+- Tasks: finding unionable, joinable and subset table pairs, and table search.
+- Code: https://github.com/ibm/tabsketchfm. LakeBench is cited as https://arxiv.org/abs/2307.04217.
+- **Not verified:** the code license. The GitHub API refused that repository from this session, and the paper states no license. It is a stretch baseline (Phase 5).
 
 ## PMLB duplicate datasets: issue 167
-Source: https://github.com/EpistasisLab/pmlb/issues/167 (read through a fetch helper).
+Source: https://github.com/EpistasisLab/pmlb/issues/167
 - State: open. Title "Duplicate datasets", opened October 2022.
 - Groups listed in the issue body, names exactly as written:
   - cmc, contraceptive
@@ -38,35 +65,36 @@ Source: https://github.com/EpistasisLab/pmlb/issues/167 (read through a fetch he
   - satimage, 294_satellite_image
   - 197_cpu_act, 227_cpu_small, 562_cpu_small, 573_cpu_act
   - poker, 1595_poker
-- The comments propose a `deprecated` metadata tag and an optional `license` tag. No new pairs were added in the comments.
-
-What this is used for:
-- In Phase 1, these groups share a family id, so a family never appears in two splits.
-- In Phase 6, they are the starting set for `real_families.yaml`.
-- "heart_statlog is a subset of cleve" is a ready-made real ROW_SUBSET case.
+- What this is used for:
+  - In Phase 1, these groups share a family id, so a family never appears in two splits.
+  - In Phase 6, they seed `real_families.yaml`.
 
 ## PMLB access
 Source: https://github.com/EpistasisLab/pmlb
-- Install with `pip install pmlb`, then `from pmlb import fetch_data`.
-- `fetch_data(name, return_X_y=..., local_cache_dir=...)` loads one dataset. `dataset_names`, `classification_dataset_names` and `regression_dataset_names` list them.
-- Data files are gzip-compressed and tab-separated, with a `target` column. They are stored with Git LFS.
+- Install with `pip install pmlb`, then call `fetch_data(name, return_X_y=..., local_cache_dir=...)`.
+- Data files are gzip-compressed and tab-separated, with a `target` column, stored with Git LFS.
 - The repository license is MIT.
-- **Not verified:** the license of each dataset, and the exact download host. Git LFS files may be served from a host this session blocks.
+- **Not verified:** the license of each dataset.
 
 ## OpenML access
-**Not verified.** docs.openml.org and openml.github.io could not be reached. Open items:
-- listing and download calls in the `openml` package,
-- whether reading needs an API key,
-- rate limits and terms of use,
-- which hosts serve the files.
+**API key**
+- https://docs.openml.org/concepts/authentication/ says datasets can be downloaded and inspected "without creating an account". A key is needed only to upload.
+- https://docs.openml.org/python/usage/ says a key is "required to access the server". The two pages conflict.
+- Plan: read without a key, and ask the owner before adding one (CLAUDE.md rule).
+
+**Rate limits:** none documented on the pages checked. **Not verified.** We will throttle anyway.
+
+**Terms:** https://docs.openml.org/intro/terms/
+- There is an honor code: credit and cite the authors.
+- Users get a non-exclusive license to use the content for their own research, subject to the uploader's licence.
+
+**File hosts:** https://www.openml.org/api/v1/json/data/31 (credit-g) gives:
+- `parquet_url` on **data.openml.org** (allowed in our environment),
+- the ARFF `url` on bare **openml.org** (not in our allowlist).
+
+Plan: download Parquet only. The licence field there reads "Public".
 
 ## UCI access
-Source: https://github.com/uci-ml-repo/ucimlrepo
-- Install with `pip install -U ucimlrepo`.
-- `fetch_ucirepo(id=...)` or `fetch_ucirepo(name=...)` loads a dataset, and `list_available_datasets()` lists them.
-- Each result has `.data.features`, `.data.targets`, `.metadata` and `.variables`.
-- The repository license is MIT.
-- **Not verified:** the API host it calls, and the license of each dataset. archive.ics.uci.edu could not be reached.
-
-## Follow-up
-Re-run these checks once the hosts are allowed (start of Phase 1, D-003).
+- https://archive.ics.uci.edu/dataset/45/heart+disease is licensed CC BY 4.0, DOI 10.24432/C52P4X.
+- **Not verified:** a site-wide default license. The license will be recorded per dataset.
+- `ucimlrepo` 0.0.7 (source read, not run): `ucimlrepo/fetch.py` calls https://archive.ics.uci.edu/api/dataset and https://archive.ics.uci.edu/api/datasets/list. Files come from https://archive.ics.uci.edu/static/public/... All of these are on one allowed host.

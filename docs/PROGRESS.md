@@ -2,6 +2,29 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
+
+**Status:** module loop for `benchmark/mutations.py` (OWNER) is at step 3: the owner implements.
+
+**Done so far (ASSISTANT)**
+- Network: the personal environment `datasetdna` was approved (D-011). Research pass 2 is in `docs/RESEARCH_NOTES.md`; most items are now verified.
+- `docs/contracts/mutations.md`: the contract.
+- Contract tests for `benchmark/mutations.py`:
+  - `tests/unit/test_mutations.py`
+  - `tests/property/test_mutations_props.py`
+  - They are skipped in `make test` and run strictly in `make test-owner`.
+- Shared test helpers: `tests/tables.py` (seeded mixed-type table) and `tests/conftest.py` (derandomized hypothesis profile).
+
+**Not yet run against any implementation.** If a test looks wrong to the owner, we discuss it. A test is never weakened just to pass.
+
+**Next (ASSISTANT, after or alongside the owner):**
+- `benchmark/base_tables.yaml` and its loader
+- `benchmark/generator.py`
+- `benchmark/split.py`
+- `benchmark/stats.py`
+- `benchmark/spot_check.py`
+- a temporary fake in `tests/fakes/` if the generator is built before `mutations.py` lands
+
 ## Phase 0: foundations and spec lock (2026-12-13), branch `Caesar/phase-0-foundations`
 
 **Status:** exit gate passed (CI green: https://github.com/Gajanan0530/DatasetDNA/actions/runs/49090998211). Owner checkpoint passed on 2026-12-13: taxonomy confirmed exactly as in the spec; hub list approved (Kaggle stays a stretch hub, see D-010); `docs/OWNERSHIP.md` approved.
@@ -31,8 +54,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 **Tests:** `make test` 35 passed, 0 failed; `make lint` clean (ruff, ruff format --check, mypy strict).
 
 **Open items**
-- Research sources on blocked hosts are not verified yet (`docs/RESEARCH_NOTES.md`).
-- The hosts will be requested at the start of Phase 1 (D-003).
+- Research sources on blocked hosts: resolved in Phase 1 (D-011, research pass 2).
 
 ## Explain-check log
 
