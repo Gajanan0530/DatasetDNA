@@ -516,7 +516,7 @@ def generate(
             rref = root_ref(table, cfg)
             root = materialize_root(rref, lambda _bid, t=table: load(t))  # type: ignore[misc]
         except Exception as exc:  # one bad table must not stop the build
-            report.skipped[table.id] = f"load failed: {type(exc).__name__}"
+            report.skipped[table.id] = f"load failed: {type(exc).__name__}: {str(exc)[:80]}"
             continue
         if len(root) < 2 * MIN_CHILD_ROWS or root.shape[1] < 2:
             report.skipped[table.id] = "too small after loading"

@@ -19,6 +19,7 @@ from benchmark.base_tables import (
     REGISTRY_PATH,
     Registry,
     ensure_cached,
+    has_parquet_footer,
     load_registry,
     save_registry,
 )
@@ -57,16 +58,20 @@ def fetch(
     tables = list(registry.tables)
     fetched_bytes = 0
     failures: dict[str, str] = {}
+    incomplete: list[str] = []  # downloaded as served, but not a complete Parquet file
     start = time.monotonic()
     for i in chosen:
         t = tables[i]
         try:
-            _, sha, size = ensure_cached(t, client, cache_dir)
+            path, sha, size = ensure_cached(t, client, cache_dir)
         except Exception as e:  # recorded, not hidden; the run continues
             failures[t.id] = f"{type(e).__name__}: {e}"
             log.warning("fetch failed", extra={"table": t.id, "error": str(e)})
             continue
         fetched_bytes += size
+        if not has_parquet_footer(path):
+            incomplete.append(t.id)
+            log.warning("incomplete parquet (no footer)", extra={"table": t.id})
         tables[i] = t.model_copy(update={"sha256": sha, "parquet_bytes": size})
     elapsed = time.monotonic() - start
 
@@ -75,6 +80,7 @@ def fetch(
         "n_requested": len(chosen),
         "n_ok": len(chosen) - len(failures),
         "failures": failures,
+        "incomplete_parquet": sorted(incomplete),
         "bytes_fetched": fetched_bytes,
         "bytes_planned_from_head": planned,
         "registry_bytes_total_known": updated.total_bytes(),

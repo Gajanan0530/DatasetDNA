@@ -28,7 +28,14 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - v1: 2,445 pair recipes (`results/benchmark_v1_stats.json`). Superseded by v2 because its false friends were too easy (D-022).
 - v2: see `results/benchmark_v2_stats.json` and the spot-check sheet `results/phase1_spot_check_v2.md`.
 
-**Waiting on the owner:** the 30-pair spot check of v2. This is the Phase 1 human checkpoint.
+**Human checkpoint passed (2026-12-13).** The owner checked all 30 pairs in `results/phase1_spot_check_v2.md`: steps, edge, labels and both column summaries. The owner reconciled every row and column count they could verify, and all 30 were ticked. Notes from the owner's review:
+- Pairs #16 (integer-coded category recoded), #14 (EXACT_COPY dropped inside a longer chain; relabel keeps 2 classes) and #8 and #17 (float64 output, noise inflating distinct counts) exercise earlier `mutations.py` review fixes, and they behave correctly.
+- #3: the owner expected 280 train rows and saw 281. The stored `test_frac` is exactly 0.4636, and 0.4636 x 522 = 241.9992. The contract's `floor` gives 241 test rows, so 281 train rows is correct.
+- #13: a false-friend missing count of 15 vs 16 is expected sampling variation.
+
+**Follow-up done:** `fetch` now also checks each file's Parquet footer and lists incomplete files in its summary (`incomplete_parquet`).
+
+**Exit gate:** benchmark built (v2) with a stats report, and the 30-pair spot check passed. The Phase 1 report has been sent. Waiting for "approved, start phase 2".
 
 ## Phase 0: foundations and spec lock (2026-12-13), branch `Caesar/phase-0-foundations`
 

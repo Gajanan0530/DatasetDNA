@@ -205,6 +205,21 @@ def cache_path(table: BaseTable, cache_dir: Path) -> Path:
     return cache_dir / table.hub / f"{table.hub_id}.parquet"
 
 
+def has_parquet_footer(path: Path) -> bool:
+    """A complete Parquet file starts and ends with the magic bytes b"PAR1".
+
+    A matching download size is not enough: OpenML serves two truncated files whose HEAD
+    size matches the truncated length (docs/NEGATIVE_RESULTS.md)."""
+    size = path.stat().st_size
+    if size < 8:
+        return False
+    with path.open("rb") as fh:
+        head = fh.read(4)
+        fh.seek(-4, 2)
+        tail = fh.read(4)
+    return head == b"PAR1" and tail == b"PAR1"
+
+
 def ensure_cached(table: BaseTable, client: HttpClient, cache_dir: Path) -> tuple[Path, str, int]:
     """Download the table's Parquet into the local cache if needed.
 

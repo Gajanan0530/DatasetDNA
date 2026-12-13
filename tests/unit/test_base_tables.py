@@ -14,6 +14,7 @@ from benchmark.base_tables import (
     assign_families,
     cache_path,
     ensure_cached,
+    has_parquet_footer,
     is_publishable,
     load_known_duplicates,
     load_registry,
@@ -291,3 +292,24 @@ def test_generic_collection_urls_do_not_merge_families() -> None:
 def test_local_duplicate_groups_are_loaded() -> None:
     groups = load_known_duplicates()
     assert any({"winequality", "whitewine", "redwine"} <= g for g in groups)
+
+
+def test_parquet_footer_check(tmp_path: Path) -> None:
+    good, cut, tiny = tmp_path / "g", tmp_path / "c", tmp_path / "t"
+    good.write_bytes(b"PAR1" + b"x" * 20 + b"PAR1")
+    cut.write_bytes(b"PAR1" + b"x" * 20)
+    tiny.write_bytes(b"PAR1")
+    assert has_parquet_footer(good)
+    assert not has_parquet_footer(cut)
+    assert not has_parquet_footer(tiny)
+
+
+def test_fetch_flags_incomplete_parquet(tmp_path: Path) -> None:
+    tables = [table(f"openml:{i}", f"t{i}", parquet_bytes=10) for i in (1, 2)]
+    op = FakeOpener()
+    op.bytes(tables[0].parquet_url, b"PAR1" + b"x" * 10 + b"PAR1")
+    op.bytes(tables[1].parquet_url, b"PAR1" + b"x" * 10)  # cut short, like albert/helena
+    reg = Registry(source="t", tables=tables)
+    _, summary = fetch(reg, fake_client(op), tmp_path)
+    assert summary["failures"] == {}
+    assert summary["incomplete_parquet"] == ["openml:2"]
