@@ -57,6 +57,17 @@ def test_owner_paths_are_python_files_in_known_packages() -> None:
 
 @pytest.mark.skipif(shutil.which("git") is None, reason="git not installed")
 def test_no_owner_file_committed_by_assistant() -> None:
+    shallow = subprocess.run(
+        ["git", "rev-parse", "--is-shallow-repository"],
+        cwd=ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if shallow.stdout.strip() == "true":
+        # In a shallow clone the oldest fetched commit seems to add every file, so authorship
+        # cannot be judged. CI fetches full history (fetch-depth: 0) to run this for real.
+        pytest.fail("shallow clone: fetch full history (git fetch --unshallow) to run this check")
     for p in sorted(owner_paths()):
         res = subprocess.run(
             ["git", "log", "--format=%ae", "--", p],
