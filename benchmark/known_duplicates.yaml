@@ -1,0 +1,33 @@
+# Known duplicate dataset groups. Names in one group are treated as ONE family, so a family
+# never lands in two benchmark splits (spec: no leakage).
+#
+# Source: https://github.com/EpistasisLab/pmlb/issues/167 (read 2026-12-13, see docs/RESEARCH_NOTES.md).
+# Names are copied exactly as written in the issue. Matching uses a normalized form
+# (lowercase, letters and digits only, a leading "<digits>_" OpenML id prefix removed).
+# Note: the issue describes heart_statlog as a subset of cleve, so it is in cleve's group.
+source: https://github.com/EpistasisLab/pmlb/issues/167
+groups:
+  - [cmc, contraceptive]
+  - [195_auto_price, 207_autoPrice, auto]
+  - [glass, prnn_fglass]
+  - [heart_c, cleve, cleveland_nominal, cleveland, heart_statlog]
+  - [heart_h, hungarian]
+  - [colic, horse_colic]
+  - [vote, house_votes_84]
+  - [breast_cancer_wisconsin, wdbc]
+  - [australian, buggyCrx, credit_a, crx]
+  - [breast_w, breast]
+  - [diabetes, pima]
+  - [credit_g, german]
+  - [solar_flare_2, flare]
+  - [car, car_evaluation]
+  - [chess, kr_vs_kp]
+  - [satimage, 294_satellite_image]
+  - [197_cpu_act, 227_cpu_small, 562_cpu_small, 573_cpu_act]
+  - [poker, 1595_poker]
+
+# Groups added by this project after inspecting the first registry build (D-019).
+# OpenML 287 "wine_quality" is the red and white Vinho Verde wine tables stacked, so
+# the separate red and white tables are row subsets of it: one family.
+local_groups:
+  - [wine_quality, wine-quality-white, wine-quality-red, white_wine, red_wine]

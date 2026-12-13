@@ -70,3 +70,14 @@ Rounding can push a value outside a small integer type: `int8` 125 rounded to 10
 
 ## D-017 Editor settings committed (Phase 1, owner asked)
 `.vscode/settings.json` makes VS Code format Python with the Ruff extension, using the project's 100-character limit from `pyproject.toml`, and keep the final newline. `.editorconfig` sets the same basics for other editors. Reason: the owner's editor was wrapping lines at 88 characters and stripping the final newline on save, so ruff lint kept failing after it had been fixed.
+
+## D-018 Which licences count as publishable (Phase 1, assistant; owner may object)
+Each base table has a `publishable` flag. It says whether its derived artifacts (salted hashes, sketches) may go into a public release. The flag is true only for CC0, public domain and CC BY licences, in any spelling: "CC 0: Public Domain", "CC0: Public Domain" and "CC BY 4.0" all count. Everything else is false, including OpenML's generic "Public", "NA", GPL and non-commercial terms. Reason: the spec says unclear licences default to not publishable. "Public" on OpenML is the upload visibility, not a licence. Building and evaluating locally is unaffected; the flag only gates a public release.
+
+## D-019 Family grouping rules after the first registry build (Phase 1, assistant; owner may object)
+The first build grouped tables into families by the same name, the same source URL, or a known-duplicate group. Inspection of the multi-table families found two bugs and one gap:
+- The URL normalizer dropped the query string, so different KEEL datasets (`?cod=105`, `?cod=72`) and OpenML search links (`?id=541`, `?id=42737`) looked identical. The query string is now kept.
+- Pages that list many datasets (OpenML search, the ChaLearn AutoML portal, the AnalCatData collection, Torgo's regression list) linked unrelated tables, such as nine AutoML challenge datasets. These pages no longer link tables (`GENERIC_SOURCE_URL_PREFIXES`).
+- `white_wine`, `red_wine` and `wine_quality` were in different families, although the red and white tables are row subsets of `wine_quality`. They are now one family via a local known-duplicate group.
+
+Kept on purpose: `kc1` with `kc2` and `pendigits` with `optdigits` share a specific source URL in OpenML's metadata. They may be different data. Merging too much only makes a split group bigger. It cannot leak a family across splits, so these stay merged. The rule for families is: when unsure, merge.
