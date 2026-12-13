@@ -32,6 +32,13 @@ def tables(draw: st.DrawFn, min_rows: int = 2, max_rows: int = 40) -> pd.DataFra
             max_size=n,
         )
     )
+    # Column "f" always has at least one real number. An all-missing column is a
+    # separate, deliberate case (contract v1.2: value mutations raise ValueError on it),
+    # covered by tests/unit/test_mutations.py::test_all_missing_numeric_column_raises.
+    if all(v is None for v in floats):
+        floats[draw(st.integers(0, n - 1))] = draw(
+            st.floats(-1e6, 1e6, allow_nan=False, allow_infinity=False)
+        )
     strs = draw(st.lists(st.one_of(st.none(), st.sampled_from(ALPHABET)), min_size=n, max_size=n))
     target = draw(st.lists(st.integers(0, 3), min_size=n, max_size=n))
     return pd.DataFrame(
