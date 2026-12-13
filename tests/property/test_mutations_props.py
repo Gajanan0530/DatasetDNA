@@ -177,15 +177,17 @@ def test_compose_is_deterministic_and_traces_rows(df: pd.DataFrame, seed: int) -
     steps = [
         (m.sample_rows, {"frac": 0.5}),
         (m.drop_columns, {"columns": ["s"]}),
-        (m.round_numeric, {"column": "f", "step": 10.0}),
+        # Round "i" (never missing), not "f": after sampling, "f" can be all-missing,
+        # which round_numeric rightly refuses (contract v1.2).
+        (m.round_numeric, {"column": "i", "step": 10.0}),
         (m.shuffle, {}),
     ]
     a = m.compose(df, gen(seed), steps)
     b = m.compose(df, gen(seed), steps)
     pd.testing.assert_frame_equal(a.child, b.child)
     np.testing.assert_array_equal(a.row_map, b.row_map)
-    # untouched columns trace back to the original rows
-    for col in ["i", "t"]:
+    # untouched columns trace back to the original rows (NaN in "f" compares equal)
+    for col in ["f", "t"]:
         expected = df[col].iloc[a.row_map].reset_index(drop=True)
         pd.testing.assert_series_equal(a.child[col], expected, check_names=False)
     assert a.labels == frozenset(
