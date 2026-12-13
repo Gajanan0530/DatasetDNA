@@ -56,3 +56,9 @@ def test_untracked_code_counts_as_dirty(tmp_path: Path) -> None:
     assert git_state(tmp_path)["git_dirty"] is False  # outputs do not count
     (tmp_path / "script.py").write_text("print(1)")
     assert git_state(tmp_path)["git_dirty"] is True  # uncommitted code does
+
+
+def test_explicit_provenance_is_used(tmp_path: Path) -> None:
+    prov = {"git_sha": "abc", "git_dirty": False, "seed": 1, "created_utc": "t"}
+    path = write_result("p", {"x": 1}, results_dir=tmp_path, provenance=prov)
+    assert json.loads(path.read_text())["provenance"] == prov

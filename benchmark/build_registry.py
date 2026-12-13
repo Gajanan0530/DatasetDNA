@@ -26,7 +26,7 @@ from benchmark.base_tables import (
 from benchmark.openml_source import HttpClient, describe, list_qualities, study_data_ids
 from datasetdna.config import Settings, load_settings
 from datasetdna.logging import configure_logging, get_logger
-from datasetdna.results import write_result
+from datasetdna.results import stamp, write_result
 
 log = get_logger("benchmark.build_registry")
 
@@ -128,9 +128,10 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = load_settings()
     configure_logging(settings.log_level)
+    provenance = stamp(settings.seed)  # before any file is written
     registry, summary = build(HttpClient(), DEFAULT_SUITES, settings, with_sizes=not args.no_sizes)
     save_registry(registry, args.out)
-    path = write_result("phase1_registry_summary", summary)
+    path = write_result("phase1_registry_summary", summary, provenance=provenance)
     print(f"wrote {args.out} ({summary['n_kept']} tables) and {path}")
     return 0
 

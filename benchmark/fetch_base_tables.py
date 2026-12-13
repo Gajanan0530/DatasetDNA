@@ -25,7 +25,7 @@ from benchmark.base_tables import (
 from benchmark.openml_source import HttpClient
 from datasetdna.config import load_settings
 from datasetdna.logging import configure_logging, get_logger
-from datasetdna.results import write_result
+from datasetdna.results import stamp, write_result
 
 log = get_logger("benchmark.fetch_base_tables")
 BUDGET_BYTES = 1_000_000_000  # 1 GB: above this, the owner must approve (CLAUDE.md)
@@ -93,6 +93,7 @@ def main(argv: list[str] | None = None) -> int:
 
     settings = load_settings()
     configure_logging(settings.log_level)
+    provenance = stamp(settings.seed)  # before any file is written
     registry = load_registry(args.registry)
     updated, summary = fetch(
         registry,
@@ -103,7 +104,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     save_registry(updated, args.registry)
     label = f"sample{args.limit}" if args.limit else "all"
-    path = write_result(f"phase1_fetch_{label}", summary)
+    path = write_result(f"phase1_fetch_{label}", summary, provenance=provenance)
     print(f"fetched {summary['n_ok']}/{summary['n_requested']}; wrote {path}")
     return 0 if not summary["failures"] else 1
 

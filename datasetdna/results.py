@@ -45,14 +45,23 @@ def stamp(seed: int | None = None) -> dict[str, Any]:
 
 
 def write_result(
-    name: str, payload: dict[str, Any], *, seed: int | None = None, results_dir: Path | None = None
+    name: str,
+    payload: dict[str, Any],
+    *,
+    seed: int | None = None,
+    results_dir: Path | None = None,
+    provenance: dict[str, Any] | None = None,
 ) -> Path:
-    """Write ``results/<name>.json`` with a provenance stamp. Returns the path written."""
+    """Write ``results/<name>.json`` with a provenance stamp. Returns the path written.
+
+    Pass ``provenance=stamp()`` taken at the START of a run when the run writes other
+    files first, so the stamp describes the code that ran, not the run's own outputs.
+    """
     if not name or "/" in name or "\\" in name or name.startswith("."):
         raise ValueError(f"invalid result name: {name!r}")
     out_dir = results_dir or load_settings().results_dir
     out_dir.mkdir(parents=True, exist_ok=True)
     path = out_dir / f"{name}.json"
-    body = {"provenance": stamp(seed), "result": payload}
+    body = {"provenance": provenance or stamp(seed), "result": payload}
     path.write_text(json.dumps(body, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     return path
