@@ -1,0 +1,13 @@
+{
+  "data_set_description": {
+    "id": "37",
+    "name": "diabetes",
+    "version": "1",
+    "status": "active",
+    "licence": "Public",
+    "upload_date": "2014-04-06T23:22:13",
+    "original_data_url": "https://archive.ics.uci.edu/ml/datasets/pima+indians+diabetes",
+    "default_target_attribute": "class",
+    "parquet_url": "https://data.openml.org/datasets/0000/0037/dataset_37.pq"
+  }
+}

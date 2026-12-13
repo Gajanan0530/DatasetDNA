@@ -2,6 +2,41 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
+
+**Status:** the `benchmark/mutations.py` (OWNER) module loop is closed on 2026-12-13. The owner wrote it in commits 4986b5b, 544cf8a and 22121b7. Contract v1.3. 225 of 225 contract tests pass, and CI is green (https://github.com/Gajanan0530/DatasetDNA/actions/runs/49111477974). The three review rounds produced 10 findings, then 2, then 0. Explain check: pass. The owner also found two bugs in the assistant's property tests (all-missing `f` from the strategy; sampling before rounding); both were fixed in the tests.
+
+**Done so far (ASSISTANT)**
+- Network: the personal environment `datasetdna` was approved (D-011). Research pass 2 is in `docs/RESEARCH_NOTES.md`; most items are now verified.
+- `docs/contracts/mutations.md`: the contract.
+- Contract tests for `benchmark/mutations.py`:
+  - `tests/unit/test_mutations.py`
+  - `tests/property/test_mutations_props.py`
+  - They are skipped in `make test` and run strictly in `make test-owner`.
+- Shared test helpers: `tests/tables.py` (seeded mixed-type table) and `tests/conftest.py` (derandomized hypothesis profile).
+
+**Base tables (ASSISTANT)**
+- Registry: 165 OpenML tables from 4 suites, 151 families, 28 publishable (`results/phase1_registry_summary.json`; D-018, D-019).
+- Download: 165 of 165 files, 1,031,157,768 bytes, approved by the owner over the 1 GB limit (D-020; `results/phase1_fetch_all.json`). Two files are truncated on OpenML's server (`docs/NEGATIVE_RESULTS.md`).
+
+**Benchmark (ASSISTANT)**
+- Code:
+  - `benchmark/recipes.py`, `benchmark/generate.py`
+  - `benchmark/split.py`, `benchmark/manifest.py`
+  - `benchmark/build_benchmark.py`, `benchmark/spot_check.py`
+  - Tests use in-memory tables only. Design: D-021.
+- v1: 2,445 pair recipes (`results/benchmark_v1_stats.json`). Superseded by v2 because its false friends were too easy (D-022).
+- v2: see `results/benchmark_v2_stats.json` and the spot-check sheet `results/phase1_spot_check_v2.md`.
+
+**Human checkpoint passed (2026-12-13).** The owner checked all 30 pairs in `results/phase1_spot_check_v2.md`: steps, edge, labels and both column summaries. The owner reconciled every row and column count they could verify, and all 30 were ticked. Notes from the owner's review:
+- Pairs #16 (integer-coded category recoded), #14 (EXACT_COPY dropped inside a longer chain; relabel keeps 2 classes) and #8 and #17 (float64 output, noise inflating distinct counts) exercise earlier `mutations.py` review fixes, and they behave correctly.
+- #3: the owner expected 280 train rows and saw 281. The stored `test_frac` is exactly 0.4636, and 0.4636 x 522 = 241.9992. The contract's `floor` gives 241 test rows, so 281 train rows is correct.
+- #13: a false-friend missing count of 15 vs 16 is expected sampling variation.
+
+**Follow-up done:** `fetch` now also checks each file's Parquet footer and lists incomplete files in its summary (`incomplete_parquet`).
+
+**Exit gate:** benchmark built (v2) with a stats report, and the 30-pair spot check passed. The Phase 1 report has been sent. Waiting for "approved, start phase 2".
+
 ## Phase 0: foundations and spec lock (2026-12-13), branch `Caesar/phase-0-foundations`
 
 **Status:** exit gate passed (CI green: https://github.com/Gajanan0530/DatasetDNA/actions/runs/49090998211). Owner checkpoint passed on 2026-12-13: taxonomy confirmed exactly as in the spec; hub list approved (Kaggle stays a stretch hub, see D-010); `docs/OWNERSHIP.md` approved.
@@ -31,11 +66,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 **Tests:** `make test` 35 passed, 0 failed; `make lint` clean (ruff, ruff format --check, mypy strict).
 
 **Open items**
-- Research sources on blocked hosts are not verified yet (`docs/RESEARCH_NOTES.md`).
-- The hosts will be requested at the start of Phase 1 (D-003).
+- Research sources on blocked hosts: resolved in Phase 1 (D-011, research pass 2).
 
 ## Explain-check log
 
 | Module | Date | Result |
 |---|---|---|
-| (none yet) | | |
+| `benchmark/mutations.py` | 2026-12-13 | pass. Q1 (row-map chaining): pass. Q2 (recode under row shuffle): pass with a note: the answer opened with "yes" but correctly concluded that the mapping is not stable, because `unique()` follows first-appearance order. Q3 (proving no invented rows): pass. |

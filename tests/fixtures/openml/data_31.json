@@ -1,0 +1,13 @@
+{
+  "data_set_description": {
+    "id": "31",
+    "name": "credit-g",
+    "version": "1",
+    "status": "active",
+    "licence": "Public",
+    "upload_date": "2014-04-06T23:21:47",
+    "original_data_url": "https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)",
+    "default_target_attribute": "class",
+    "parquet_url": "https://data.openml.org/datasets/0000/0031/dataset_31.pq"
+  }
+}

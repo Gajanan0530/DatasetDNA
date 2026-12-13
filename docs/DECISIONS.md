@@ -39,3 +39,69 @@ Kaggle would be used for datasets (re-uploads of classic tables are rich real li
 
 ## D-011 Personal cloud environment `datasetdna` (Phase 1, owner approved)
 Created through the environment approval prompt on 2026-12-13. It allows only these hosts: www.openml.org, api.openml.org, data.openml.org, docs.openml.org, openml.github.io, archive.ics.uci.edu, arxiv.org and zenodo.org, plus package registries. The Default environment is unchanged. This puts D-003 into effect.
+
+## D-012 Shape of the mutation contract (Phase 1, assistant proposal, open to owner change)
+- **Mutations do not choose columns.** The generator passes `column=...`. This keeps each mutation small and easy to test. The randomness inside a mutation covers only sampling, permutations, mappings and noise.
+- **`Step.params` hold only the keyword arguments, never cell values.** Recipes committed to `benchmark/manifests/` therefore contain no data. Value mappings live in `Transform.params`, in memory only.
+- **ID columns count as EXACT_COPY.** `add_id_column` alone is labelled EXACT_COPY, because the canonicalizer drops ID columns. In `compose`, EXACT_COPY is removed whenever any other label is present. This matches the golden B labels.
+- **Missing target values are refused.** `change_target` raises on a target with missing values, rather than inventing a policy for them.
+
+## D-013 OpenML downloads use Parquet from data.openml.org, without an API key (Phase 1, assistant)
+- The OpenML data description gives a `parquet_url` on data.openml.org, which is allowed. The ARFF link sits on bare openml.org, which is not.
+- OpenML's authentication docs say reading needs no account.
+- If a key turns out to be needed, the assistant asks the owner first.
+
+## D-014 `recode_categories` must produce new names (Phase 1, assistant clarification; owner may object)
+The owner's first implementation shuffled the existing category names among themselves. That fit the v1 contract wording, which was ambiguous. The test already required new names. The contract now says so explicitly. Reason: a permutation can leave some or all categories unchanged, which would make the RECODE label false in the ground truth.
+
+## D-015 Mutation contract v1.2 (Phase 1, owner agreed in chat 2026-12-13)
+These came out of review round 1 of `benchmark/mutations.py`:
+- `change_target` relabel must produce new class names. A shuffle left the target unchanged for 91 of 200 seeds in a 2-class check, run during the review and not committed under `results/`.
+- `bin_numeric` refuses a constant column.
+- Every value mutation refuses a column with no non-missing values.
+
+These are clarifications of what the contract already implied, with tests added:
+- Categorical mutations refuse only float columns; integer columns are valid categories.
+- Decimal rounding gives clean d-decimal numbers.
+- `Int64` input keeps its dtype under `round_numeric`.
+
+## D-016 `round_numeric` widens small integer types (Phase 1, owner decision 2026-12-13)
+Rounding can push a value outside a small integer type: `int8` 125 rounded to 10 gives 130. In review round 2, `int8` and `Int8` crashed with unclear errors. The owner chose to widen the column to `int64` (or `Int64` when nullable) when the values no longer fit, rather than refuse. Reason: OpenML Parquet files may use small integer types, and the generator should not crash on them.
+
+## D-017 Editor settings committed (Phase 1, owner asked)
+`.vscode/settings.json` makes VS Code format Python with the Ruff extension, using the project's 100-character limit from `pyproject.toml`, and keep the final newline. `.editorconfig` sets the same basics for other editors. Reason: the owner's editor was wrapping lines at 88 characters and stripping the final newline on save, so ruff lint kept failing after it had been fixed.
+
+## D-018 Which licences count as publishable (Phase 1, assistant; owner may object)
+Each base table has a `publishable` flag. It says whether its derived artifacts (salted hashes, sketches) may go into a public release. The flag is true only for CC0, public domain and CC BY licences, in any spelling: "CC 0: Public Domain", "CC0: Public Domain" and "CC BY 4.0" all count. Everything else is false, including OpenML's generic "Public", "NA", GPL and non-commercial terms. Reason: the spec says unclear licences default to not publishable. "Public" on OpenML is the upload visibility, not a licence. Building and evaluating locally is unaffected; the flag only gates a public release.
+
+## D-019 Family grouping rules after the first registry build (Phase 1, assistant; owner may object)
+The first build grouped tables into families by the same name, the same source URL, or a known-duplicate group. Inspection of the multi-table families found two bugs and one gap:
+- The URL normalizer dropped the query string, so different KEEL datasets (`?cod=105`, `?cod=72`) and OpenML search links (`?id=541`, `?id=42737`) looked identical. The query string is now kept.
+- Pages that list many datasets (OpenML search, the ChaLearn AutoML portal, the AnalCatData collection, Torgo's regression list) linked unrelated tables, such as nine AutoML challenge datasets. These pages no longer link tables (`GENERIC_SOURCE_URL_PREFIXES`).
+- `white_wine`, `red_wine` and `wine_quality` were in different families, although the red and white tables are row subsets of `wine_quality`. They are now one family via a local known-duplicate group.
+
+Kept on purpose: `kc1` with `kc2` and `pendigits` with `optdigits` share a specific source URL in OpenML's metadata. They may be different data. Merging too much only makes a split group bigger. It cannot leak a family across splits, so these stay merged. The rule for families is: when unsure, merge.
+
+## D-020 Full base-table download approved over the 1 GB limit (Phase 1, owner approval 2026-12-13)
+The registry's HEAD-measured Parquet total is 1,031,157,768 bytes for 165 tables (`results/phase1_registry_summary.json`). That is over the 1 GB limit, so the assistant asked the owner first. The owner chose to keep Yolanda (`openml:42705`, the largest file) and approved the full download. The files go to the gitignored cache `data/cache/openml/` (D-004) and are never committed. The fetch runs with `--allow-over-budget`.
+
+## D-021 Pair generator design for benchmark v1 and v2 (Phase 1, assistant; owner may object)
+- **Recipes, not data.** A manifest line names a base table, mutation steps and seeds. `benchmark/recipes.py` replays it through the owner's `benchmark/mutations.py`. Each manifest also stores a digest of every rebuilt table (`table_digests.json`, from v2), so a later change to the mutation code shows up as a mismatch instead of silently changing the benchmark.
+- **Root size cap.** A base table with more than 20,000 rows is sampled once to 20,000 rows (a root step with no label). The sample is the family root, so both sides of every pair share it. Reason: keep generation and later fingerprinting fast. Larger-scale tests come in Phase 3.
+- **Pairs per base table:** 6 parent_child, 1 grandparent triple (root, middle, grandchild: two parent_child pairs plus one grandparent pair), 2 sibling, 1 merge, 1 false_friend and 2 unrelated. Mutation chains have 1, 2 or 3 steps (weights 0.5, 0.35, 0.15). 8% of parent_child pairs are exact copies (row and column shuffle only).
+- **A grandparent pair has edge PARENT_OF** and kind "grandparent". At pair level, ancestry counts as PARENT_OF. Phase 5's transitive reduction keeps only the direct edges.
+- **Merge pairs.** One part of a row split is the parent; the concatenation of both parts is the child. Label MERGE.
+- **Unrelated pairs** pair two different families in the same split, so they never cross splits.
+- **Splits.** Families are ordered by a salted stable hash (salt `split-v1`), then filled into train, val and test until each holds 70%, 15% and 15% of base tables. This is decided per family before any pair is built. `write_manifest` refuses a family in two splits, and refuses to write into an existing manifest folder.
+- **Spot check** draws 30 pairs from train and val only, 5 per kind. It shows column names, dtypes, missing counts and distinct counts, never cell values.
+
+## D-022 Benchmark v2 supersedes v1: realistic false friends (Phase 1, assistant; owner may object)
+The assistant's own read of the v1 spot-check sheet (`results/phase1_spot_check_v1.md`, pair 1) showed that v1 false friends were easy to tell apart from the real table:
+- Values were drawn from a normal curve, so skewed or bounded columns changed shape.
+- The decimal check did not handle float32 storage, so a 3-decimal column became a 6-decimal one (1,000 vs about 19,800 distinct values in that pair).
+
+A model could separate these pairs by distinct counts alone, which would overstate how well it handles hard negatives. v2 adds method `quantile-v2`:
+- Columns with at most 50 distinct values keep their observed frequencies.
+- Other numeric columns are drawn through their empirical quantile function and rounded to their usual decimals, with a float32-tolerant check.
+
+v1 stays committed and replays exactly, because recipes without a method field use `normal-v1`. v1 is superseded and will not be used for training or evaluation. Nothing was trained or tuned on v1, and its test split was never read. v2 uses the same split salt, so its test families are the same.

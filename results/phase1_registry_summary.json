@@ -1,0 +1,44 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-13T13:20:20+00:00",
+    "git_dirty": false,
+    "git_sha": "0645fe235af1dcb3bcddfc7398adb8cfe17472eb",
+    "seed": 20260101
+  },
+  "result": {
+    "excluded": {
+      "inactive_or_no_parquet_or_no_qualities": 2,
+      "outside_size_caps": 12
+    },
+    "http_requests": 350,
+    "licences": {
+      "CC 0: Public Domain": 2,
+      "CC BY": 1,
+      "CC BY 4.0": 18,
+      "CC0": 3,
+      "CC0 Public Domain": 1,
+      "CC0: Public Domain": 2,
+      "GPL (>= 2)": 1,
+      "GPL-1": 1,
+      "NA": 1,
+      "Non-commercial scholarly and teaching purposes.": 1,
+      "Public": 129,
+      "public": 4,
+      "public domain": 1
+    },
+    "n_candidates": 179,
+    "n_families": 151,
+    "n_kept": 165,
+    "n_multi_table_families": 9,
+    "n_publishable": 28,
+    "n_rows_total": 7943838,
+    "parquet_bytes_total": 1031157768,
+    "parquet_bytes_unknown": 0,
+    "suites": {
+      "269": "amlb-regression",
+      "271": "amlb-classification-all",
+      "353": "OpenML-CTR23",
+      "99": "OpenML-CC18"
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "data": {
+    "dataset": [
+      {
+        "did": 31,
+        "name": "credit-g",
+        "version": 1,
+        "status": "active",
+        "format": "ARFF",
+        "md5_checksum": "",
+        "file_id": 31,
+        "quality": [
+          {
+            "name": "NumberOfClasses",
+            "value": "2.0"
+          },
+          {
+            "name": "NumberOfFeatures",
+            "value": "21.0"
+          },
+          {
+            "name": "NumberOfInstances",
+            "value": "1000.0"
+          },
+          {
+            "name": "NumberOfMissingValues",
+            "value": "0.0"
+          }
+        ]
+      },
+      {
+        "did": 37,
+        "name": "diabetes",
+        "version": 1,
+        "status": "active",
+        "format": "ARFF",
+        "md5_checksum": "",
+        "file_id": 37,
+        "quality": [
+          {
+            "name": "NumberOfClasses",
+            "value": "2.0"
+          },
+          {
+            "name": "NumberOfFeatures",
+            "value": "9.0"
+          },
+          {
+            "name": "NumberOfInstances",
+            "value": "768.0"
+          },
+          {
+            "name": "NumberOfMissingValues",
+            "value": "0.0"
+          }
+        ]
+      }
+    ]
+  }
+}

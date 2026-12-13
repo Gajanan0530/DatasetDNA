@@ -13,7 +13,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 
 | Path | Owner | Phase | Status |
 |---|---|---|---|
-| `benchmark/mutations.py` | OWNER | 1 | not started |
+| `benchmark/mutations.py` | OWNER | 1 | done: written by owner (4986b5b, 544cf8a, 22121b7); review closed after round 3; explain check pass |
 | `datasetdna/canonical/types.py` | OWNER | 2 | not started |
 | `datasetdna/canonical/canonicalize.py` | OWNER | 2 | not started |
 | `datasetdna/fingerprint/hashing.py` | OWNER | 2 | not started |
@@ -36,7 +36,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 
 Everything not listed above, including:
 
-- Scaffold and tooling: `pyproject.toml`, `uv.lock`, `Makefile`, `.pre-commit-config.yaml`, `.github/`, `.gitignore`, `configs/`.
+- Scaffold and tooling: `pyproject.toml`, `uv.lock`, `Makefile`, `.pre-commit-config.yaml`, `.github/`, `.gitignore`, `.editorconfig`, `.vscode/`, `configs/`.
 - Every package `__init__.py` (created empty in Phase 0; they never re-export OWNER code without the owner's say-so). Decision D-006.
 - `datasetdna/config.py`, `datasetdna/logging.py`, `datasetdna/cli.py`.
 - Later phases: `datasetdna/collectors/`, `datasetdna/index/store.py`, `benchmark/generator.py`, `benchmark/real_families.py`, `eval/run_eval.py`, `eval/baselines/`, experiment and plotting scripts, `datasetdna/api/`, `web/`.
