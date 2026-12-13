@@ -30,7 +30,6 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-
 # ---------------------------------------------------------------------------
 # Types
 # ---------------------------------------------------------------------------
@@ -134,6 +133,18 @@ def _require_min_rows(df: pd.DataFrame, minimum: int) -> None:
 def _require_some_non_missing(values: np.ndarray, column: str) -> None:
     if np.isnan(values).all():
         raise ValueError(f"column {column!r} has no non-missing values")
+
+
+def _integer_dtype_range(dtype: Any) -> tuple[int, int]:
+    """The (min, max) an integer dtype can hold, nullable or not.
+
+    Pandas' nullable integer dtypes (``Int8``, ``UInt8``, ...) expose the
+    underlying numpy dtype via ``.numpy_dtype``; a plain numpy dtype
+    (``int8``, ...) is already what ``np.iinfo`` wants directly.
+    """
+    numpy_dtype = dtype.numpy_dtype if pd.api.types.is_extension_array_dtype(dtype) else dtype
+    info = np.iinfo(numpy_dtype)
+    return int(info.min), int(info.max)
 
 
 def _identity_col_map(df: pd.DataFrame) -> dict[str, ColumnLineage]:
@@ -345,15 +356,26 @@ def round_numeric(
     out: np.ndarray | pd.Series
     if is_int_input and is_whole_step:
         # Build the values first, as plain int64 (standing in 0 for the
-        # missing positions, which get overwritten with NA right after),
-        # then hand them to the column's own dtype via Series.astype —
-        # pandas' type stubs for pd.array(..., dtype=...) only accept a
-        # narrow, fixed list of dtypes and reject an arbitrary
-        # `series.dtype` under strict mypy. A nullable dtype (e.g. "Int64")
-        # can hold the missing positions directly, so there's no need to
-        # fall back to float64 just because the column has missing values.
+        # missing positions, which get overwritten with NA right after).
         safe = np.where(na_mask, 0, rounded).astype(np.int64)
-        out = pd.Series(safe, dtype=series.dtype)
+        non_missing_vals = safe[~na_mask]
+
+        # A rounded value can fall outside what a small integer type
+        # (int8, uint8, ...) can hold — e.g. 125 rounded to the nearest
+        # 10 is 130, which doesn't fit in int8. If that happens, widen
+        # rather than crash: Int64 for a nullable column (keeps it able
+        # to hold missing values), plain int64 otherwise. A column that
+        # still fits keeps its original dtype, unchanged.
+        is_nullable = pd.api.types.is_extension_array_dtype(series.dtype)
+        lo, hi = _integer_dtype_range(series.dtype)
+        fits = bool(non_missing_vals.min() >= lo and non_missing_vals.max() <= hi)
+        target_dtype = series.dtype if fits else ("Int64" if is_nullable else np.int64)
+
+        # Hand the values to the target dtype via Series(..., dtype=...)
+        # rather than pd.array(..., dtype=...) — pandas' type stubs for
+        # the latter only accept a narrow, fixed list of dtypes and
+        # reject an arbitrary `target_dtype` under strict mypy.
+        out = pd.Series(safe, dtype=target_dtype)
         if na_mask.any():
             out = out.mask(na_mask, other=pd.NA)
     else:
@@ -513,9 +535,7 @@ def bin_numeric(
     )
 
 
-def recode_categories(
-    df: pd.DataFrame, rng: np.random.Generator, *, column: str
-) -> MutationResult:
+def recode_categories(df: pd.DataFrame, rng: np.random.Generator, *, column: str) -> MutationResult:
     _require_nonempty(df)
     _require_column(df, column)
     series = _require_categorical(df, column)
@@ -581,9 +601,7 @@ def integer_encode(
     col_map = _identity_col_map(child)
     col_map[column] = ColumnLineage(
         source=column,
-        transforms=(
-            Transform(kind="integer_encode", params={"order": order, "mapping": mapping}),
-        ),
+        transforms=(Transform(kind="integer_encode", params={"order": order, "mapping": mapping}),),
     )
 
     return MutationResult(
@@ -685,7 +703,8 @@ def change_target(
     n = len(df)
     col_map = _identity_col_map(child)
     col_map[target] = ColumnLineage(
-        source=target, transforms=(Transform(kind="target_change", params=transform_params),)
+        source=target,
+        transforms=(Transform(kind="target_change", params=transform_params),),
     )
 
     return MutationResult(
@@ -724,13 +743,19 @@ def add_gaussian_noise(
     n = len(df)
     col_map = _identity_col_map(child)
     col_map[column] = ColumnLineage(
-        source=column, transforms=(Transform(kind="noise", params={"rel_scale": rel_scale}),)
+        source=column,
+        transforms=(Transform(kind="noise", params={"rel_scale": rel_scale}),),
     )
 
     return MutationResult(
         child=child,
         labels=frozenset({Label.NOISE}),
-        steps=(Step(name="add_gaussian_noise", params={"column": column, "rel_scale": rel_scale}),),
+        steps=(
+            Step(
+                name="add_gaussian_noise",
+                params={"column": column, "rel_scale": rel_scale},
+            ),
+        ),
         row_map=_default_row_map(n),
         row_parent=_zeros_row_parent(n),
         col_map=col_map,
