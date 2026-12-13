@@ -17,6 +17,7 @@ from pydantic import BaseModel, Field
 from benchmark import mutations as m
 
 EdgeType = Literal["PARENT_OF", "SIBLING", "UNRELATED"]
+FalseFriendMethod = Literal["normal-v1", "quantile-v2"]
 PairKind = Literal["parent_child", "grandparent", "sibling", "unrelated", "false_friend", "merge"]
 
 
@@ -43,6 +44,9 @@ class TableRef(BaseModel):
     steps: list[StepSpec] = Field(default_factory=list)
     seed: int = 0
     false_friend: bool = False  # independently generated values with the base's schema
+    # How false-friend values are drawn. "normal-v1" is what benchmark v1 used (kept so v1
+    # replays exactly); "quantile-v2" follows each column's real distribution (D-022).
+    false_friend_method: FalseFriendMethod = "normal-v1"
     merge_of: list[TableRef] | None = None  # MERGE child: concat of these tables
 
     def key(self) -> str:
@@ -90,7 +94,7 @@ def materialize(ref: TableRef, load_base: BaseLoader) -> pd.DataFrame:
         return merged
     root = materialize_root(ref, load_base)
     if ref.false_friend:
-        return synthesize_like(root, np.random.default_rng(ref.seed))
+        return synthesize_like(root, np.random.default_rng(ref.seed), ref.false_friend_method)
     if ref.split is not None:
         train, test = m.split_rows(
             root, np.random.default_rng(ref.split.seed), test_frac=ref.split.test_frac
@@ -99,8 +103,17 @@ def materialize(ref: TableRef, load_base: BaseLoader) -> pd.DataFrame:
     return _apply(root, ref.steps, ref.seed)
 
 
-def synthesize_like(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
-    """A 'false friend': same column names and dtypes, values drawn independently per column.
+def synthesize_like(
+    df: pd.DataFrame, rng: np.random.Generator, method: FalseFriendMethod = "normal-v1"
+) -> pd.DataFrame:
+    """A 'false friend': same column names and dtypes, values drawn independently per column."""
+    if method == "quantile-v2":
+        return _synthesize_quantile(df, rng)
+    return _synthesize_normal(df, rng)
+
+
+def _synthesize_normal(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+    """Benchmark v1 method. Kept unchanged so v1 recipes replay exactly.
 
     Numeric columns: drawn from a normal with the column's mean and std, rounded to the
     column's typical decimal places (integers stay integers), missing rate kept.
@@ -157,3 +170,80 @@ def _typical_decimals(vals: np.ndarray, cap: int = 6) -> int:
         else:
             counts[cap] += 1
     return int(np.argmax(counts))
+
+
+LOW_CARDINALITY = 50
+
+
+def _synthesize_quantile(df: pd.DataFrame, rng: np.random.Generator) -> pd.DataFrame:
+    """Benchmark v2 method: each column follows its real distribution, rows are independent.
+
+    - Columns with at most 50 distinct values (categories, codes, small counts): values drawn
+      with the column's observed frequencies.
+    - Other numeric columns: drawn through the column's empirical quantile function (a
+      uniform draw, then linear interpolation between observed values), then rounded to the
+      column's typical decimals. So range, shape and precision match the source, but most
+      values are new.
+    - The missing rate is kept per column. dtypes are kept.
+    """
+    n = len(df)
+    out: dict[str, pd.Series] = {}
+    for col in df.columns:
+        s = df[col]
+        miss_rate = float(s.isna().mean())
+        present = s.dropna()
+        numeric = pd.api.types.is_numeric_dtype(s) and not pd.api.types.is_bool_dtype(s)
+        if present.empty:
+            series = s.reset_index(drop=True).copy()
+        elif not numeric or present.nunique() <= LOW_CARDINALITY:
+            counts = present.value_counts(normalize=True, sort=True)
+            picks = rng.choice(len(counts), size=n, p=counts.to_numpy())
+            series = pd.Series(np.asarray(counts.index, dtype=object)[picks])
+            mask = rng.random(n) < miss_rate
+            if mask.any():
+                series[mask] = None
+            series = series.astype(s.dtype) if s.dtype != object else series
+        else:
+            vals = present.to_numpy(dtype=np.float64)
+            draw = np.quantile(vals, rng.random(n))
+            if pd.api.types.is_integer_dtype(s):
+                draw = np.round(draw)
+            else:
+                draw = np.round(draw, _typical_decimals_v2(vals))
+            mask = rng.random(n) < miss_rate
+            if s.dtype.kind == "f":
+                draw[mask] = np.nan
+                series = pd.Series(draw).astype(s.dtype)
+            else:  # integer: numpy int (never missing) or nullable Int
+                series = pd.Series(draw.astype(np.int64), dtype="Int64")
+                series[mask] = pd.NA
+                series = series.astype(s.dtype)
+        out[col] = series.reset_index(drop=True)
+    return pd.DataFrame(out)
+
+
+def _typical_decimals_v2(vals: np.ndarray, cap: int = 6) -> int:
+    """Like ``_typical_decimals`` but tolerant of float32 storage (0.123 -> 3, not 6)."""
+    if vals.size == 0:
+        return 0
+    sample = vals[: min(vals.size, 2000)]
+    counts = np.zeros(cap + 1, dtype=int)
+    for v in sample:
+        fv = float(v)
+        for d in range(cap + 1):
+            if abs(round(fv, d) - fv) <= 1e-6 * max(1.0, abs(fv)):
+                counts[d] += 1
+                break
+        else:
+            counts[cap] += 1
+    return int(np.argmax(counts))
+
+
+def table_digest(df: pd.DataFrame) -> str:
+    """sha256 over column names, dtypes and per-row hashes. Detects any change in a rebuilt
+    table (for example after a change to the mutation library). It is one hash of a whole
+    table, so it reveals no single value."""
+    h = hashlib.sha256()
+    h.update("\x1f".join(f"{c}:{df[c].dtype}" for c in df.columns).encode())
+    h.update(pd.util.hash_pandas_object(df, index=False).to_numpy().tobytes())
+    return h.hexdigest()

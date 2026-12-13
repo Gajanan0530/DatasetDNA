@@ -15,15 +15,20 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   - They are skipped in `make test` and run strictly in `make test-owner`.
 - Shared test helpers: `tests/tables.py` (seeded mixed-type table) and `tests/conftest.py` (derandomized hypothesis profile).
 
-**Not yet run against any implementation.** If a test looks wrong to the owner, we discuss it. A test is never weakened just to pass.
+**Base tables (ASSISTANT)**
+- Registry: 165 OpenML tables from 4 suites, 151 families, 28 publishable (`results/phase1_registry_summary.json`; D-018, D-019).
+- Download: 165 of 165 files, 1,031,157,768 bytes, approved by the owner over the 1 GB limit (D-020; `results/phase1_fetch_all.json`). Two files are truncated on OpenML's server (`docs/NEGATIVE_RESULTS.md`).
 
-**Next (ASSISTANT, after or alongside the owner):**
-- `benchmark/base_tables.yaml` and its loader
-- `benchmark/generator.py`
-- `benchmark/split.py`
-- `benchmark/stats.py`
-- `benchmark/spot_check.py`
-- a temporary fake in `tests/fakes/` if the generator is built before `mutations.py` lands
+**Benchmark (ASSISTANT)**
+- Code:
+  - `benchmark/recipes.py`, `benchmark/generate.py`
+  - `benchmark/split.py`, `benchmark/manifest.py`
+  - `benchmark/build_benchmark.py`, `benchmark/spot_check.py`
+  - Tests use in-memory tables only. Design: D-021.
+- v1: 2,445 pair recipes (`results/benchmark_v1_stats.json`). Superseded by v2 because its false friends were too easy (D-022).
+- v2: see `results/benchmark_v2_stats.json` and the spot-check sheet `results/phase1_spot_check_v2.md`.
+
+**Waiting on the owner:** the 30-pair spot check of v2. This is the Phase 1 human checkpoint.
 
 ## Phase 0: foundations and spec lock (2026-12-13), branch `Caesar/phase-0-foundations`
 

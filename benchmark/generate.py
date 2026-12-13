@@ -27,7 +27,14 @@ import pandas as pd
 
 from benchmark import mutations as m
 from benchmark.base_tables import BaseTable, Registry
-from benchmark.recipes import PairRecipe, SplitPart, StepSpec, TableRef, stable_int
+from benchmark.recipes import (
+    FalseFriendMethod,
+    PairRecipe,
+    SplitPart,
+    StepSpec,
+    TableRef,
+    stable_int,
+)
 from benchmark.split import split_of_tables
 
 ROOT_MAX_ROWS = 20_000  # larger tables are sampled once to this size; the sample IS the root
@@ -49,6 +56,7 @@ class GenConfig:
     exact_copy_rate: float = 0.08
     chain_length_weights: tuple[float, ...] = (0.5, 0.35, 0.15)  # 1, 2 or 3 steps
     root_max_rows: int = ROOT_MAX_ROWS
+    false_friend_method: FalseFriendMethod = "quantile-v2"
 
 
 @dataclass
@@ -460,7 +468,13 @@ def pairs_for_base(
 
     for i in range(cfg.false_friend_per_base):
         seed = stable_int(cfg.seed, table.id, "ff", i)
-        ff = rref.model_copy(update={"false_friend": True, "seed": seed})
+        ff = rref.model_copy(
+            update={
+                "false_friend": True,
+                "false_friend_method": cfg.false_friend_method,
+                "seed": seed,
+            }
+        )
         pairs.append(
             PairRecipe(
                 pair_id=_pair_id("false_friend", rref, ff),

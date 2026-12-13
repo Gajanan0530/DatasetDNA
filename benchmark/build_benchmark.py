@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import argparse
 import hashlib
+import json
 from collections import Counter
 from pathlib import Path
 from typing import Any
@@ -21,7 +22,7 @@ import pandas as pd
 from benchmark.base_tables import REGISTRY_PATH, BaseTable, cache_path, load_registry
 from benchmark.generate import GenConfig, generate, normalize_frame, summarize
 from benchmark.manifest import MANIFEST_ROOT, write_manifest
-from benchmark.recipes import PairRecipe, TableRef, materialize
+from benchmark.recipes import PairRecipe, TableRef, materialize, table_digest
 from datasetdna.config import load_settings
 from datasetdna.logging import configure_logging, get_logger
 from datasetdna.results import stamp, write_result
@@ -50,6 +51,7 @@ class CachedLoader:
 def verify_pairs(pairs: list[PairRecipe], load: CachedLoader) -> dict[str, Any]:
     """Replay every pair. Returns shape statistics and the ids of pairs that failed."""
     cache: dict[str, tuple[int, int]] = {}
+    digests: dict[str, str] = {}
     failed: list[str] = []
 
     def shape(ref: TableRef) -> tuple[int, int]:
@@ -57,6 +59,7 @@ def verify_pairs(pairs: list[PairRecipe], load: CachedLoader) -> dict[str, Any]:
         if k not in cache:
             df = materialize(ref, load)
             cache[k] = (int(df.shape[0]), int(df.shape[1]))
+            digests[k] = table_digest(df)
         return cache[k]
 
     # Group by base so each base table is loaded once.
@@ -75,6 +78,7 @@ def verify_pairs(pairs: list[PairRecipe], load: CachedLoader) -> dict[str, Any]:
         "cols": {"min": int(cols.min()), "median": float(np.median(cols)), "max": int(cols.max())},
         "n_failed_pairs": len(failed),
         "failed_pairs": sorted(failed),
+        "digests": dict(sorted(digests.items())),
     }
 
 
@@ -115,7 +119,10 @@ def main(argv: list[str] | None = None) -> int:
         "base_split": dict(sorted(split_of.items())),
         "git_sha": provenance["git_sha"],
     }
+    digests = check.pop("digests")
     manifest = write_manifest(pairs, out_dir, meta)
+    digest_path = out_dir / "table_digests.json"
+    digest_path.write_text(json.dumps(digests, indent=1, sort_keys=True) + "\n", "utf-8")
 
     stats = summarize(pairs)
     stats |= {
@@ -127,6 +134,7 @@ def main(argv: list[str] | None = None) -> int:
         "base_tables_by_split": dict(sorted(Counter(split_of.values()).items())),
         "materialization": check,
         "manifest_sha256": {s: i["sha256"] for s, i in manifest["splits"].items()},
+        "table_digests_sha256": hashlib.sha256(digest_path.read_bytes()).hexdigest(),
     }
     path = write_result(f"benchmark_{args.version}_stats", stats, provenance=provenance)
     print(f"wrote {out_dir} ({stats['n_pairs']} pairs) and {path}")

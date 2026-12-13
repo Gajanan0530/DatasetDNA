@@ -84,3 +84,24 @@ Kept on purpose: `kc1` with `kc2` and `pendigits` with `optdigits` share a speci
 
 ## D-020 Full base-table download approved over the 1 GB limit (Phase 1, owner approval 2026-12-13)
 The registry's HEAD-measured Parquet total is 1,031,157,768 bytes for 165 tables (`results/phase1_registry_summary.json`). That is over the 1 GB limit, so the assistant asked the owner first. The owner chose to keep Yolanda (`openml:42705`, the largest file) and approved the full download. The files go to the gitignored cache `data/cache/openml/` (D-004) and are never committed. The fetch runs with `--allow-over-budget`.
+
+## D-021 Pair generator design for benchmark v1 and v2 (Phase 1, assistant; owner may object)
+- **Recipes, not data.** A manifest line names a base table, mutation steps and seeds. `benchmark/recipes.py` replays it through the owner's `benchmark/mutations.py`. Each manifest also stores a digest of every rebuilt table (`table_digests.json`, from v2), so a later change to the mutation code shows up as a mismatch instead of silently changing the benchmark.
+- **Root size cap.** A base table with more than 20,000 rows is sampled once to 20,000 rows (a root step with no label). The sample is the family root, so both sides of every pair share it. Reason: keep generation and later fingerprinting fast. Larger-scale tests come in Phase 3.
+- **Pairs per base table:** 6 parent_child, 1 grandparent triple (root, middle, grandchild: two parent_child pairs plus one grandparent pair), 2 sibling, 1 merge, 1 false_friend and 2 unrelated. Mutation chains have 1, 2 or 3 steps (weights 0.5, 0.35, 0.15). 8% of parent_child pairs are exact copies (row and column shuffle only).
+- **A grandparent pair has edge PARENT_OF** and kind "grandparent". At pair level, ancestry counts as PARENT_OF. Phase 5's transitive reduction keeps only the direct edges.
+- **Merge pairs.** One part of a row split is the parent; the concatenation of both parts is the child. Label MERGE.
+- **Unrelated pairs** pair two different families in the same split, so they never cross splits.
+- **Splits.** Families are ordered by a salted stable hash (salt `split-v1`), then filled into train, val and test until each holds 70%, 15% and 15% of base tables. This is decided per family before any pair is built. `write_manifest` refuses a family in two splits, and refuses to write into an existing manifest folder.
+- **Spot check** draws 30 pairs from train and val only, 5 per kind. It shows column names, dtypes, missing counts and distinct counts, never cell values.
+
+## D-022 Benchmark v2 supersedes v1: realistic false friends (Phase 1, assistant; owner may object)
+The assistant's own read of the v1 spot-check sheet (`results/phase1_spot_check_v1.md`, pair 1) showed that v1 false friends were easy to tell apart from the real table:
+- Values were drawn from a normal curve, so skewed or bounded columns changed shape.
+- The decimal check did not handle float32 storage, so a 3-decimal column became a 6-decimal one (1,000 vs about 19,800 distinct values in that pair).
+
+A model could separate these pairs by distinct counts alone, which would overstate how well it handles hard negatives. v2 adds method `quantile-v2`:
+- Columns with at most 50 distinct values keep their observed frequencies.
+- Other numeric columns are drawn through their empirical quantile function and rounded to their usual decimals, with a float32-tolerant check.
+
+v1 stays committed and replays exactly, because recipes without a method field use `normal-v1`. v1 is superseded and will not be used for training or evaluation. Nothing was trained or tuned on v1, and its test split was never read. v2 uses the same split salt, so its test families are the same.
