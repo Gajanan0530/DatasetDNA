@@ -1,0 +1,18 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-13T14:59:11+00:00",
+    "git_dirty": false,
+    "git_sha": "5712a35f976187a57945475232a09a9b4da40d50",
+    "seed": 20260101
+  },
+  "result": {
+    "bytes_fetched": 1031157768,
+    "bytes_planned_from_head": 1031157768,
+    "failures": {},
+    "n_ok": 165,
+    "n_requested": 165,
+    "registry_bytes_total_known": 1031157768,
+    "registry_tables_with_unknown_size": 0,
+    "seconds": 231.8
+  }
+}

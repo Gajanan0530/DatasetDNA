@@ -18,7 +18,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0003/dataset_3.pq
   parquet_bytes: 33845
-  sha256: null
+  sha256: f1fcae85ccef273e8c7b4c98dd61ef80041a13da865d60a09ba5da3905633d20
   family_id: fam:openml:3
   suites:
   - OpenML-CC18
@@ -38,7 +38,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0006/dataset_6.pq
   parquet_bytes: 186475
-  sha256: null
+  sha256: 8333f0264359c5d8a83a2ec3a9b230d429c202267b66f40102cd1cf9c9b84b08
   family_id: fam:openml:6
   suites:
   - OpenML-CC18
@@ -57,7 +57,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0011/dataset_11.pq
   parquet_bytes: 4942
-  sha256: null
+  sha256: ff6000f4086ffc8540a891c2eecd5692080c85226e30f5aa6e54ed6d7905ea2c
   family_id: fam:openml:11
   suites:
   - OpenML-CC18
@@ -76,7 +76,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0012/dataset_12.pq
   parquet_bytes: 709669
-  sha256: null
+  sha256: 13d4c14a2e2ca20c39204696617737a80fe085e1acea543b801d125f8689a490
   family_id: fam:openml:12
   suites:
   - OpenML-CC18
@@ -96,7 +96,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0014/dataset_14.pq
   parquet_bytes: 1472317
-  sha256: null
+  sha256: e3034c769342d369736dea8cebb5165db93fc92669073503996ce30ac147a1e0
   family_id: fam:openml:12
   suites:
   - OpenML-CC18
@@ -115,7 +115,7 @@ tables:
   n_missing: 16
   parquet_url: https://data.openml.org/datasets/0000/0015/dataset_15.pq
   parquet_bytes: 11933
-  sha256: null
+  sha256: 4ec569c70d5e3beb79245c480571603b0bc2ee177dcb589ffc7fa2e733fa649e
   family_id: fam:openml:15
   suites:
   - OpenML-CC18
@@ -134,7 +134,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0016/dataset_16.pq
   parquet_bytes: 1240259
-  sha256: null
+  sha256: a6b19eb064154ffa15ea1a20f3f64f843c8edf8d44fb2ae931fa8ddfa6aabf37
   family_id: fam:openml:12
   suites:
   - OpenML-CC18
@@ -153,7 +153,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0018/dataset_18.pq
   parquet_bytes: 54376
-  sha256: null
+  sha256: 9b2383850f9b976dfd1db58a3bf469972c2955d035b9eeffb8388cfd10b4d578
   family_id: fam:openml:12
   suites:
   - OpenML-CC18
@@ -172,7 +172,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0022/dataset_22.pq
   parquet_bytes: 911129
-  sha256: null
+  sha256: 735f2c82caeca741b6953bddbd0f3afc98a38a0fe3482fa96beff7563d959b52
   family_id: fam:openml:12
   suites:
   - OpenML-CC18
@@ -191,7 +191,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0023/dataset_23.pq
   parquet_bytes: 12976
-  sha256: null
+  sha256: e27aa2f656cddac85adabdc4d2d4398656b9d499b4efce447640b15549cd5640
   family_id: fam:openml:23
   suites:
   - OpenML-CC18
@@ -211,7 +211,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0028/dataset_28.pq
   parquet_bytes: 214492
-  sha256: null
+  sha256: 6670237fe31e17afe557e08ba747f09dff60d2b827aa1ffd9f37ebf0069a3be6
   family_id: fam:openml:28
   suites:
   - OpenML-CC18
@@ -230,7 +230,7 @@ tables:
   n_missing: 67
   parquet_url: https://data.openml.org/datasets/0000/0029/dataset_29.pq
   parquet_bytes: 21999
-  sha256: null
+  sha256: 8bff33cb729a53ce1f3f8095b84b79a4a14efea4feb0bca4e17099b460ca12a9
   family_id: fam:openml:29
   suites:
   - OpenML-CC18
@@ -249,7 +249,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0031/dataset_31.pq
   parquet_bytes: 28901
-  sha256: null
+  sha256: 5855869a10f25163c983e29b48bd11d5c3b2bddebe53cd305573083d23c8078f
   family_id: fam:openml:31
   suites:
   - OpenML-CC18
@@ -269,7 +269,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0032/dataset_32.pq
   parquet_bytes: 178712
-  sha256: null
+  sha256: 8b8caf4bccf4d02594f941129e477f0fcc97c8802bdc7778afc062c698a74608
   family_id: fam:openml:28
   suites:
   - OpenML-CC18
@@ -288,7 +288,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0037/dataset_37.pq
   parquet_bytes: 17924
-  sha256: null
+  sha256: 4afd14f6318d2954a00fbd58ebe8427b73aa6b7ef9a1aac1ec1b88372b4a5cef
   family_id: fam:openml:37
   suites:
   - OpenML-CC18
@@ -307,7 +307,7 @@ tables:
   n_missing: 6064
   parquet_url: https://data.openml.org/datasets/0000/0038/dataset_38.pq
   parquet_bytes: 58558
-  sha256: null
+  sha256: be1206080af1fcccb5851ce31b9aab27c8e38631be6458a4e302301a6384158d
   family_id: fam:openml:38
   suites:
   - OpenML-CC18
@@ -326,7 +326,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0044/dataset_44.pq
   parquet_bytes: 243843
-  sha256: null
+  sha256: 29278bca8c20ebcef7ce5e7e52f56ad18c5753fe5ec8355e981071ba139bfa54
   family_id: fam:openml:44
   suites:
   - OpenML-CC18
@@ -345,7 +345,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0046/dataset_46.pq
   parquet_bytes: 145912
-  sha256: null
+  sha256: d8648d8a09ef1116872ff274e9caaf4d3d2f15389a18a3a28432326d618356ba
   family_id: fam:openml:46
   suites:
   - OpenML-CC18
@@ -364,7 +364,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0050/dataset_50.pq
   parquet_bytes: 10485
-  sha256: null
+  sha256: a9f22be92a8643e27a252d909f965a29e96b6cd3b364a202a9d7175c08fdb293
   family_id: fam:openml:50
   suites:
   - OpenML-CC18
@@ -383,7 +383,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0054/dataset_54.pq
   parquet_bytes: 32155
-  sha256: null
+  sha256: 240c7d30b152b614a514e07303e86d502486230e69aef60efcf52d4fa9e4ed65
   family_id: fam:openml:54
   suites:
   - OpenML-CC18
@@ -403,7 +403,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0151/dataset_151.pq
   parquet_bytes: 427719
-  sha256: null
+  sha256: b51cffb5e05c5d0849af5156b4ca3a3cab8d837008f0723f7b136bd162c25c79
   family_id: fam:openml:151
   suites:
   - OpenML-CC18
@@ -422,7 +422,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0181/dataset_181.pq
   parquet_bytes: 17200
-  sha256: null
+  sha256: 60b85792a14915f53c2e059e90c14259b2fee2c509afaa04ed2d19e6d390a7fb
   family_id: fam:openml:181
   suites:
   - amlb-classification-all
@@ -441,7 +441,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0182/dataset_182.pq
   parquet_bytes: 245879
-  sha256: null
+  sha256: ec067ed842eab703200e3531fb5a490c081e656c13837a7bfbfa828bc7e34e17
   family_id: fam:openml:182
   suites:
   - OpenML-CC18
@@ -460,7 +460,7 @@ tables:
   n_missing: 448
   parquet_url: https://data.openml.org/datasets/0000/0188/dataset_188.pq
   parquet_bytes: 27490
-  sha256: null
+  sha256: 40d70a65201f73b1000552323048c7a80816693a4f8cdde66c2ce3971d80a8b8
   family_id: fam:openml:188
   suites:
   - OpenML-CC18
@@ -480,7 +480,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0201/dataset_201.pq
   parquet_bytes: 246540
-  sha256: null
+  sha256: 5d323b7fcb5f310c59334daca8b7ccbc7596523bc2b9e35871bf9ed84085468c
   family_id: fam:openml:201
   suites:
   - amlb-regression
@@ -499,7 +499,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0216/dataset_216.pq
   parquet_bytes: 245828
-  sha256: null
+  sha256: 27f6f0f99fa9248d45ec0b916ac402ff4cc98569712f292402ac121f5ca30066
   family_id: fam:openml:216
   suites:
   - amlb-regression
@@ -518,7 +518,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0287/dataset_287.pq
   parquet_bytes: 97730
-  sha256: null
+  sha256: 02c6954265314712439d27b1cec28e726640a9612d88181a346299a47a44825e
   family_id: fam:openml:287
   suites:
   - amlb-regression
@@ -537,7 +537,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0300/dataset_300.pq
   parquet_bytes: 18025105
-  sha256: null
+  sha256: ba87b8233b7a04d9cd25e7a6c985a4d614a7389d32793949e08ad281f1cefe74
   family_id: fam:openml:300
   suites:
   - OpenML-CC18
@@ -556,7 +556,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0307/dataset_307.pq
   parquet_bytes: 61516
-  sha256: null
+  sha256: 4bc383f7d2cdcb9f53ee53e88783e63d9e7b83b65a5c34d32276354065f85ebe
   family_id: fam:openml:307
   suites:
   - OpenML-CC18
@@ -575,7 +575,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0416/dataset_416.pq
   parquet_bytes: 688213
-  sha256: null
+  sha256: 8377af7b6769984ba885b160878893cb4a788db6cd1b37f1b0e2ea4b9fdbc29f
   family_id: fam:openml:416
   suites:
   - amlb-regression
@@ -594,7 +594,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0422/dataset_422.pq
   parquet_bytes: 8346345
-  sha256: null
+  sha256: dbfd717e9eb8dbda900654b212624cf8e07b88c46f6e52bd17598fa82915d8c3
   family_id: fam:openml:422
   suites:
   - amlb-regression
@@ -613,7 +613,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0458/dataset_458.pq
   parquet_bytes: 83385
-  sha256: null
+  sha256: 253fe3ef7808becbafeecd5d8279f44d73bd6d1d037ff76e65c0ed30e0a52006
   family_id: fam:openml:458
   suites:
   - OpenML-CC18
@@ -632,7 +632,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0469/dataset_469.pq
   parquet_bytes: 5847
-  sha256: null
+  sha256: e0202b33dad1fb0463b77327f08332afe35596a108918488a945c91ae54be70e
   family_id: fam:openml:469
   suites:
   - OpenML-CC18
@@ -651,7 +651,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0505/dataset_505.pq
   parquet_bytes: 333693
-  sha256: null
+  sha256: ff28e1ace12b5b7c4457c5a47b90c0414c09c0b6059df67b97081f3a8d6282fc
   family_id: fam:openml:505
   suites:
   - amlb-regression
@@ -670,7 +670,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0507/dataset_507.pq
   parquet_bytes: 193986
-  sha256: null
+  sha256: 3375f033658ea1fc234e78af7352720d5dd7bd4af6cd114e9c7ff49125503a19
   family_id: fam:openml:45402
   suites:
   - amlb-regression
@@ -689,7 +689,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0531/dataset_531.pq
   parquet_bytes: 32500
-  sha256: null
+  sha256: 04de31f1d874691e383f155d202a486a79b5146ed4f9c92a841a38257e45f3b6
   family_id: fam:openml:531
   suites:
   - amlb-regression
@@ -708,7 +708,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0541/dataset_541.pq
   parquet_bytes: 12438
-  sha256: null
+  sha256: 74c62b5fed77a62b3097e28127ae80f7041b004aa76d4f08fbc9e8fc446230cf
   family_id: fam:openml:44987
   suites:
   - amlb-regression
@@ -727,7 +727,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0546/dataset_546.pq
   parquet_bytes: 10128
-  sha256: null
+  sha256: a8eae4b58a99a1ed705faad4800cdbaea14e2a8cddfa74c12043df1a3dd92130
   family_id: fam:openml:546
   suites:
   - amlb-regression
@@ -746,7 +746,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0550/dataset_550.pq
   parquet_bytes: 32520
-  sha256: null
+  sha256: d9d829ae8195e04e6813066f3ffb409f2e53a4248465e3d3fbd555f1f7c33dc7
   family_id: fam:openml:550
   suites:
   - amlb-regression
@@ -765,7 +765,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0554/dataset_554.pq
   parquet_bytes: 20974632
-  sha256: null
+  sha256: 7fddc685bb5e14796941e5019ebd6a7e42b92824160ee641ab2ed500b2dcf313
   family_id: fam:openml:554
   suites:
   - OpenML-CC18
@@ -784,7 +784,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/0574/dataset_574.pq
   parquet_bytes: 2291893
-  sha256: null
+  sha256: 777ed53ab24d5a5d2e0c5a7779207218529f1a24f95a988c53b4423c5c88b9c3
   family_id: fam:openml:574
   suites:
   - amlb-regression
@@ -803,7 +803,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1049/dataset_1049.pq
   parquet_bytes: 110531
-  sha256: null
+  sha256: fbdfaa3edd34eef6a064b9ec37429b8de01947de1d095495a55361d98cd295da
   family_id: fam:openml:1049
   suites:
   - OpenML-CC18
@@ -823,7 +823,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1050/dataset_1050.pq
   parquet_bytes: 123186
-  sha256: null
+  sha256: 634a7ba29742512c32c04e3e8b2db942197b1d2f046db9ab2c101429cacf3cf6
   family_id: fam:openml:1050
   suites:
   - OpenML-CC18
@@ -842,7 +842,7 @@ tables:
   n_missing: 25
   parquet_url: https://data.openml.org/datasets/0000/1053/dataset_1053.pq
   parquet_bytes: 401803
-  sha256: null
+  sha256: f042e8d153b19a9b5c2bae7677afbe863928fde46a909e996adc9dbe63f29a51
   family_id: fam:openml:1053
   suites:
   - OpenML-CC18
@@ -861,7 +861,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1063/dataset_1063.pq
   parquet_bytes: 36931
-  sha256: null
+  sha256: cfa7830c7fb34a9282efff30119dcafc57e6865fa70c7a7be8a91d4efb199f01
   family_id: fam:openml:1063
   suites:
   - OpenML-CC18
@@ -880,7 +880,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1067/dataset_1067.pq
   parquet_bytes: 77225
-  sha256: null
+  sha256: 43c67f536e42f5bf4aef18fcd5cf1635b01bad2e09d5b60bbce5c155c722fc4b
   family_id: fam:openml:1063
   suites:
   - OpenML-CC18
@@ -900,7 +900,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1068/dataset_1068.pq
   parquet_bytes: 63161
-  sha256: null
+  sha256: e3397e9842c15d6f07d72f4a3cfde9394db396718043c574dd17fc1323e16e2f
   family_id: fam:openml:1068
   suites:
   - OpenML-CC18
@@ -919,7 +919,7 @@ tables:
   n_missing: 8024152
   parquet_url: https://data.openml.org/datasets/0000/1111/dataset_1111.pq
   parquet_bytes: 6787584
-  sha256: null
+  sha256: 67d788a8e1009b1668a9205ceec90cc07e881301bd7ac2ad7ec4db4c67e48528
   family_id: fam:openml:1111
   suites:
   - amlb-classification-all
@@ -938,7 +938,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1169/dataset_1169.pq
   parquet_bytes: 3128080
-  sha256: null
+  sha256: 9969df72e4384ce06ca9f06cb9df1a2a58c02d6575fd66c8651787eb3831360c
   family_id: fam:openml:1169
   suites:
   - amlb-classification-all
@@ -957,7 +957,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1461/dataset_1461.pq
   parquet_bytes: 360990
-  sha256: null
+  sha256: 8a8bc2a12d8151da589f24d01e990a3690fc4259727a9797a24be4ae748b056c
   family_id: fam:openml:1461
   suites:
   - OpenML-CC18
@@ -977,7 +977,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1462/dataset_1462.pq
   parquet_bytes: 50048
-  sha256: null
+  sha256: 94ae64cb943d0bfe292167ce3dfb562f7c0dea707da055a904948d9cd1a2aa17
   family_id: fam:openml:1462
   suites:
   - OpenML-CC18
@@ -996,7 +996,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1464/dataset_1464.pq
   parquet_bytes: 6933
-  sha256: null
+  sha256: 55e955ebdbcefd066706a822b3d06d7d7b0d9a48b547ff3033d93562a2fbe60f
   family_id: fam:openml:1464
   suites:
   - OpenML-CC18
@@ -1016,7 +1016,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1468/dataset_1468.pq
   parquet_bytes: 489420
-  sha256: null
+  sha256: 59db7443e1e54cab22384fd3ba99eb8d70996737c77d4eb2008c84811dd50854
   family_id: fam:openml:1468
   suites:
   - OpenML-CC18
@@ -1036,7 +1036,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1475/dataset_1475.pq
   parquet_bytes: 951995
-  sha256: null
+  sha256: ab9dbb6a5eb95e1fe632244cbe7e71e91d6b7eaf2c4a524da999c5633664a73e
   family_id: fam:openml:1475
   suites:
   - OpenML-CC18
@@ -1056,7 +1056,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1478/dataset_1478.pq
   parquet_bytes: 47271336
-  sha256: null
+  sha256: 2ac9575b13d8fd21d88a48895fcda5cac626304da0f992c40568f92eb3a23a79
   family_id: fam:openml:1478
   suites:
   - OpenML-CC18
@@ -1075,7 +1075,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1480/dataset_1480.pq
   parquet_bytes: 17162
-  sha256: null
+  sha256: ce67c4d13f864458bac48fa9b126c20e00060c60883c2c1d0d91c01aca853bf7
   family_id: fam:openml:1480
   suites:
   - OpenML-CC18
@@ -1094,7 +1094,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1485/dataset_1485.pq
   parquet_bytes: 1780744
-  sha256: null
+  sha256: ef9c7814be11aaa833e0ca5398ea075b40c38593313b712fc9ae7ccd0fac48a0
   family_id: fam:openml:1485
   suites:
   - OpenML-CC18
@@ -1113,7 +1113,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1486/dataset_1486.pq
   parquet_bytes: 2082965
-  sha256: null
+  sha256: 09fafbe01f22d04b93844c54c0598a5436c45505737420a7f931e4a6b830690b
   family_id: fam:openml:1486
   suites:
   - OpenML-CC18
@@ -1133,7 +1133,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1487/dataset_1487.pq
   parquet_bytes: 317459
-  sha256: null
+  sha256: 59b128ef05e4862dbff65c0bc7e937aef5949261fdba9e5e04f8c5cb2a5a4d6a
   family_id: fam:openml:1487
   suites:
   - OpenML-CC18
@@ -1153,7 +1153,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1489/dataset_1489.pq
   parquet_bytes: 255949
-  sha256: null
+  sha256: 35ff4070f59b86a45fa21c6ce16a49ace015f8633cc36fc6b795a6b918bba55d
   family_id: fam:openml:1489
   suites:
   - OpenML-CC18
@@ -1173,7 +1173,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1494/dataset_1494.pq
   parquet_bytes: 95697
-  sha256: null
+  sha256: f05e986f475346d3142dcac8a22ccbcf0c63666517e9f5ce7cded692ca2df7d3
   family_id: fam:openml:1494
   suites:
   - OpenML-CC18
@@ -1193,7 +1193,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1497/dataset_1497.pq
   parquet_bytes: 365118
-  sha256: null
+  sha256: 5f112f30c4cd2fed607c0a0d2ea4bf985c3859a49456aca8f2deb9b86289bc08
   family_id: fam:openml:1497
   suites:
   - OpenML-CC18
@@ -1212,7 +1212,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1501/dataset_1501.pq
   parquet_bytes: 198083
-  sha256: null
+  sha256: 27093bef8a994a731063cbc36a3a4d034e1216a3291e9ea40a0889843ba6ab9e
   family_id: fam:openml:1501
   suites:
   - OpenML-CC18
@@ -1231,7 +1231,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1510/dataset_1510.pq
   parquet_bytes: 144814
-  sha256: null
+  sha256: b41bfce7a29ebccca5603afe64a82b669ddfd4845e2a9085f2fbdeed757fd528
   family_id: fam:openml:1510
   suites:
   - OpenML-CC18
@@ -1250,7 +1250,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1515/dataset_1515.pq
   parquet_bytes: 1391959
-  sha256: null
+  sha256: 3beb1c6b8c7e846dd24094c7f6dff5d8054fb0c993009237e2cd66290ec06b4a
   family_id: fam:openml:1515
   suites:
   - amlb-classification-all
@@ -1269,7 +1269,7 @@ tables:
   n_missing: 6465
   parquet_url: https://data.openml.org/datasets/0000/1590/dataset_1590.pq
   parquet_bytes: 528745
-  sha256: null
+  sha256: 01f7570bc4c800d473e9381615e6a5b0eca53900196bbf9f751439545c909263
   family_id: fam:openml:1590
   suites:
   - OpenML-CC18
@@ -1289,7 +1289,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/1596/dataset_1596.pq
   parquet_bytes: 7132195
-  sha256: null
+  sha256: 93f923a6c2d649e22c6a8cb94ca9590ecfe47b30435527c3a1195079dd55790b
   family_id: fam:openml:1596
   suites:
   - amlb-classification-all
@@ -1308,7 +1308,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4134/dataset_4134.pq
   parquet_bytes: 3795884
-  sha256: null
+  sha256: c4ade636508e91c9acd7597ea8859a72d78f43a49ef73763952fdbe3daed3e04
   family_id: fam:openml:4134
   suites:
   - OpenML-CC18
@@ -1328,7 +1328,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4135/dataset_4135.pq
   parquet_bytes: 438191
-  sha256: null
+  sha256: ae08d2d1e14ef63f4d0924f0bdfd0dbaca9594613456969c01b0e66076ae1cd6
   family_id: fam:openml:4135
   suites:
   - amlb-classification-all
@@ -1347,7 +1347,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4534/dataset_4534.pq
   parquet_bytes: 63550
-  sha256: null
+  sha256: d5b01bf07cd91017571175d347679d7804a06a7ded6857b7cd38b204f3c9fdbb
   family_id: fam:openml:4534
   suites:
   - OpenML-CC18
@@ -1367,7 +1367,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4538/dataset_4538.pq
   parquet_bytes: 3013430
-  sha256: null
+  sha256: 7aebe87b1f3ee103cff5ace757c6e1cdc62e579e455ee8a6fa04e363b0104ff7
   family_id: fam:openml:4538
   suites:
   - OpenML-CC18
@@ -1387,7 +1387,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4541/dataset_4541.pq
   parquet_bytes: 2821822
-  sha256: null
+  sha256: 683805487812449c42e8f311806e831d39e817d6353da2a3ca71b3770aa693ba
   family_id: fam:openml:4541
   suites:
   - amlb-classification-all
@@ -1406,7 +1406,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0000/4549/dataset_4549.pq
   parquet_bytes: 60077101
-  sha256: null
+  sha256: 50e59f85b5a2d34d37d9b50ba6b71fdb838d1751855f20c02aaa8c8b36ebf753
   family_id: fam:openml:4549
   suites:
   - amlb-regression
@@ -1425,7 +1425,7 @@ tables:
   n_missing: 999
   parquet_url: https://data.openml.org/datasets/0000/6332/dataset_6332.pq
   parquet_bytes: 49720
-  sha256: null
+  sha256: 73229849bf329e65467d2f34f853ae992aebb0a57c0aafb9ded3173fbd4863ca
   family_id: fam:openml:6332
   suites:
   - OpenML-CC18
@@ -1444,7 +1444,7 @@ tables:
   n_missing: 835
   parquet_url: https://data.openml.org/datasets/0002/23381/dataset_23381.pq
   parquet_bytes: 14215
-  sha256: null
+  sha256: da9d4fb331b68337e362a0222bb03c6af1fcd50c6c2f11d25655a5b93688ac27
   family_id: fam:openml:23381
   suites:
   - OpenML-CC18
@@ -1463,7 +1463,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0002/23517/dataset_23517.pq
   parquet_bytes: 2729768
-  sha256: null
+  sha256: e64dac68c2a612179e5ae33ee5b67368513544960adee1334e19127f36260785
   family_id: fam:openml:23517
   suites:
   - OpenML-CC18
@@ -1483,7 +1483,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40498/dataset_40498.pq
   parquet_bytes: 75844
-  sha256: null
+  sha256: b9532451c26ce6e7825aa03e7bd12f58a6f19a096e1f9d062accdd7758a54cd5
   family_id: fam:openml:287
   suites:
   - amlb-classification-all
@@ -1502,7 +1502,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40499/dataset_40499.pq
   parquet_bytes: 490674
-  sha256: null
+  sha256: b5fe3cb03b1bcde66ace4e2a2903e00bb78e5c95bd589cfa7b546ae18d9181de
   family_id: fam:openml:40499
   suites:
   - OpenML-CC18
@@ -1521,7 +1521,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40668/dataset_40668.pq
   parquet_bytes: 302942
-  sha256: null
+  sha256: 566b4d9e08b4bb3a3b3f4b6ee11087c77926bfde1b410a2ded28dd4f049973d0
   family_id: fam:openml:40668
   suites:
   - OpenML-CC18
@@ -1541,7 +1541,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40670/dataset_40670.pq
   parquet_bytes: 203450
-  sha256: null
+  sha256: 46e300afe9f71214b396f69de08a8e6c1e6b4f5b84b2f2090e6ea7042aabca05
   family_id: fam:openml:40670
   suites:
   - OpenML-CC18
@@ -1561,7 +1561,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40685/dataset_40685.pq
   parquet_bytes: 448552
-  sha256: null
+  sha256: 33333d8b51b71abe7f4bf469109ca7e25a533f9746f1c501ff7007cd54ec4de7
   family_id: fam:openml:40685
   suites:
   - amlb-classification-all
@@ -1580,7 +1580,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40701/dataset_40701.pq
   parquet_bytes: 179084
-  sha256: null
+  sha256: 88e0922fd98825cd4a1fc7acb8a9a7730d9b30aac7c6c3418f77b3c42cbfd89b
   family_id: fam:openml:40701
   suites:
   - OpenML-CC18
@@ -1600,7 +1600,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40900/dataset_40900.pq
   parquet_bytes: 186000
-  sha256: null
+  sha256: 7d345ce0ba63e9846cb724ba47912804d2a7ad3e07a5f3ae5ed0f2967149424f
   family_id: fam:openml:40900
   suites:
   - amlb-classification-all
@@ -1619,7 +1619,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40923/dataset_40923.pq
   parquet_bytes: 53301359
-  sha256: null
+  sha256: 6094311701554104f432aef1af4950096cb9ac22980cc2ea6a4abc0a41dff8de
   family_id: fam:openml:40923
   suites:
   - OpenML-CC18
@@ -1638,7 +1638,7 @@ tables:
   n_missing: 1396
   parquet_url: https://data.openml.org/datasets/0004/40966/dataset_40966.pq
   parquet_bytes: 827788
-  sha256: null
+  sha256: 7ced21880af8755dcbb7a11c8da181361b2948426151241a435a05b6f0cb07a9
   family_id: fam:openml:40966
   suites:
   - OpenML-CC18
@@ -1657,7 +1657,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40975/dataset_40975.pq
   parquet_bytes: 6287
-  sha256: null
+  sha256: e0d79e12921ad5070e169628ad8711d698141b54a619626b5d0149143f2fb310
   family_id: fam:openml:40975
   suites:
   - OpenML-CC18
@@ -1677,7 +1677,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40978/dataset_40978.pq
   parquet_bytes: 1313454
-  sha256: null
+  sha256: 9e45f2ba98f0f2cf71976cce2c79ec9bbe25c3890b1643ec03cb1288e9aa29d6
   family_id: fam:openml:40978
   suites:
   - OpenML-CC18
@@ -1697,7 +1697,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40979/dataset_40979.pq
   parquet_bytes: 301562
-  sha256: null
+  sha256: 21170a2a16c3d7b7cfa2536c42ccb655eb9fa73baade99d1c15481517672c6d3
   family_id: fam:openml:40979
   suites:
   - OpenML-CC18
@@ -1716,7 +1716,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40981/dataset_40981.pq
   parquet_bytes: 20186
-  sha256: null
+  sha256: ac9e079d7f2864cd5d629f3455ac60cae86114fcc45a7c656d326070775042be
   family_id: fam:openml:40981
   suites:
   - amlb-classification-all
@@ -1735,7 +1735,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40982/dataset_40982.pq
   parquet_bytes: 177569
-  sha256: null
+  sha256: 48f4debddabbc8243ac4657ecd6a94b2e0dba80566beb73c2678d64f377e48ca
   family_id: fam:openml:40982
   suites:
   - OpenML-CC18
@@ -1755,7 +1755,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40983/dataset_40983.pq
   parquet_bytes: 196397
-  sha256: null
+  sha256: 382052803b0b6c7746231791bea569ba841d4538735f97ac685d3f0dfd410a70
   family_id: fam:openml:40983
   suites:
   - OpenML-CC18
@@ -1775,7 +1775,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40984/dataset_40984.pq
   parquet_bytes: 141700
-  sha256: null
+  sha256: 48c14392b51e6f54fc994c02d636109e95568e2f49aea1e350a084d30758e373
   family_id: fam:openml:40984
   suites:
   - OpenML-CC18
@@ -1795,7 +1795,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40994/dataset_40994.pq
   parquet_bytes: 106416
-  sha256: null
+  sha256: d370be13a3f747c9a37f61f5b4f8d857c2db21765e5c7b91a00d52fa472445c7
   family_id: fam:openml:40994
   suites:
   - OpenML-CC18
@@ -1814,7 +1814,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/40996/dataset_40996.pq
   parquet_bytes: 43721309
-  sha256: null
+  sha256: 78ede986ed6edc4fb68d32a4a59be384ed00bbe2130b90cf55ffb4da21ae11f3
   family_id: fam:openml:40996
   suites:
   - OpenML-CC18
@@ -1834,7 +1834,7 @@ tables:
   n_missing: 3600
   parquet_url: https://data.openml.org/datasets/0004/41021/dataset_41021.pq
   parquet_bytes: 27547
-  sha256: null
+  sha256: f7bc09cd985081f20386c06bd148cb53f4c6bcaee6a9fca02f9cb7f92f5e6ba6
   family_id: fam:openml:41021
   suites:
   - OpenML-CTR23
@@ -1854,7 +1854,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41027/dataset_41027.pq
   parquet_bytes: 16071
-  sha256: null
+  sha256: 64c739429fea003f8cdf646441bb42a8e881316a5c3aadb01c46ae9954177fc0
   family_id: fam:openml:41027
   suites:
   - OpenML-CC18
@@ -1874,7 +1874,7 @@ tables:
   n_missing: 1078695
   parquet_url: https://data.openml.org/datasets/0004/41138/dataset_41138.pq
   parquet_bytes: 35163425
-  sha256: null
+  sha256: 7dc0019738de3894f3ab36c6c6cebeb2f4bd3c35ae7ab46817a0129a7c2a41f6
   family_id: fam:openml:41138
   suites:
   - amlb-classification-all
@@ -1893,7 +1893,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41142/dataset_41142.pq
   parquet_bytes: 13282322
-  sha256: null
+  sha256: e1d7da485d3a1e9ef9c540d5180d4e7b99e8a20dacaa11a1e2f22d3fcb6b280e
   family_id: fam:openml:41142
   suites:
   - amlb-classification-all
@@ -1912,7 +1912,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41143/dataset_41143.pq
   parquet_bytes: 180171
-  sha256: null
+  sha256: 135cf80247de7320372ced2fa41e898790f9877007c5c1d1e6cdd0c1a449d992
   family_id: fam:openml:41143
   suites:
   - amlb-classification-all
@@ -1931,7 +1931,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41144/dataset_41144.pq
   parquet_bytes: 1065664
-  sha256: null
+  sha256: 958989cbd807d04ed7b8fbbadb8cf32a2b300f63414106fb5058471dd24c994e
   family_id: fam:openml:41144
   suites:
   - amlb-classification-all
@@ -1950,7 +1950,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41145/dataset_41145.pq
   parquet_bytes: 13198550
-  sha256: null
+  sha256: d68178a4e2945df609d24099986871b019fbd03faa63ec746272d4728b3531f5
   family_id: fam:openml:41145
   suites:
   - amlb-classification-all
@@ -1969,7 +1969,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41146/dataset_41146.pq
   parquet_bytes: 201501
-  sha256: null
+  sha256: 9983091a2bef47f0062693013faad4dda5b0cead85056b5ddec94a3656890fa3
   family_id: fam:openml:41146
   suites:
   - amlb-classification-all
@@ -1988,7 +1988,7 @@ tables:
   n_missing: 2734000
   parquet_url: https://data.openml.org/datasets/0004/41147/dataset_41147.pq
   parquet_bytes: 17825792
-  sha256: null
+  sha256: 322661c0bca4f6f7bb208eaa7782170294bf36e37e6aecb97018f8ac4185f7e8
   family_id: fam:openml:41147
   suites:
   - amlb-classification-all
@@ -2007,7 +2007,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41150/dataset_41150.pq
   parquet_bytes: 51836292
-  sha256: null
+  sha256: d6e1dd4c395e1ef456a048b55e10ed662e30203e8ebab2f3216f680c9d439646
   family_id: fam:openml:41150
   suites:
   - amlb-classification-all
@@ -2026,7 +2026,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41156/dataset_41156.pq
   parquet_bytes: 64695
-  sha256: null
+  sha256: 43516097238c40d63ab8a77c98248d53df53807f83d6b85b56dc98c3be133cce
   family_id: fam:openml:41156
   suites:
   - amlb-classification-all
@@ -2045,7 +2045,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41158/dataset_41158.pq
   parquet_bytes: 3145064
-  sha256: null
+  sha256: 99a9ea9f00a81e567ab6919ea239c561742c101702bbb82d3ab0b4bf3107d8a8
   family_id: fam:openml:41158
   suites:
   - amlb-classification-all
@@ -2064,7 +2064,7 @@ tables:
   n_missing: 149271
   parquet_url: https://data.openml.org/datasets/0004/41162/dataset_41162.pq
   parquet_bytes: 2636193
-  sha256: null
+  sha256: 0cc49df3b51fbf8ad91f99d554304c3e50b82e03ce2e5d929094894a6fd9e310
   family_id: fam:openml:41162
   suites:
   - amlb-classification-all
@@ -2083,7 +2083,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41164/dataset_41164.pq
   parquet_bytes: 1288714
-  sha256: null
+  sha256: 48511b681ef5071c5c08a16acab61a0b8140e790738142876bf2386f0abe4eca
   family_id: fam:openml:41164
   suites:
   - amlb-classification-all
@@ -2102,7 +2102,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41166/dataset_41166.pq
   parquet_bytes: 17359849
-  sha256: null
+  sha256: 83fa9d2b03b9954a3f7fd56f0208a153e7ee67a6e4102ccbcfba30291c129379
   family_id: fam:openml:41166
   suites:
   - amlb-classification-all
@@ -2121,7 +2121,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41167/dataset_41167.pq
   parquet_bytes: 43627185
-  sha256: null
+  sha256: 003a8db423806a1415fb7cee051c669fab452dd17a6071a9dfe130fb63ee08dd
   family_id: fam:openml:41167
   suites:
   - amlb-classification-all
@@ -2140,7 +2140,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41168/dataset_41168.pq
   parquet_bytes: 37740384
-  sha256: null
+  sha256: 67c0583843715eb45c65e3f4a8a4196067c3a4d7100c792e14c4f4a1372093d1
   family_id: fam:openml:41168
   suites:
   - amlb-classification-all
@@ -2159,7 +2159,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41169/dataset_41169.pq
   parquet_bytes: 11534336
-  sha256: null
+  sha256: 7ef880cc98cbcd18318b801cc3ff1ef5124d950926ce7c0979442f040bed647f
   family_id: fam:openml:41169
   suites:
   - amlb-classification-all
@@ -2178,7 +2178,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/41540/dataset_41540.pq
   parquet_bytes: 897715
-  sha256: null
+  sha256: ad576e8ea12fe8ecbe33f9743820f6e8c4e334b118a4c916748e45f95634bd54
   family_id: fam:openml:41540
   suites:
   - amlb-regression
@@ -2197,7 +2197,7 @@ tables:
   n_missing: 27150
   parquet_url: https://data.openml.org/datasets/0004/41980/dataset_41980.pq
   parquet_bytes: 386979
-  sha256: null
+  sha256: f87bd8db464fdc11e98abb98f48a5d8908d3cb864b3a9605a0a0bc9d5a8c3a8a
   family_id: fam:openml:41980
   suites:
   - amlb-regression
@@ -2216,7 +2216,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42225/dataset_42225.pq
   parquet_bytes: 519980
-  sha256: null
+  sha256: a8bed5e78fc346a17585171d310d949e33b1d18def72660e68f5e9b82f69e6de
   family_id: fam:openml:42225
   suites:
   - amlb-regression
@@ -2235,7 +2235,7 @@ tables:
   n_missing: 6965
   parquet_url: https://data.openml.org/datasets/0004/42563/dataset_42563.pq
   parquet_bytes: 152212
-  sha256: null
+  sha256: a9feddbb2451a81d42934d311586e268e5cc92e0e9de03350bde6329baec64cb
   family_id: fam:openml:42563
   suites:
   - amlb-regression
@@ -2254,7 +2254,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42570/dataset_42570.pq
   parquet_bytes: 374432
-  sha256: null
+  sha256: 9c49eeef507de5c290f34ba0de90f466f9d5144f8ed8d1c21db563c2e2a88b7a
   family_id: fam:openml:42570
   suites:
   - amlb-regression
@@ -2273,7 +2273,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42571/dataset_42571.pq
   parquet_bytes: 9481343
-  sha256: null
+  sha256: ac21667aef2bc755dd2f5911ccbdc659aff58322d2ebace284a0d46d846b2933
   family_id: fam:openml:42571
   suites:
   - amlb-regression
@@ -2292,7 +2292,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42688/dataset_42688.pq
   parquet_bytes: 170556
-  sha256: null
+  sha256: 19c4f64ff1fc91bc0182dc9c2f2e41460bf69a5c991ca0a85c5943ccaa5b2efb
   family_id: fam:openml:42688
   suites:
   - amlb-regression
@@ -2311,7 +2311,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42705/dataset_42705.pq
   parquet_bytes: 290828181
-  sha256: null
+  sha256: 28acc6892d750abe6f7b4f01e622b41811a92597984c363db7a1f3a39505c28b
   family_id: fam:openml:42705
   suites:
   - amlb-regression
@@ -2330,7 +2330,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42724/dataset_42724.pq
   parquet_bytes: 7733402
-  sha256: null
+  sha256: 5988dac16bff5942545ac3a195b7c34408d7464f7879a5f6b39d5a5874858971
   family_id: fam:openml:42724
   suites:
   - amlb-regression
@@ -2349,7 +2349,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42726/dataset_42726.pq
   parquet_bytes: 70798
-  sha256: null
+  sha256: b0a90f603f109ffc2812b353203e2fa2db5292607ddb561fdbf853326d2afc80
   family_id: fam:openml:42726
   suites:
   - amlb-regression
@@ -2368,7 +2368,7 @@ tables:
   n_missing: 104249
   parquet_url: https://data.openml.org/datasets/0004/42727/dataset_42727.pq
   parquet_bytes: 964363
-  sha256: null
+  sha256: 28652bbbe7581dbe0495d3367f1ca5c067f43bbfb9d7a829436c5ba157236a59
   family_id: fam:openml:42727
   suites:
   - amlb-regression
@@ -2387,7 +2387,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42729/dataset_42729.pq
   parquet_bytes: 4435665
-  sha256: null
+  sha256: cc2b3460703e9485f70048cadfd1231bb21f79df2d48708fb3786aa6954c433c
   family_id: fam:openml:42729
   suites:
   - amlb-regression
@@ -2406,7 +2406,7 @@ tables:
   n_missing: 39202
   parquet_url: https://data.openml.org/datasets/0004/42730/dataset_42730.pq
   parquet_bytes: 356062
-  sha256: null
+  sha256: 11228dcf15b59431276ef6fa62c8fa4ed815b8df0e392736ddb21fefdbdc7b50
   family_id: fam:openml:42730
   suites:
   - amlb-regression
@@ -2425,7 +2425,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42731/dataset_42731.pq
   parquet_bytes: 731778
-  sha256: null
+  sha256: 02930421659bd5c0a460298822f7bdf545624102056d5e4b8e0484ceb5da81d4
   family_id: fam:openml:42731
   suites:
   - amlb-regression
@@ -2444,7 +2444,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42733/dataset_42733.pq
   parquet_bytes: 1485204
-  sha256: null
+  sha256: 8904ac5fda29ed793fb06c83ffb17907c3b331df1444192badbae84d1a683bca
   family_id: fam:openml:42733
   suites:
   - amlb-classification-all
@@ -2463,7 +2463,7 @@ tables:
   n_missing: 154107
   parquet_url: https://data.openml.org/datasets/0004/42734/dataset_42734.pq
   parquet_bytes: 637932
-  sha256: null
+  sha256: 0abfcf1a1c83360fc4016c95ff08d66448a80652c2c25641e95b8d628122c2a4
   family_id: fam:openml:42734
   suites:
   - amlb-classification-all
@@ -2482,7 +2482,7 @@ tables:
   n_missing: 846458
   parquet_url: https://data.openml.org/datasets/0004/42742/dataset_42742.pq
   parquet_bytes: 13679222
-  sha256: null
+  sha256: 8b0cfdc8729fd5eff4977d5b1c008ec3aa99367527b97d6a741bd51a798b0505
   family_id: fam:openml:42742
   suites:
   - amlb-classification-all
@@ -2501,7 +2501,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/42769/dataset_42769.pq
   parquet_bytes: 81834171
-  sha256: null
+  sha256: 3b3dc3f6e17182eb9e5cee9548375d69564696344f4da74e24ac1cc18585bba9
   family_id: fam:openml:42769
   suites:
   - amlb-classification-all
@@ -2520,7 +2520,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/43071/dataset_43071.pq
   parquet_bytes: 285253
-  sha256: null
+  sha256: 4b839ec90050e20f74b6c05a4b8f634eb01b92d4775326b6fcafbc0669eab235
   family_id: fam:openml:43071
   suites:
   - amlb-regression
@@ -2539,7 +2539,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44956/dataset_44956.pq
   parquet_bytes: 70654
-  sha256: null
+  sha256: fdc6dae726ca82b9e72c882886fc003e7de5d5dc595afc7ca8e7078d633a2fac
   family_id: fam:openml:42726
   suites:
   - OpenML-CTR23
@@ -2558,7 +2558,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44957/dataset_44957.pq
   parquet_bytes: 16758
-  sha256: null
+  sha256: 20ce7442ec184bc13802cdbefc43cc9a5a8cec0e5fb039dd6ea28a3789ce255d
   family_id: fam:openml:44957
   suites:
   - OpenML-CTR23
@@ -2577,7 +2577,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44958/dataset_44958.pq
   parquet_bytes: 23551
-  sha256: null
+  sha256: aa9699ec108717ef89584f2533048ba957626bb5d1416dfe5b61f68214559150
   family_id: fam:openml:44958
   suites:
   - OpenML-CTR23
@@ -2596,7 +2596,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44959/dataset_44959.pq
   parquet_bytes: 28993
-  sha256: null
+  sha256: ab13da392e5f9e2723bca35c3a835246d08cf6592b6cef71c3eba99a51386c91
   family_id: fam:openml:44959
   suites:
   - OpenML-CTR23
@@ -2615,7 +2615,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44960/dataset_44960.pq
   parquet_bytes: 15977
-  sha256: null
+  sha256: 2372901f9210207d9e6d98aa3e5b819bc4a4b6fd40439d2938d4c9719245adac
   family_id: fam:openml:44960
   suites:
   - OpenML-CTR23
@@ -2634,7 +2634,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44962/dataset_44962.pq
   parquet_bytes: 18719
-  sha256: null
+  sha256: ab189460ac8f4f45e6d77cb1a45e8955efa46b0168a50507d5f7eea3708d39aa
   family_id: fam:openml:44962
   suites:
   - OpenML-CTR23
@@ -2653,7 +2653,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44963/dataset_44963.pq
   parquet_bytes: 2745405
-  sha256: null
+  sha256: 8dec019ca95e818d0ba232a8a56da3e80e97df6d1e92984e8671ea18b3d8adee
   family_id: fam:openml:44963
   suites:
   - OpenML-CTR23
@@ -2672,7 +2672,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44964/dataset_44964.pq
   parquet_bytes: 7086494
-  sha256: null
+  sha256: 4b49f014079c0a7d9aa8d26cc1d483b788d82efdfc31e5532f5333c6a6c34058
   family_id: fam:openml:44964
   suites:
   - OpenML-CTR23
@@ -2691,7 +2691,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44965/dataset_44965.pq
   parquet_bytes: 1074376
-  sha256: null
+  sha256: 0592a3b32701f54184162507418a66987be73c150f5cc74e514ec3f08051f0fb
   family_id: fam:openml:44965
   suites:
   - OpenML-CTR23
@@ -2710,7 +2710,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44966/dataset_44966.pq
   parquet_bytes: 12486
-  sha256: null
+  sha256: b7970a1ccfe61e8775d8e4c94e52a0dcb6e121f3e0d8015a0ab831625ddd41b2
   family_id: fam:openml:44966
   suites:
   - OpenML-CTR23
@@ -2729,7 +2729,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44967/dataset_44967.pq
   parquet_bytes: 28526
-  sha256: null
+  sha256: 392bad0e6113e69c7eb29e8e46b318684be42203ba4068e6be3e534a598754f5
   family_id: fam:openml:44967
   suites:
   - OpenML-CTR23
@@ -2748,7 +2748,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44969/dataset_44969.pq
   parquet_bytes: 612098
-  sha256: null
+  sha256: c6d54fc6df414bcdd05d1e37979c4ab0b9da46722a668323f81d675e2c4fe9d3
   family_id: fam:openml:44969
   suites:
   - OpenML-CTR23
@@ -2767,7 +2767,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44970/dataset_44970.pq
   parquet_bytes: 24573
-  sha256: null
+  sha256: 37a4d5b1d2ecbdf478222d2fefc0dc0e34a5f8c103199994bbca3657ac9cc951
   family_id: fam:openml:44970
   suites:
   - OpenML-CTR23
@@ -2786,7 +2786,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44971/dataset_44971.pq
   parquet_bytes: 76652
-  sha256: null
+  sha256: 02841e28bce7012037830f9095c249746b9847e1f82576faa9a2fa0e6737564a
   family_id: fam:openml:287
   suites:
   - OpenML-CTR23
@@ -2805,7 +2805,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44972/dataset_44972.pq
   parquet_bytes: 34260
-  sha256: null
+  sha256: 90c269aa8c026a41f9e46a788e63b742c06d318b90a84a6aba3252ecfe82bf93
   family_id: fam:openml:287
   suites:
   - OpenML-CTR23
@@ -2824,7 +2824,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44973/dataset_44973.pq
   parquet_bytes: 1279036
-  sha256: null
+  sha256: b2880dc35533465b4145c374806f90b5e3856de4faf473e43adb069a6e39ec6b
   family_id: fam:openml:44973
   suites:
   - OpenML-CTR23
@@ -2843,7 +2843,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44974/dataset_44974.pq
   parquet_bytes: 348437
-  sha256: null
+  sha256: 2f616f1217d05f6efd91cbe01ec88b627921d2c2dc654a7a70b7d0576bfc3651
   family_id: fam:openml:44974
   suites:
   - OpenML-CTR23
@@ -2862,7 +2862,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44975/dataset_44975.pq
   parquet_bytes: 28390462
-  sha256: null
+  sha256: 89a009e1fc10a12e910a57b4c8d558ebf4615129c67f61723d0533337b84135d
   family_id: fam:openml:44975
   suites:
   - OpenML-CTR23
@@ -2881,7 +2881,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44976/dataset_44976.pq
   parquet_bytes: 9115586
-  sha256: null
+  sha256: b49cde3b0190d948d0ebfa7ea1ab1bad9c00964c88d0bef56b7e01ddbf374fbf
   family_id: fam:openml:44976
   suites:
   - OpenML-CTR23
@@ -2900,7 +2900,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44977/dataset_44977.pq
   parquet_bytes: 412640
-  sha256: null
+  sha256: 6a7707eaff0d367045128aa474d623524893e6b394b598ec508aa7dfcf8423c0
   family_id: fam:openml:44977
   suites:
   - OpenML-CTR23
@@ -2919,7 +2919,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44978/dataset_44978.pq
   parquet_bytes: 451488
-  sha256: null
+  sha256: c5c039e21376bd6745c78f393cda20963e4d01af4f3c7f5a81f00ca6d4b89637
   family_id: fam:openml:44978
   suites:
   - OpenML-CTR23
@@ -2938,7 +2938,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44979/dataset_44979.pq
   parquet_bytes: 521367
-  sha256: null
+  sha256: 46503db4126cee8e626f497c19051f9b7bddb7b8fcdcad4c3174d788390b3de7
   family_id: fam:openml:42225
   suites:
   - OpenML-CTR23
@@ -2957,7 +2957,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44980/dataset_44980.pq
   parquet_bytes: 716712
-  sha256: null
+  sha256: f5a5a1ac2fba8ff5364671fa2cce2441220840166b81a54fc0bf37eded060a75
   family_id: fam:openml:44980
   suites:
   - OpenML-CTR23
@@ -2976,7 +2976,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44981/dataset_44981.pq
   parquet_bytes: 2624897
-  sha256: null
+  sha256: ff39ebf53234388cb50ced5ea6778e36c0bbed073b6c1e36ad1a657b11af5e11
   family_id: fam:openml:44981
   suites:
   - OpenML-CTR23
@@ -2995,7 +2995,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44983/dataset_44983.pq
   parquet_bytes: 1107254
-  sha256: null
+  sha256: e79bd366559e23de3472bbeeef74b1a818b081d5e42d57b95bfcf7123883e055
   family_id: fam:openml:44983
   suites:
   - OpenML-CTR23
@@ -3014,7 +3014,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44984/dataset_44984.pq
   parquet_bytes: 131711
-  sha256: null
+  sha256: 823c50b089016402b8133f9f53ce391e129ec0f2a92328efdb86d701db17fd4a
   family_id: fam:openml:44984
   suites:
   - OpenML-CTR23
@@ -3033,7 +3033,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44987/dataset_44987.pq
   parquet_bytes: 12438
-  sha256: null
+  sha256: 74c62b5fed77a62b3097e28127ae80f7041b004aa76d4f08fbc9e8fc446230cf
   family_id: fam:openml:44987
   suites:
   - OpenML-CTR23
@@ -3052,7 +3052,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44989/dataset_44989.pq
   parquet_bytes: 566778
-  sha256: null
+  sha256: 8a129f136c339324454a60179c2fec5ebcba1ca6451bfef46237607b97b8745f
   family_id: fam:openml:44989
   suites:
   - OpenML-CTR23
@@ -3071,7 +3071,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44990/dataset_44990.pq
   parquet_bytes: 171362
-  sha256: null
+  sha256: e1c34cceaca135cdf3618aa917ee01701271336070b5e90e761888eb702fcda4
   family_id: fam:openml:42688
   suites:
   - OpenML-CTR23
@@ -3090,7 +3090,7 @@ tables:
   n_missing: 69696
   parquet_url: https://data.openml.org/datasets/0004/44992/dataset_44992.pq
   parquet_bytes: 101646
-  sha256: null
+  sha256: 89b001f7f618e33b26b40ee1674521eb86fb0022820c1149ac24cada400fdd30
   family_id: fam:openml:44992
   suites:
   - OpenML-CTR23
@@ -3109,7 +3109,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44993/dataset_44993.pq
   parquet_bytes: 241267
-  sha256: null
+  sha256: 24af6243d1a3a4709b66e5252f1d5244addbbee34532929a86f75bfa266369ce
   family_id: fam:openml:44993
   suites:
   - OpenML-CTR23
@@ -3128,7 +3128,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/44994/dataset_44994.pq
   parquet_bytes: 22828
-  sha256: null
+  sha256: eb6f68449c8722a4d4848cbbb9fdddd34fad4211483c182906d8dcdff32b8c28
   family_id: fam:openml:44994
   suites:
   - OpenML-CTR23
@@ -3147,7 +3147,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/45012/dataset_45012.pq
   parquet_bytes: 493497
-  sha256: null
+  sha256: 7a673e0d938ac72a4226f3f013a653e8cae040ba57d34c3355b85c4608558325
   family_id: fam:openml:45012
   suites:
   - OpenML-CTR23
@@ -3166,7 +3166,7 @@ tables:
   n_missing: 0
   parquet_url: https://data.openml.org/datasets/0004/45402/dataset_45402.pq
   parquet_bytes: 193981
-  sha256: null
+  sha256: fe3c645707d846932c7e7df37f44ad9a700a7715dbc66a51a71e87190e2d6849
   family_id: fam:openml:45402
   suites:
   - OpenML-CTR23
