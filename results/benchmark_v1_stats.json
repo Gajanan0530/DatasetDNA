@@ -1,0 +1,104 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-13T15:03:57+00:00",
+    "git_dirty": false,
+    "git_sha": "d71cdd7c8b1211f52c0675a7491fe496261522bb",
+    "seed": 20260101
+  },
+  "result": {
+    "base_tables_by_split": {
+      "test": 24,
+      "train": 116,
+      "val": 25
+    },
+    "by_edge": {
+      "PARENT_OF": 1630,
+      "SIBLING": 326,
+      "UNRELATED": 489
+    },
+    "by_label": {
+      "COLUMN_SUBSET": 395,
+      "EXACT_COPY": 93,
+      "MERGE": 163,
+      "NOISE": 193,
+      "NUMERIC_TRANSFORM": 611,
+      "RECODE": 217,
+      "ROW_SUBSET": 611,
+      "TARGET_CHANGE": 99
+    },
+    "by_split": {
+      "test": 360,
+      "train": 1710,
+      "val": 375
+    },
+    "by_split_kind": {
+      "test": {
+        "false_friend": 24,
+        "grandparent": 24,
+        "merge": 24,
+        "parent_child": 192,
+        "sibling": 48,
+        "unrelated": 48
+      },
+      "train": {
+        "false_friend": 114,
+        "grandparent": 114,
+        "merge": 114,
+        "parent_child": 912,
+        "sibling": 228,
+        "unrelated": 228
+      },
+      "val": {
+        "false_friend": 25,
+        "grandparent": 25,
+        "merge": 25,
+        "parent_child": 200,
+        "sibling": 50,
+        "unrelated": 50
+      }
+    },
+    "chain_length": {
+      "0": 163,
+      "1": 608,
+      "2": 481,
+      "3": 256,
+      "4": 86,
+      "5": 26,
+      "6": 10
+    },
+    "chain_sampling_failures": 0,
+    "families_by_split": {
+      "test": 20,
+      "train": 109,
+      "val": 20
+    },
+    "manifest_sha256": {
+      "test": "a9b14aecb33357a18c2a09865a699b100bdc276313dec70d06b20b1fbcbcc58a",
+      "train": "0937ef67952a55674c2e65b0f8c581d0acc137bf9d71cee141e946bef513c070",
+      "val": "b77fbac32914177f4790fc5985805e2fb639682dcbaf26d28438e8f33f19e195"
+    },
+    "materialization": {
+      "cols": {
+        "max": 1778,
+        "median": 22.0,
+        "min": 3
+      },
+      "failed_pairs": [],
+      "n_distinct_tables": 2644,
+      "n_failed_pairs": 0,
+      "rows": {
+        "max": 20000,
+        "median": 3772.0,
+        "min": 48
+      }
+    },
+    "n_bases_in_registry": 165,
+    "n_bases_missing_from_cache": 0,
+    "n_bases_used": 163,
+    "n_pairs": 2445,
+    "skipped_bases": {
+      "openml:41147": "load failed: ArrowInvalid",
+      "openml:41169": "load failed: ArrowInvalid"
+    }
+  }
+}
