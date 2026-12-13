@@ -724,3 +724,82 @@ def test_unicode_column_names() -> None:
     check_invariants(df, res)
     res2 = call("recode_categories", df, column="ville_é")
     check_invariants(df, res2)
+
+
+# ----------------------------------------------------------------------------- contract v1.2
+
+
+def test_change_target_relabel_uses_new_names() -> None:
+    df = pd.DataFrame({"y": [0, 1] * 10, "x": range(20)})
+    for seed in range(20):
+        out = call("change_target", df, seed=seed, target="y", mode="relabel").child["y"]
+        old = {str(v) for v in df["y"].unique()} | set(df["y"].unique().tolist())
+        assert set(out.unique().tolist()).isdisjoint(old), f"seed {seed}: kept an old class name"
+
+
+@pytest.mark.parametrize("strategy", ["uniform", "quantile"])
+def test_bin_numeric_constant_column_raises(strategy: str) -> None:
+    df = pd.DataFrame({"x": [5.0] * 6, "y": range(6)})
+    with pytest.raises(ValueError):
+        call("bin_numeric", df, column="x", n_bins=3, strategy=strategy)
+
+
+NUMERIC_VALUE_CASES: list[tuple[str, dict[str, Any]]] = [
+    ("filter_rows", {"keep_frac": 0.5}),
+    ("round_numeric", {"step": 1.0}),
+    ("scale_numeric", {"factor": 2.0}),
+    ("standardize", {}),
+    ("bin_numeric", {"n_bins": 3, "strategy": "uniform"}),
+    ("add_gaussian_noise", {"rel_scale": 0.1}),
+]
+CATEGORY_VALUE_CASES: list[tuple[str, dict[str, Any]]] = [
+    ("filter_rows", {"keep_frac": 0.5}),
+    ("recode_categories", {}),
+    ("integer_encode", {"order": "sorted"}),
+    ("one_hot", {}),
+]
+
+
+@pytest.mark.parametrize(("fn_name", "params"), NUMERIC_VALUE_CASES)
+def test_all_missing_numeric_column_raises(fn_name: str, params: dict[str, Any]) -> None:
+    df = pd.DataFrame({"x": [np.nan] * 4, "y": range(4)})
+    with pytest.raises(ValueError):
+        call(fn_name, df, column="x", **params)
+
+
+@pytest.mark.parametrize(("fn_name", "params"), CATEGORY_VALUE_CASES)
+def test_all_missing_category_column_raises(fn_name: str, params: dict[str, Any]) -> None:
+    df = pd.DataFrame({"c": pd.Series([pd.NA] * 4, dtype="string"), "y": range(4)})
+    with pytest.raises(ValueError):
+        call(fn_name, df, column="c", **params)
+
+
+def test_round_numeric_decimal_steps_are_clean() -> None:
+    df = pd.DataFrame({"x": [0.3, 1.1, 2.7, 0.06, 12.34], "y": range(5)})
+    out = call("round_numeric", df, column="x", step=0.1).child["x"].tolist()
+    assert out == [0.3, 1.1, 2.7, 0.1, 12.3]
+    out2 = call("round_numeric", df, column="x", step=0.01).child["x"].tolist()
+    assert out2 == [0.3, 1.1, 2.7, 0.06, 12.34]
+
+
+def test_round_numeric_nullable_int_keeps_dtype() -> None:
+    df = pd.DataFrame({"x": pd.array([11, 26, None, 44], dtype="Int64"), "y": range(4)})
+    out = call("round_numeric", df, column="x", step=10.0).child["x"]
+    assert str(out.dtype) == "Int64"
+    assert out.isna().tolist() == [False, False, True, False]
+    assert out.dropna().tolist() == [10, 30, 40]
+
+
+@pytest.mark.parametrize(
+    ("fn_name", "params"),
+    [
+        ("recode_categories", {}),
+        ("integer_encode", {"order": "sorted"}),
+        ("one_hot", {}),
+    ],
+)
+def test_category_mutations_accept_integer_columns(fn_name: str, params: dict[str, Any]) -> None:
+    df = make_table()
+    res = call(fn_name, df, column="label", **params)
+    check_invariants(df, res)
+    assert res.labels == frozenset({L.RECODE})

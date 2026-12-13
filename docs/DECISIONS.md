@@ -53,3 +53,14 @@ Created through the environment approval prompt on 2026-12-13. It allows only th
 
 ## D-014 `recode_categories` must produce new names (Phase 1, assistant clarification; owner may object)
 The owner's first implementation shuffled the existing category names among themselves. That fit the v1 contract wording, which was ambiguous. The test already required new names. The contract now says so explicitly. Reason: a permutation can leave some or all categories unchanged, which would make the RECODE label false in the ground truth.
+
+## D-015 Mutation contract v1.2 (Phase 1, owner agreed in chat 2026-12-13)
+These came out of review round 1 of `benchmark/mutations.py`:
+- `change_target` relabel must produce new class names. A shuffle left the target unchanged for 91 of 200 seeds in a 2-class check, run during the review and not committed under `results/`.
+- `bin_numeric` refuses a constant column.
+- Every value mutation refuses a column with no non-missing values.
+
+These are clarifications of what the contract already implied, with tests added:
+- Categorical mutations refuse only float columns; integer columns are valid categories.
+- Decimal rounding gives clean d-decimal numbers.
+- `Int64` input keeps its dtype under `round_numeric`.

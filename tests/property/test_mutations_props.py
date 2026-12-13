@@ -194,3 +194,17 @@ def test_input_never_modified(df: pd.DataFrame, seed: int) -> None:
     m.round_numeric(df, gen(seed), column="f", step=1.0)
     m.add_id_column(df, gen(seed))
     pd.testing.assert_frame_equal(df, before)
+
+
+@given(
+    df=tables(),
+    seed=seeds,
+    decimals=st.integers(0, 4),
+)
+def test_round_to_power_of_ten_gives_clean_decimals(
+    df: pd.DataFrame, seed: int, decimals: int
+) -> None:
+    step = 10.0**-decimals
+    out = m.round_numeric(df, gen(seed), column="f", step=step).child["f"].dropna()
+    for v in out.tolist():
+        assert v == float(f"{v:.{decimals}f}"), f"{v!r} is not a clean {decimals}-decimal number"
