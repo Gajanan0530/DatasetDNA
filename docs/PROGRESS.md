@@ -4,7 +4,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 
-**Status:** the owner wrote `benchmark/mutations.py` (commit 4986b5b, authored by the owner). 200 of 200 contract tests pass. CI is red on ruff lint only. Review round 1 has 10 findings, given in chat; the explain check is pending.
+**Status:** the `benchmark/mutations.py` (OWNER) module loop is closed on 2026-12-13. The owner wrote it in commits 4986b5b, 544cf8a and 22121b7. Contract v1.3. 225 of 225 contract tests pass, and CI is green (https://github.com/Gajanan0530/DatasetDNA/actions/runs/49111477974). The three review rounds produced 10 findings, then 2, then 0. Explain check: pass. The owner also found two bugs in the assistant's property tests (all-missing `f` from the strategy; sampling before rounding); both were fixed in the tests.
 
 **Done so far (ASSISTANT)**
 - Network: the personal environment `datasetdna` was approved (D-011). Research pass 2 is in `docs/RESEARCH_NOTES.md`; most items are now verified.

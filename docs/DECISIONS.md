@@ -67,3 +67,6 @@ These are clarifications of what the contract already implied, with tests added:
 
 ## D-016 `round_numeric` widens small integer types (Phase 1, owner decision 2026-12-13)
 Rounding can push a value outside a small integer type: `int8` 125 rounded to 10 gives 130. In review round 2, `int8` and `Int8` crashed with unclear errors. The owner chose to widen the column to `int64` (or `Int64` when nullable) when the values no longer fit, rather than refuse. Reason: OpenML Parquet files may use small integer types, and the generator should not crash on them.
+
+## D-017 Editor settings committed (Phase 1, owner asked)
+`.vscode/settings.json` makes VS Code format Python with the Ruff extension, using the project's 100-character limit from `pyproject.toml`, and keep the final newline. `.editorconfig` sets the same basics for other editors. Reason: the owner's editor was wrapping lines at 88 characters and stripping the final newline on save, so ruff lint kept failing after it had been fixed.

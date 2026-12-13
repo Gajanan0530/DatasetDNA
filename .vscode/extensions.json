@@ -1,0 +1,4 @@
+{
+  "recommendations": ["charliermarsh.ruff", "ms-python.python", "ms-python.mypy-type-checker"],
+  "unwantedRecommendations": ["ms-python.black-formatter", "ms-python.autopep8"]
+}
