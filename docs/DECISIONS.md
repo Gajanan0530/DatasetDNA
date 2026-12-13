@@ -50,3 +50,6 @@ Created through the environment approval prompt on 2026-12-13. It allows only th
 - The OpenML data description gives a `parquet_url` on data.openml.org, which is allowed. The ARFF link sits on bare openml.org, which is not.
 - OpenML's authentication docs say reading needs no account.
 - If a key turns out to be needed, the assistant asks the owner first.
+
+## D-014 `recode_categories` must produce new names (Phase 1, assistant clarification; owner may object)
+The owner's first implementation shuffled the existing category names among themselves. That fit the v1 contract wording, which was ambiguous. The test already required new names. The contract now says so explicitly. Reason: a permutation can leave some or all categories unchanged, which would make the RECODE label false in the ground truth.

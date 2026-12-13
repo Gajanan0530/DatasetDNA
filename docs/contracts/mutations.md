@@ -1,6 +1,6 @@
 # Contract: `benchmark/mutations.py` (OWNER)
 
-Status: draft v1 (Phase 1). Tests: `tests/unit/test_mutations.py`, `tests/property/test_mutations_props.py`.
+Status: draft v1.1 (Phase 1). v1.1 (2026-12-13): `recode_categories` must produce new names; the v1 wording was ambiguous. Tests: `tests/unit/test_mutations.py`, `tests/property/test_mutations_props.py`.
 The owner may propose changes to this contract. The tests change with it, and are never weakened only to pass.
 
 ## Purpose
@@ -61,7 +61,7 @@ Signature: `f(df: pd.DataFrame, rng: np.random.Generator, *, ...) -> MutationRes
 | `scale_numeric` | `column: str`, `factor: float` != 0, `offset: float = 0.0` | NUMERIC_TRANSFORM | `x * factor + offset` (unit change). |
 | `standardize` | `column: str` | NUMERIC_TRANSFORM | `(x - mean) / std`, population std (ddof = 0), missing values ignored. |
 | `bin_numeric` | `column: str`, `n_bins: int` >= 2, `strategy: "uniform" \| "quantile"` | NUMERIC_TRANSFORM | Replaces values with bin codes 0..n_bins-1. |
-| `recode_categories` | `column: str` | RECODE | Renames each category through a random one-to-one mapping. |
+| `recode_categories` | `column: str` | RECODE | Renames each category through a random one-to-one mapping **to new names that do not occur in the parent column** (for example `cat_0` … `cat_{k-1}`, assigned in random order). A permutation of the existing names is not allowed: it can leave categories unchanged and would make the RECODE label false. |
 | `integer_encode` | `column: str`, `order: "sorted" \| "random"` | RECODE | Categories become integer codes 0..k-1. |
 | `one_hot` | `column: str` | RECODE | Replaces `column` with k 0/1 columns named `f"{column}__{j}"` for j in 0..k-1, appended at the end. |
 | `change_target` | `target: str`, `mode: "relabel" \| "binarize" \| "merge"` | TARGET_CHANGE | **relabel:** one-to-one rename of the classes. **binarize:** one class chosen by `rng` becomes 1, all others 0. **merge:** two classes chosen by `rng` become one (the second takes the first's value). |
