@@ -7,7 +7,7 @@ This file is the single source of truth for who writes each source file (Builder
 
 Rows in the OWNER table change only when the owner asks in chat. Every OWNER path below has a matching `Edit(...)` deny rule in `.claude/settings.json`; `tests/unit/test_ownership_guardrails.py` fails if the two drift apart.
 
-Status: **draft, awaiting owner approval** (Phase 0 checkpoint).
+Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 
 ## OWNER files
 

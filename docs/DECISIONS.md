@@ -33,3 +33,9 @@ Created empty in Phase 0 so the package imports. They never re-export OWNER code
 
 ## D-009 Formatting is check-only in shared commands (Phase 0, assistant)
 `make lint` and pre-commit run `ruff format --check`, never the writing form, so no command the assistant runs can reformat an OWNER file. The assistant formats only its own files, by explicit path.
+
+## D-010 Kaggle is a dataset source, stretch only (Phase 0, owner)
+Kaggle would be used for datasets (re-uploads of classic tables are rich real lineage families), not code. It needs an account and API key, its terms restrict scraping and redistribution, and many uploads have unclear licenses. It stays in the stretch backlog and needs the owner's written approval of its terms before any use.
+
+## D-011 Personal cloud environment `datasetdna` (Phase 1, owner approved)
+Created through the environment approval prompt on 2026-12-13. It allows only these hosts: www.openml.org, api.openml.org, data.openml.org, docs.openml.org, openml.github.io, archive.ics.uci.edu, arxiv.org and zenodo.org, plus package registries. The Default environment is unchanged. This puts D-003 into effect.

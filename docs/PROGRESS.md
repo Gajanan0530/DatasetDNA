@@ -4,7 +4,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 ## Phase 0: foundations and spec lock (2026-12-13), branch `Caesar/phase-0-foundations`
 
-**Status:** built by the assistant. Waiting on the owner checkpoint (taxonomy, hub list, `docs/OWNERSHIP.md`).
+**Status:** exit gate passed (CI green: https://github.com/Gajanan0530/DatasetDNA/actions/runs/49090998211). Owner checkpoint passed on 2026-12-13: taxonomy confirmed exactly as in the spec; hub list approved (Kaggle stays a stretch hub, see D-010); `docs/OWNERSHIP.md` approved.
 
 **Built (all ASSISTANT)**
 - uv project:
@@ -28,7 +28,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Deny-rule proof:** a Write to `benchmark/mutations.py` was refused with "File is in a directory that is denied by your permission settings", and the file was not created.
 
-**Tests:** see the phase report in chat and the CI run on the branch.
+**Tests:** `make test` 35 passed, 0 failed; `make lint` clean (ruff, ruff format --check, mypy strict).
 
 **Open items**
 - Research sources on blocked hosts are not verified yet (`docs/RESEARCH_NOTES.md`).
