@@ -81,3 +81,6 @@ The first build grouped tables into families by the same name, the same source U
 - `white_wine`, `red_wine` and `wine_quality` were in different families, although the red and white tables are row subsets of `wine_quality`. They are now one family via a local known-duplicate group.
 
 Kept on purpose: `kc1` with `kc2` and `pendigits` with `optdigits` share a specific source URL in OpenML's metadata. They may be different data. Merging too much only makes a split group bigger. It cannot leak a family across splits, so these stay merged. The rule for families is: when unsure, merge.
+
+## D-020 Full base-table download approved over the 1 GB limit (Phase 1, owner approval 2026-12-13)
+The registry's HEAD-measured Parquet total is 1,031,157,768 bytes for 165 tables (`results/phase1_registry_summary.json`). That is over the 1 GB limit, so the assistant asked the owner first. The owner chose to keep Yolanda (`openml:42705`, the largest file) and approved the full download. The files go to the gitignored cache `data/cache/openml/` (D-004) and are never committed. The fetch runs with `--allow-over-budget`.
