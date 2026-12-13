@@ -1,0 +1,9 @@
+# Default DatasetDNA settings. Environment variables prefixed DATASETDNA_ override these.
+seed: 20260101
+index_salt: datasetdna-v1-salt
+size_caps:
+  min_rows: 100
+  max_rows: 2000000
+  min_cols: 3
+  max_cols: 2000
+log_level: INFO

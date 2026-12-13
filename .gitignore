@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.mypy_cache/
+.ruff_cache/
+.pytest_cache/
+.hypothesis/
+.coverage
+coverage.xml
+htmlcov/
+dist/
+build/
+*.egg-info/
+
+# Data: never commit data (spec non-negotiable 3)
+data/
+*.csv
+*.tsv
+*.tsv.gz
+*.parquet
+*.arff
+*.feather
+
+# Tracking
+wandb/
+
+# Frontend
+web/node_modules/
+web/dist/
+
+# Local Claude settings
+.claude/settings.local.json

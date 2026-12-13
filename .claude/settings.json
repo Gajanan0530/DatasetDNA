@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "deny": [
+      "Edit(/benchmark/mutations.py)",
+      "Edit(/datasetdna/canonical/types.py)",
+      "Edit(/datasetdna/canonical/canonicalize.py)",
+      "Edit(/datasetdna/fingerprint/hashing.py)",
+      "Edit(/datasetdna/fingerprint/column_sketch.py)",
+      "Edit(/datasetdna/fingerprint/row_sketch.py)",
+      "Edit(/datasetdna/fingerprint/table_sketch.py)",
+      "Edit(/datasetdna/index/lsh.py)",
+      "Edit(/datasetdna/align/column_matcher.py)",
+      "Edit(/datasetdna/align/transforms.py)",
+      "Edit(/datasetdna/features/pair_features.py)",
+      "Edit(/datasetdna/models/relation.py)",
+      "Edit(/datasetdna/models/direction.py)",
+      "Edit(/datasetdna/models/calibrate.py)",
+      "Edit(/datasetdna/models/train.py)",
+      "Edit(/eval/metrics.py)",
+      "Edit(/datasetdna/graph/builder.py)",
+      "Edit(/datasetdna/graph/families.py)"
+    ]
+  }
+}

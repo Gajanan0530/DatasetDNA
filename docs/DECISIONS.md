@@ -1,0 +1,35 @@
+# Decisions
+
+One entry per decision. Each says what was chosen, why, and who decided. Metric targets will be recorded here after the Phase 2 baseline and never moved after seeing test results.
+
+## D-001 Python 3.12 pinned with uv (Phase 0, assistant)
+`requires-python = ">=3.12,<3.13"` and `.python-version` = 3.12, as the spec says. The machine default is 3.13; uv installs 3.12 locally. CI uses 3.12 only until the Phase 11 matrix.
+
+## D-002 Branch naming: `Caesar/<milestone>` (Phase 0, owner)
+The owner changed the branch prefix to `Caesar`. One branch per milestone: `Caesar/phase-0-foundations`, then `Caesar/phase-1-benchmark`, and so on.
+
+## D-003 Hubs and network access (Phase 0, owner + assistant)
+Owner asked for "whichever is better". Choice: keep OpenML and UCI as the primary base-table sources (as the spec says), with PMLB alongside. PMLB alone would be a narrower, less varied benchmark and a spec deviation.
+This cloud environment currently blocks openml.org, archive.ics.uci.edu, arxiv.org and zenodo.org. At the start of Phase 1 the assistant will request those hosts through the environment's approval prompt. If refused, fall back to PMLB via GitHub and log the deviation here.
+
+## D-004 Gitignored local cache of public base tables (Phase 0, owner approved)
+Exception to "delete raw right after fingerprinting": public, license-checked base tables may be kept in `data/cache/` (gitignored) while building the benchmark and training. `make clean-data` wipes it. Only recipes, hashes and manifests are committed. Crawled hub tables (Phase 8) still follow the delete-after-fingerprint rule.
+
+## D-005 Contract tests for unwritten OWNER modules skip, strict mode fails (Phase 0, assistant)
+The spec wants failing tests before the owner implements, and also a green CI exit gate. Resolution: contract test files call `tests.owner.import_owner_module(...)`. A *missing* module skips the file with "OWNER module ... not yet written". `make test-owner` sets `DATASETDNA_STRICT_OWNER=1`, which turns that skip into a failure. A module that exists but fails to import raises its real error; it is never hidden.
+
+## D-006 Package `__init__.py` files are ASSISTANT and stay empty (Phase 0, assistant)
+Created empty in Phase 0 so the package imports. They never re-export OWNER code unless the owner asks. The owner may claim any of them.
+
+## D-007 Deny rules name single files, not folders (Phase 0, assistant)
+`Edit(/datasetdna/fingerprint/hashing.py)` rather than `Edit(/datasetdna/fingerprint/**)`, so the assistant can still write `__init__.py` and neighbouring ASSISTANT files. `tests/unit/test_ownership_guardrails.py` keeps the deny list and the OWNER table in sync. Proven: a Write to `benchmark/mutations.py` was refused on 2026-12-13 ("File is in a directory that is denied by your permission settings") and no file was created.
+
+## D-008 Golden example details the spec leaves open (Phase 0, assistant)
+- Tables are generated in memory from seed 20260101; no data file is committed.
+- D is an independent sample of A, so the B/D row overlap is random but recorded in the truth dict.
+- Upload years for C and E are not in the spec; chosen as 2020 and 2018. They carry no edge, so the choice does not affect expected results.
+- Rounding is half away from zero (not numpy's half-to-even), so the result does not depend on the rounding mode.
+- `row_id` in B is drawn from 8-digit integers unrelated to A's index.
+
+## D-009 Formatting is check-only in shared commands (Phase 0, assistant)
+`make lint` and pre-commit run `ruff format --check`, never the writing form, so no command the assistant runs can reformat an OWNER file. The assistant formats only its own files, by explicit path.

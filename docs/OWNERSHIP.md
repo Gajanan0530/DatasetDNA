@@ -1,0 +1,55 @@
+# Ownership
+
+This file is the single source of truth for who writes each source file (Builder Mode, see `docs/MASTER_PROMPT.md`).
+
+- **OWNER**: written by the project owner, by hand. The assistant never creates, edits, formats or commits these files. It writes briefs, contracts and tests for them, and reviews them.
+- **ASSISTANT**: written by Claude Code.
+
+Rows in the OWNER table change only when the owner asks in chat. Every OWNER path below has a matching `Edit(...)` deny rule in `.claude/settings.json`; `tests/unit/test_ownership_guardrails.py` fails if the two drift apart.
+
+Status: **draft, awaiting owner approval** (Phase 0 checkpoint).
+
+## OWNER files
+
+| Path | Owner | Phase | Status |
+|---|---|---|---|
+| `benchmark/mutations.py` | OWNER | 1 | not started |
+| `datasetdna/canonical/types.py` | OWNER | 2 | not started |
+| `datasetdna/canonical/canonicalize.py` | OWNER | 2 | not started |
+| `datasetdna/fingerprint/hashing.py` | OWNER | 2 | not started |
+| `datasetdna/fingerprint/column_sketch.py` | OWNER | 2 | not started |
+| `datasetdna/fingerprint/row_sketch.py` | OWNER | 2 | not started |
+| `datasetdna/fingerprint/table_sketch.py` | OWNER | 2 | not started |
+| `datasetdna/index/lsh.py` | OWNER | 3 | not started |
+| `datasetdna/align/column_matcher.py` | OWNER | 3 | not started |
+| `datasetdna/align/transforms.py` | OWNER | 3 | not started |
+| `datasetdna/features/pair_features.py` | OWNER | 4 | not started |
+| `datasetdna/models/relation.py` | OWNER | 4 | not started |
+| `datasetdna/models/direction.py` | OWNER | 4 | not started |
+| `datasetdna/models/calibrate.py` | OWNER | 4 | not started |
+| `datasetdna/models/train.py` | OWNER | 4 | not started |
+| `eval/metrics.py` | OWNER | 5 | not started |
+| `datasetdna/graph/builder.py` | OWNER | 7 | not started |
+| `datasetdna/graph/families.py` | OWNER | 7 | not started |
+
+## ASSISTANT files
+
+Everything not listed above, including:
+
+- Scaffold and tooling: `pyproject.toml`, `uv.lock`, `Makefile`, `.pre-commit-config.yaml`, `.github/`, `.gitignore`, `configs/`.
+- Every package `__init__.py` (created empty in Phase 0; they never re-export OWNER code without the owner's say-so). Decision D-006.
+- `datasetdna/config.py`, `datasetdna/logging.py`, `datasetdna/cli.py`.
+- Later phases: `datasetdna/collectors/`, `datasetdna/index/store.py`, `benchmark/generator.py`, `benchmark/real_families.py`, `eval/run_eval.py`, `eval/baselines/`, experiment and plotting scripts, `datasetdna/api/`, `web/`.
+- All tests (the owner may add tests too), `tests/fakes/`, the golden-example generator.
+- All docs, except where a doc says otherwise.
+- `.claude/settings.json` (changed only when the owner asks).
+
+## Contingency split (agreed in chat, not active)
+
+For `benchmark/mutations.py`, the owner plans to write all of it. If the owner gets stuck, MERGE, NOISE and the hard-negative helpers may move to a separate ASSISTANT file. That happens only when the owner says so, and is then logged below.
+
+## Take-over log
+
+| Date | File | From | To | Reason |
+|---|---|---|---|---|
+| (none yet) | | | | |
