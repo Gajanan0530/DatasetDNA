@@ -5,7 +5,7 @@ Each function in this module takes a parent table and a seeded
 table plus the exact ground truth of what changed (taxonomy label, the
 parameters used, and where every child row and column came from).
 
-Contract: docs/contracts/benchmark/mutations.py.md
+Contract: docs/contracts/mutations.md
 Tests:    tests/unit/test_mutations.py, tests/property/test_mutations_props.py
 
 Design choices made in this draft (flagged in the contract as the owner's
@@ -98,15 +98,42 @@ def _require_numeric(df: pd.DataFrame, column: str) -> pd.Series:
 
 
 def _require_categorical(df: pd.DataFrame, column: str) -> pd.Series:
+    # Only float columns are refused. Many source tables store categories
+    # as integer codes (e.g. 1 = male, 2 = female), so integer and boolean
+    # columns are accepted here.
     series = df[column]
-    if pd.api.types.is_numeric_dtype(series) and not pd.api.types.is_bool_dtype(series):
-        raise TypeError(f"column {column!r} must be categorical, not numeric")
+    if pd.api.types.is_float_dtype(series):
+        raise TypeError(f"column {column!r} must be categorical, not a float column")
     return series
+
+
+def _rename_to_fresh_labels(
+    categories: np.ndarray, rng: np.random.Generator, *, prefix: str
+) -> dict[Any, str]:
+    """Build a random bijection from `categories` to brand-new label strings.
+
+    Never maps a category to itself or to another existing category value,
+    so the result can never accidentally come out as an exact copy (which
+    a same-set shuffle can, and did: with 2 classes a coin-flip of
+    `{a, b} -> {a, b}` leaves things unchanged about half the time).
+    """
+    k = len(categories)
+    existing = set(categories.tolist())
+    while any(f"{prefix}{i}" in existing for i in range(k)):
+        prefix = f"_{prefix}"
+    new_labels = [f"{prefix}{i}" for i in range(k)]
+    order = rng.permutation(k)
+    return {cat: new_labels[order[i]] for i, cat in enumerate(categories)}
 
 
 def _require_min_rows(df: pd.DataFrame, minimum: int) -> None:
     if len(df) < minimum:
         raise ValueError(f"need at least {minimum} rows, got {len(df)}")
+
+
+def _require_some_non_missing(values: np.ndarray, column: str) -> None:
+    if np.isnan(values).all():
+        raise ValueError(f"column {column!r} has no non-missing values")
 
 
 def _identity_col_map(df: pd.DataFrame) -> dict[str, ColumnLineage]:
@@ -121,10 +148,33 @@ def _zeros_row_parent(n: int) -> np.ndarray:
     return np.zeros(n, dtype=np.int64)
 
 
+def _decimal_places(step: float) -> int:
+    """How many decimal places `step` itself has, e.g. 0.1 -> 1, 1000 -> 0.
+
+    Works off the string form of the float (not raw division/float-math),
+    so it isn't thrown off by binary floating-point representation.
+    """
+    text = repr(float(step))
+    if "e" in text or "E" in text:
+        mantissa, exponent_str = text.lower().split("e")
+        exponent = int(exponent_str)
+        mantissa_decimals = len(mantissa.split(".")[1]) if "." in mantissa else 0
+        return max(0, mantissa_decimals - exponent)
+    if "." not in text:
+        return 0
+    return len(text.split(".")[1].rstrip("0"))
+
+
 def _round_half_away_from_zero(values: np.ndarray, step: float) -> np.ndarray:
     scaled = values / step
     rounded = np.sign(scaled) * np.floor(np.abs(scaled) + 0.5)
-    return rounded * step
+    result = rounded * step
+    # `result` should already be an exact multiple of `step`, but binary
+    # floating point can leave a tiny tail (3 * 0.1 == 0.30000000000000004).
+    # Snap to the number of decimal places `step` itself has, so a column
+    # rounded to 0.1 reads back as "1 decimal place", not "17 decimals" —
+    # Phase 2's precision detection depends on that.
+    return np.round(result, _decimal_places(step))
 
 
 # ---------------------------------------------------------------------------
@@ -285,6 +335,7 @@ def round_numeric(
         raise ValueError("step must be > 0")
 
     values = series.to_numpy(dtype=np.float64, na_value=np.nan)
+    _require_some_non_missing(values, column)
     rounded = _round_half_away_from_zero(values, step)
     na_mask = np.isnan(values)
 
@@ -292,12 +343,19 @@ def round_numeric(
     is_whole_step = float(step).is_integer()
 
     out: np.ndarray | pd.Series
-    if is_int_input and is_whole_step and not na_mask.any():
-        # Build the values first, as plain int64, then hand them to the
-        # column's own dtype via Series.astype — pandas' type stubs for
-        # pd.array(..., dtype=...) only accept a narrow, fixed list of
-        # dtypes and reject an arbitrary `series.dtype` under strict mypy.
-        out = pd.Series(rounded.astype(np.int64)).astype(series.dtype)
+    if is_int_input and is_whole_step:
+        # Build the values first, as plain int64 (standing in 0 for the
+        # missing positions, which get overwritten with NA right after),
+        # then hand them to the column's own dtype via Series.astype —
+        # pandas' type stubs for pd.array(..., dtype=...) only accept a
+        # narrow, fixed list of dtypes and reject an arbitrary
+        # `series.dtype` under strict mypy. A nullable dtype (e.g. "Int64")
+        # can hold the missing positions directly, so there's no need to
+        # fall back to float64 just because the column has missing values.
+        safe = np.where(na_mask, 0, rounded).astype(np.int64)
+        out = pd.Series(safe, dtype=series.dtype)
+        if na_mask.any():
+            out = out.mask(na_mask, other=pd.NA)
     else:
         out = rounded
 
@@ -335,6 +393,7 @@ def scale_numeric(
         raise ValueError("factor must not be 0")
 
     values = series.to_numpy(dtype=np.float64, na_value=np.nan)
+    _require_some_non_missing(values, column)
 
     child = df.reset_index(drop=True).copy()
     child[column] = values * factor + offset
@@ -367,6 +426,7 @@ def standardize(df: pd.DataFrame, rng: np.random.Generator, *, column: str) -> M
     series = _require_numeric(df, column)
 
     values = series.to_numpy(dtype=np.float64, na_value=np.nan)
+    _require_some_non_missing(values, column)
     mean = np.nanmean(values)
     std = np.nanstd(values, ddof=0)
     if std == 0:
@@ -408,10 +468,11 @@ def bin_numeric(
         raise ValueError("strategy must be 'uniform' or 'quantile'")
 
     values = series.to_numpy(dtype=np.float64, na_value=np.nan)
+    _require_some_non_missing(values, column)
     na_mask = np.isnan(values)
     non_missing = values[~na_mask]
-    if non_missing.size == 0:
-        raise ValueError("column has no non-missing values")
+    if non_missing.min() == non_missing.max():
+        raise ValueError("column is constant and cannot be binned")
 
     if strategy == "uniform":
         edges = np.linspace(non_missing.min(), non_missing.max(), n_bins + 1)
@@ -460,21 +521,15 @@ def recode_categories(
     series = _require_categorical(df, column)
 
     categories = np.asarray(series.dropna().unique(), dtype=object)
-    k = len(categories)
-    category_set = set(categories.tolist())
+    if len(categories) == 0:
+        raise ValueError("column has no non-missing categories")
 
     # New names must not appear in the parent column (per contract): plain
     # "renaming" the categories among themselves could leave some, or all,
     # of them mapped to themselves by chance, which would be an EXACT_COPY
     # mislabelled as RECODE. Generate fresh names instead, e.g. cat_0 ..
-    # cat_{k-1}, falling back to a different prefix on the rare collision.
-    prefix = "cat_"
-    while any(f"{prefix}{i}" in category_set for i in range(k)):
-        prefix = f"_{prefix}"
-    new_names = [f"{prefix}{i}" for i in range(k)]
-
-    order = rng.permutation(k)
-    mapping = {cat: new_names[order[i]] for i, cat in enumerate(categories)}
+    # cat_{k-1}.
+    mapping = _rename_to_fresh_labels(categories, rng, prefix="cat_")
 
     recoded = series.reset_index(drop=True).map(mapping).astype("string")
 
@@ -508,6 +563,8 @@ def integer_encode(
         raise ValueError("order must be 'sorted' or 'random'")
 
     categories = np.asarray(series.dropna().unique(), dtype=object)
+    if len(categories) == 0:
+        raise ValueError("column has no non-missing categories")
     if order == "sorted":
         ordered = np.sort(categories)
     else:
@@ -545,6 +602,8 @@ def one_hot(df: pd.DataFrame, rng: np.random.Generator, *, column: str) -> Mutat
     series = _require_categorical(df, column)
 
     categories = series.dropna().unique()
+    if len(categories) == 0:
+        raise ValueError("column has no non-missing categories")
     new_names = [f"{column}__{j}" for j in range(len(categories))]
     for name in new_names:
         if name in df.columns:
@@ -600,10 +659,11 @@ def change_target(
     if mode == "relabel":
         if k < 2:
             raise ValueError("relabel needs at least 2 classes")
-        classes = np.asarray(classes, dtype=object)
-        shuffled = classes.copy()
-        rng.shuffle(shuffled)
-        mapping = dict(zip(classes, shuffled, strict=True))
+        # Same fix as recode_categories: a same-set shuffle of class names
+        # can land on (or very close to) the identity mapping by chance —
+        # confirmed at 91/200 seeds for 2 classes — which would label an
+        # unchanged target as TARGET_CHANGE. Fresh names instead.
+        mapping = _rename_to_fresh_labels(np.asarray(classes, dtype=object), rng, prefix="cls_")
         child[target] = target_reset.map(mapping).astype("string")
         transform_params: dict[str, Any] = {"mode": mode, "mapping": mapping}
 
@@ -648,6 +708,7 @@ def add_gaussian_noise(
         raise ValueError("rel_scale must be > 0")
 
     values = series.to_numpy(dtype=np.float64, na_value=np.nan)
+    _require_some_non_missing(values, column)
     na_mask = np.isnan(values)
     std = np.nanstd(values, ddof=0)
     if std == 0:
