@@ -64,3 +64,6 @@ These are clarifications of what the contract already implied, with tests added:
 - Categorical mutations refuse only float columns; integer columns are valid categories.
 - Decimal rounding gives clean d-decimal numbers.
 - `Int64` input keeps its dtype under `round_numeric`.
+
+## D-016 `round_numeric` widens small integer types (Phase 1, owner decision 2026-12-13)
+Rounding can push a value outside a small integer type: `int8` 125 rounded to 10 gives 130. In review round 2, `int8` and `Int8` crashed with unclear errors. The owner chose to widen the column to `int64` (or `Int64` when nullable) when the values no longer fit, rather than refuse. Reason: OpenML Parquet files may use small integer types, and the generator should not crash on them.

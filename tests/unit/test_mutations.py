@@ -803,3 +803,33 @@ def test_category_mutations_accept_integer_columns(fn_name: str, params: dict[st
     res = call(fn_name, df, column="label", **params)
     check_invariants(df, res)
     assert res.labels == frozenset({L.RECODE})
+
+
+# ----------------------------------------------------------------------------- contract v1.3
+
+
+@pytest.mark.parametrize(
+    ("dtype", "values", "expected", "expected_dtype"),
+    [
+        ("int8", [120, 125, 3], [120, 130, 0], "int64"),  # 130 does not fit int8: widen
+        ("int8", [12, 3, -14], [10, 0, -10], "int8"),  # fits: keep dtype
+        ("uint8", [120, 125, 3], [120, 130, 0], "uint8"),  # 130 fits uint8: keep dtype
+        ("uint8", [255, 3, 7], [260, 0, 10], "int64"),  # 260 does not fit uint8: widen
+        ("int16", [32765, 5, 1], [32770, 10, 0], "int64"),
+    ],
+)
+def test_round_numeric_small_int_widens_only_when_needed(
+    dtype: str, values: list[int], expected: list[int], expected_dtype: str
+) -> None:
+    df = pd.DataFrame({"x": pd.Series(values, dtype=dtype), "y": range(3)})
+    out = call("round_numeric", df, column="x", step=10.0).child["x"]
+    assert str(out.dtype) == expected_dtype
+    assert out.tolist() == expected
+
+
+def test_round_numeric_nullable_small_int_widens_to_nullable() -> None:
+    df = pd.DataFrame({"x": pd.array([120, None, 125], dtype="Int8"), "y": range(3)})
+    out = call("round_numeric", df, column="x", step=10.0).child["x"]
+    assert str(out.dtype) == "Int64"
+    assert out.isna().tolist() == [False, True, False]
+    assert out.dropna().tolist() == [120, 130]

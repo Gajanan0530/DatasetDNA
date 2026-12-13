@@ -60,4 +60,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 | Module | Date | Result |
 |---|---|---|
-| (none yet) | | |
+| `benchmark/mutations.py` | 2026-12-13 | pass. Q1 (row-map chaining): pass. Q2 (recode under row shuffle): pass with a note: the answer opened with "yes" but correctly concluded that the mapping is not stable, because `unique()` follows first-appearance order. Q3 (proving no invented rows): pass. |

@@ -1,6 +1,7 @@
 # Contract: `benchmark/mutations.py` (OWNER)
 
-Status: v1.2 (Phase 1).
+Status: v1.3 (Phase 1).
+- v1.3 (2026-12-13, owner chose option a): `round_numeric` widens small integer types to int64/Int64 when rounded values no longer fit.
 - v1.1 (2026-12-13): `recode_categories` must produce new names; the v1 wording was ambiguous.
 - v1.2 (2026-12-13, owner agreed): `change_target` relabel must produce new names; `bin_numeric` refuses a constant column; every value mutation refuses a column with no non-missing values. Also clarified: categorical mutations accept integer columns, and decimal rounding gives clean decimals. Tests: `tests/unit/test_mutations.py`, `tests/property/test_mutations_props.py`.
 The owner may propose changes to this contract. The tests change with it, and are never weakened only to pass.
@@ -127,7 +128,7 @@ A column that a step does not touch keeps its lineage unchanged: `source` is the
 ## Output dtypes
 | Function | Output dtype |
 |---|---|
-| `round_numeric` | Integer input with a whole-number `step` keeps its dtype. Otherwise `float64`. |
+| `round_numeric` | Integer input with a whole-number `step` keeps its dtype if every rounded value still fits in it. If one does not fit (for example `int8` 125 rounded to 10 gives 130), the column widens to `int64`, or to `Int64` for a nullable integer column. Any other input gives `float64`. |
 | `scale_numeric`, `standardize`, `add_gaussian_noise` | `float64` |
 | `bin_numeric`, `integer_encode` | `Int64` (nullable) |
 | `recode_categories`, `change_target(mode="relabel")` | `string` |
