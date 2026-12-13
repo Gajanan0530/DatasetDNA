@@ -4,7 +4,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 
-**Status:** module loop for `benchmark/mutations.py` (OWNER) is at step 3: the owner implements.
+**Status:** the owner wrote `benchmark/mutations.py` (commit 4986b5b, authored by the owner). 200 of 200 contract tests pass. CI is red on ruff lint only. Review round 1 has 10 findings, given in chat; the explain check is pending.
 
 **Done so far (ASSISTANT)**
 - Network: the personal environment `datasetdna` was approved (D-011). Research pass 2 is in `docs/RESEARCH_NOTES.md`; most items are now verified.
