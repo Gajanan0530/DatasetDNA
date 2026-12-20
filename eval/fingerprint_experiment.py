@@ -95,7 +95,8 @@ def configs() -> list[Config]:
 # --------------------------------------------------------------------------- sketches
 
 
-HASH_MEMO_MAX_BYTES = 1_200_000_000  # per worker; past this, hashes are recomputed
+HASH_MEMO_MAX_BYTES = 600_000_000  # per worker; past this, hashes are recomputed
+ROUNDED_CACHE_MAX_BYTES = 300_000_000  # per table, for the oracle's rounded sets
 
 
 def _attr(module: Any, name: str) -> Any:
@@ -237,21 +238,21 @@ class TableEntry:
     sketches: dict[Config, TableSketch]
     sketch_seconds: float
     salt: str
-    _codes: dict[str, tuple[np.ndarray, list[Any], np.ndarray]] = field(default_factory=dict)
-    _rounded: dict[tuple[str, float], frozenset[int]] = field(default_factory=dict)
+    _codes: dict[str, tuple[np.ndarray, Any, np.ndarray]] = field(default_factory=dict)
+    _rounded: dict[tuple[str, float], np.ndarray] = field(default_factory=dict)
+    _rounded_bytes: int = 0
     _coarse: dict[str, np.ndarray] = field(default_factory=dict)
 
     @property
     def n_rows(self) -> int:
         return self.table.n_rows
 
-    def _factorized(self, name: str) -> tuple[np.ndarray, list[Any], np.ndarray]:
+    def _factorized(self, name: str) -> tuple[np.ndarray, Any, np.ndarray]:
         """Row codes (-1 = missing), the distinct values, and the hash of each."""
         if name not in self._codes:
             codes, uniques = pd.factorize(self.table.data[name], use_na_sentinel=True)
-            values = list(uniques)
-            hashes = np.array([hash_value(u, self.salt) for u in values], dtype=np.uint64)
-            self._codes[name] = (np.asarray(codes), values, hashes)
+            hashes = np.array([hash_value(u, self.salt) for u in uniques], dtype=np.uint64)
+            self._codes[name] = (np.asarray(codes), uniques, hashes)
         return self._codes[name]
 
     def _per_row(self, name: str, per_distinct: np.ndarray) -> np.ndarray:
@@ -261,8 +262,9 @@ class TableEntry:
         out[present] = per_distinct[codes[present]]
         return out
 
-    def exact_set(self, name: str) -> frozenset[int]:
-        return frozenset(int(h) for h in self._factorized(name)[2])
+    def exact_set(self, name: str) -> np.ndarray:
+        """The column's distinct value hashes, sorted (missing values excluded)."""
+        return np.unique(self._factorized(name)[2])
 
     def exact_row_hashes(self, name: str) -> np.ndarray:
         return self._per_row(name, self._factorized(name)[2])
@@ -290,14 +292,26 @@ class TableEntry:
         max_abs = float(np.abs(floats).max())
         return resolution_ladder(info.decimals or 0, max_abs, DEFAULT_MAX_LEVELS)
 
-    def rounded_set(self, name: str, step: float) -> frozenset[int]:
+    def rounded_set(self, name: str, step: float) -> np.ndarray:
+        """Distinct hashes of the column rounded to ``step``, sorted.
+
+        Cached up to ``ROUNDED_CACHE_MAX_BYTES`` per table, then recomputed:
+        wide numeric tables would otherwise hold several GB of sets.
+        """
         key = (name, step)
-        if key not in self._rounded:
-            values = self._factorized(name)[1]
-            self._rounded[key] = frozenset(
-                hash_value(round_to_step(float(u), step), self.salt) for u in values
+        if key in self._rounded:
+            return self._rounded[key]
+        values = self._factorized(name)[1]
+        arr = np.unique(
+            np.array(
+                [hash_value(round_to_step(float(u), step), self.salt) for u in values],
+                dtype=np.uint64,
             )
-        return self._rounded[key]
+        )
+        if self._rounded_bytes + arr.nbytes <= ROUNDED_CACHE_MAX_BYTES:
+            self._rounded[key] = arr
+            self._rounded_bytes += arr.nbytes
+        return arr
 
 
 def build_entry(df: pd.DataFrame, salt: str) -> TableEntry:
@@ -314,11 +328,14 @@ def build_entry(df: pd.DataFrame, salt: str) -> TableEntry:
     )
 
 
-def containment(child: frozenset[int], parent: frozenset[int]) -> float:
-    """True share of ``child``'s distinct values found in ``parent`` (0.0 if empty)."""
-    if not child:
+def containment(child: np.ndarray, parent: np.ndarray) -> float:
+    """True share of ``child``'s distinct values found in ``parent`` (0.0 if empty).
+
+    Both arguments are arrays of distinct hashes.
+    """
+    if child.size == 0:
         return 0.0
-    return len(child & parent) / len(child)
+    return float(np.isin(child, parent, assume_unique=True).mean())
 
 
 def row_containment(

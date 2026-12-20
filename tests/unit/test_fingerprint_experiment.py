@@ -132,8 +132,11 @@ def test_truncate_is_a_no_op_when_already_small() -> None:
 
 
 def test_containment_truth() -> None:
-    assert fx.containment(frozenset({1, 2, 3, 4}), frozenset({1, 2, 9})) == 0.5
-    assert fx.containment(frozenset(), frozenset({1})) == 0.0
+    def arr(*xs: int) -> np.ndarray:
+        return np.array(xs, dtype=np.uint64)
+
+    assert fx.containment(arr(1, 2, 3, 4), arr(1, 2, 9)) == 0.5
+    assert fx.containment(arr(), arr(1)) == 0.0
 
 
 def test_row_subset_has_full_truth_and_close_estimates(
@@ -224,7 +227,7 @@ def test_result_holds_no_names_values_or_hashes(
     assert "secret_column_name" not in text
     assert "c17" not in text  # a raw cell value
     assert SALT not in text
-    some_hash = str(next(iter(entry.exact_set("price"))))
+    some_hash = str(int(entry.exact_set("price")[0]))
     assert some_hash not in text
 
 
