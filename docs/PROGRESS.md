@@ -19,8 +19,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - The owner agreed to fix finding 2. Contract v1.1: integers are written exactly, never through a float. 11 new tests were added, checked against throwaway code, then deleted (D-026). All known-answer values are unchanged.
 - The owner kept the doc file names as `docs/briefs/hashing.md` and `docs/contracts/hashing.md`.
 - The owner fixed findings 1, 2 and 3 (32cd6a6). All 127 hashing tests pass, the full suite passes in strict mode, ruff and mypy are clean, and CI is green.
-- Review round 2 had 1 finding, carried over from round 1: the docstring still names `docs/contracts/hashing-contract.md` (finding 4).
-- Status: **waiting for the docstring fix and the explain check.**
+- Review round 2 had 1 finding, carried over from round 1: the docstring still named `docs/contracts/hashing-contract.md` (finding 4). The owner fixed it (3e0fd75). CI is green.
+- Status: **loop closed on 2026-12-20.** Explain check: pass.
 
 **Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
@@ -109,3 +109,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 |---|---|---|
 | `benchmark/mutations.py` | 2026-12-13 | pass. Q1 (row-map chaining): pass. Q2 (recode under row shuffle): pass with a note: the answer opened with "yes" but correctly concluded that the mapping is not stable, because `unique()` follows first-appearance order. Q3 (proving no invented rows): pass. |
 | `canonical/types.py`, `canonical/canonicalize.py` | 2026-12-20 | pass. Q1 (why the ID rule needs both checks): pass. Q2 (float32 without the shortest-text step): pass; correctly traced it to wrong decimals and mismatched hashes downstream. Q3 (a test that would have caught nullable booleans): pass, with a note: a single before-and-after pair catches this case, while a property such as "one extra missing value never changes the kind, except where a rule says so" would catch the whole class. |
+| `fingerprint/hashing.py` | 2026-12-20 | pass. Q1 (large integers in exact and rounded hashing): pass; correctly saw that `hash_column_rounded` converts to float first and that this loss is acceptable. Q2 (why the ladder keeps the finest steps): pass, with a note: the coarse ladders of parent and child would still overlap in the middle; the real failure is that the parent's finest steps, where real rounding happens, get dropped. Q3 (reserved missing hash): pass. |
