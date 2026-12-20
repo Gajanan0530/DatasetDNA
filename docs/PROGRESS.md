@@ -17,7 +17,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   3. per-value loops are slow (low priority);
   4. docstrings name an old contract version.
 - The owner agreed to contract v1.2, which covers findings 1 and 2. 7 new tests were added, checked against throwaway code and then deleted (D-026).
-- Status: waiting for the owner's fixes.
+- The owner fixed findings 1, 2 and 4 (2822675) and left finding 3 (speed) for later, as allowed.
+- Review round 2 had 0 findings. All 132 canonical tests pass, the full suite has 480 passed, and ruff and mypy are clean.
+- Status: explain check asked.
 
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 
