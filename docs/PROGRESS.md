@@ -18,7 +18,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   4. the docstring names a contract file that does not exist.
 - The owner agreed to fix finding 2. Contract v1.1: integers are written exactly, never through a float. 11 new tests were added, checked against throwaway code, then deleted (D-026). All known-answer values are unchanged.
 - The owner kept the doc file names as `docs/briefs/hashing.md` and `docs/contracts/hashing.md`.
-- Status: **waiting for the owner to push the fixes for findings 1 to 4.**
+- The owner fixed findings 1, 2 and 3 (32cd6a6). All 127 hashing tests pass, the full suite passes in strict mode, ruff and mypy are clean, and CI is green.
+- Review round 2 had 1 finding, carried over from round 1: the docstring still names `docs/contracts/hashing-contract.md` (finding 4).
+- Status: **waiting for the docstring fix and the explain check.**
 
 **Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
