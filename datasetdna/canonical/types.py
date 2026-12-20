@@ -114,9 +114,7 @@ def decimal_places(values: np.ndarray, max_decimals: int = MAX_DECIMALS) -> int:
     return max_decimals
 
 
-def infer_kind(
-    values: pd.Series, name: str, *, max_categories: int = MAX_CATEGORIES
-) -> ColumnKind:
+def infer_kind(values: pd.Series, name: str, *, max_categories: int = MAX_CATEGORIES) -> ColumnKind:
     """Decide a cleaned column's kind. ``values`` must already be cleaned."""
     non_missing = values[values.notna()]
     if len(non_missing) == 0:

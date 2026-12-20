@@ -47,8 +47,7 @@ def _finalize_numeric(arr: np.ndarray, index: pd.Index) -> pd.Series:
         return pd.Series(arr, index=index, dtype="float64")
 
     whole = bool(
-        np.all(non_missing == np.trunc(non_missing))
-        and np.all(np.abs(non_missing) < 2**53)
+        np.all(non_missing == np.trunc(non_missing)) and np.all(np.abs(non_missing) < 2**53)
     )
     if not whole:
         return pd.Series(arr, index=index, dtype="float64")
@@ -116,9 +115,7 @@ def _recast_for_output(cleaned: pd.Series, kind: ColumnKind) -> pd.Series:
     return cleaned
 
 
-def canonicalize(
-    df: pd.DataFrame, *, max_categories: int = MAX_CATEGORIES
-) -> CanonicalTable:
+def canonicalize(df: pd.DataFrame, *, max_categories: int = MAX_CATEGORIES) -> CanonicalTable:
     """Turn ``df`` into one standard form, plus a description of every column."""
     normalized_names = [normalize_name(c) for c in df.columns]
     if len(set(normalized_names)) != len(normalized_names):
