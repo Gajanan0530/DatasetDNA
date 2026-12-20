@@ -1,0 +1,6 @@
+# Line endings: store and check out text files with LF on every OS (matches .editorconfig).
+* text=auto eol=lf
+
+# Hash-checked benchmark files must stay byte-for-byte identical on every OS.
+# Any line-ending conversion would break the recorded sha256 (benchmark/manifest.py).
+benchmark/manifests/** -text

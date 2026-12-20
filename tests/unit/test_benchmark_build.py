@@ -302,3 +302,19 @@ def test_spot_check_uses_no_test_pairs_and_shows_no_cells(built: Built) -> None:
     text = render(chosen[:5], load_by_id, {})
     for city in ("Paris", "München", "Lagos"):
         assert city not in text
+
+
+def test_manifests_are_exempt_from_line_ending_conversion() -> None:
+    """On Windows, git's CRLF conversion broke the manifest hashes. .gitattributes must stop it."""
+    import shutil
+    import subprocess
+
+    if shutil.which("git") is None:
+        pytest.skip("git not installed")
+    out = subprocess.run(
+        ["git", "check-attr", "text", "--", "benchmark/manifests/v1/test.jsonl"],
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+    assert out.strip().endswith("text: unset"), out
