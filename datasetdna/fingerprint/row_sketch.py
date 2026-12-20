@@ -8,10 +8,10 @@ Design choices:
    shuffled, row-sampled, column-dropped or rounded child therefore pick the
    same underlying rows.
 2. Every kept row stores both an exact hash and a coarse ("anchor") hash per
-   column (D-028). Scoring and the default estimator use the coarse hash, so
-   a numeric column rounded in a child still picks the same rows; a caller
-   that knows a column was transformed can ask the estimator to match on
-   coarse hashes there too.
+   column (D-028). Scoring uses the coarse hash, so a numeric column rounded
+   in a child still picks the same rows. The default estimator matches on
+   exact hashes; a caller that knows a column was transformed can ask it to
+   match on the coarse hash there instead.
 3. The threshold is always "one below the first score that doesn't fit", so
    a tie (many rows sharing a score) is never split across the cut.
 """
@@ -108,30 +108,50 @@ def anchor_hashes(values: pd.Series, kind: ColumnKind, salt: str) -> np.ndarray:
     return out
 
 
+_UINT64_MAX = np.uint64(2**64 - 1)
+
+
 def _row_scores(coarse_by_anchor_column: list[np.ndarray], n_rows: int) -> list[int | None]:
-    scores: list[int | None] = []
+    if not coarse_by_anchor_column:
+        return [None] * n_rows
     seed = np.uint64(ROW_SEED)
-    for i in range(n_rows):
-        cells = [int(col[i]) for col in coarse_by_anchor_column if int(col[i]) != MISSING_HASH]
-        if not cells:
-            scores.append(None)
-            continue
-        mixed = mix64(np.array(cells, dtype=np.uint64) ^ seed)
-        scores.append(int(mixed.min()))
-    return scores
+    missing = np.uint64(MISSING_HASH)
+    best = np.full(n_rows, _UINT64_MAX, dtype=np.uint64)
+    valid = np.zeros(n_rows, dtype=np.bool_)
+    # One pass per anchor column, not one pass per row: mix the whole
+    # column at once, push missing cells out of contention, then fold
+    # into a running per-row minimum.
+    for col in coarse_by_anchor_column:
+        is_missing = col == missing
+        mixed = mix64(col ^ seed)
+        mixed = np.where(is_missing, _UINT64_MAX, mixed)
+        best = np.minimum(best, mixed)
+        valid |= ~is_missing
+    return [int(best[i]) if valid[i] else None for i in range(n_rows)]
 
 
-def sketch_rows(
-    table: CanonicalTable,
-    *,
-    salt: str,
-    sampling: RowSampling = RowSampling.BOTTOM,
-    rate: float = DEFAULT_ROW_RATE,
-    max_rows: int = DEFAULT_MAX_ROWS,
-) -> RowSketch:
-    """A content-chosen sample of ``table``'s rows."""
-    if max_rows < 0:
-        raise ValueError(f"max_rows must be >= 0, got {max_rows!r}")
+@dataclass(frozen=True)
+class _RowData:
+    columns: tuple[str, ...]
+    anchor_columns: tuple[str, ...]
+    exact_by_col: dict[str, np.ndarray]
+    coarse_by_col: dict[str, np.ndarray]
+    scores: list[int | None]
+    n_scored: int
+    n_rows: int
+    base: int
+
+
+def _compute_row_data(
+    table: CanonicalTable, *, salt: str, sampling: RowSampling, rate: float
+) -> _RowData:
+    """Everything about ``table``'s rows that doesn't depend on ``max_rows``.
+
+    Hashing and scoring are the expensive part of a row sketch, and neither
+    depends on the row cap. Computing this once and handing it to
+    ``_rows_from_data`` for every cap a caller needs (``sketch_table`` tries
+    several) avoids rehashing the same table over and over.
+    """
     if not (0 < rate <= 1):
         raise ValueError(f"rate must be in (0, 1], got {rate!r}")
 
@@ -147,37 +167,68 @@ def sketch_rows(
     n_rows = table.n_rows
     scores = _row_scores([coarse_by_col[name] for name in anchor_columns], n_rows)
     n_scored = sum(1 for s in scores if s is not None)
-
     base = rate_threshold(rate) if sampling == RowSampling.RATE else (2**64 - 1)
-    kept_scores = sorted(s for s in scores if s is not None and s <= base)
+
+    return _RowData(
+        columns=columns,
+        anchor_columns=anchor_columns,
+        exact_by_col=exact_by_col,
+        coarse_by_col=coarse_by_col,
+        scores=scores,
+        n_scored=n_scored,
+        n_rows=n_rows,
+        base=base,
+    )
+
+
+def _rows_from_data(data: _RowData, sampling: RowSampling, max_rows: int) -> RowSketch:
+    if max_rows < 0:
+        raise ValueError(f"max_rows must be >= 0, got {max_rows!r}")
+
+    kept_scores = sorted(s for s in data.scores if s is not None and s <= data.base)
 
     if max_rows == 0:
         threshold = NO_THRESHOLD
     elif len(kept_scores) <= max_rows:
-        threshold = base
+        threshold = data.base
     else:
         threshold = kept_scores[max_rows] - 1
 
     rows: list[RowRecord] = []
     if max_rows != 0:
-        for i in range(n_rows):
-            s = scores[i]
+        for i in range(data.n_rows):
+            s = data.scores[i]
             if s is None or s > threshold:
                 continue
-            exact = tuple(int(exact_by_col[name][i]) for name in columns)
-            coarse = tuple(int(coarse_by_col[name][i]) for name in columns)
+            exact = tuple(int(data.exact_by_col[name][i]) for name in data.columns)
+            coarse = tuple(int(data.coarse_by_col[name][i]) for name in data.columns)
             rows.append(RowRecord(score=s, exact=exact, coarse=coarse))
     rows.sort(key=lambda r: (r.score, r.exact, r.coarse))
 
     return RowSketch(
         sampling=sampling,
-        columns=columns,
-        anchor_columns=anchor_columns,
-        n_rows=n_rows,
-        n_scored=n_scored,
+        columns=data.columns,
+        anchor_columns=data.anchor_columns,
+        n_rows=data.n_rows,
+        n_scored=data.n_scored,
         threshold=threshold,
         rows=tuple(rows),
     )
+
+
+def sketch_rows(
+    table: CanonicalTable,
+    *,
+    salt: str,
+    sampling: RowSampling = RowSampling.BOTTOM,
+    rate: float = DEFAULT_ROW_RATE,
+    max_rows: int = DEFAULT_MAX_ROWS,
+) -> RowSketch:
+    """A content-chosen sample of ``table``'s rows."""
+    if max_rows < 0:
+        raise ValueError(f"max_rows must be >= 0, got {max_rows!r}")
+    data = _compute_row_data(table, salt=salt, sampling=sampling, rate=rate)
+    return _rows_from_data(data, sampling, max_rows)
 
 
 def _row_key(record: RowRecord, fields: list[tuple[int, bool]]) -> tuple[int, ...]:

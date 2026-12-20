@@ -29,7 +29,8 @@ from datasetdna.fingerprint.row_sketch import (
     DEFAULT_ROW_RATE,
     RowSampling,
     RowSketch,
-    sketch_rows,
+    _compute_row_data,
+    _rows_from_data,
 )
 
 if TYPE_CHECKING:
@@ -146,9 +147,11 @@ def sketch_table(
     table: CanonicalTable,
     *,
     salt: str,
-    settings: FingerprintSettings = FingerprintSettings(),  # noqa: B008
+    settings: FingerprintSettings | None = None,
 ) -> TableSketch:
     """The whole fingerprint of ``table``, shrunk to fit ``settings.budget_bytes``."""
+    if settings is None:
+        settings = FingerprintSettings()
     if settings.budget_bytes < 1:
         raise ValueError(f"budget_bytes must be >= 1, got {settings.budget_bytes!r}")
 
@@ -156,19 +159,25 @@ def sketch_table(
     dropped = tuple(c.name for c in table.columns if not c.kept)
 
     full_columns = _full_columns(table, infos, salt, settings)
+
+    # Hashing and scoring every row is the expensive part of a row sketch,
+    # and neither depends on the row cap, so it happens once per table here
+    # rather than once per shrink step.
+    row_data = (
+        None
+        if settings.row_sampling is None
+        else _compute_row_data(
+            table, salt=salt, sampling=settings.row_sampling, rate=settings.row_rate
+        )
+    )
     row_cache: dict[int, RowSketch | None] = {}
 
     def rows_for(max_rows: int) -> RowSketch | None:
-        if settings.row_sampling is None:
+        if row_data is None:
             return None
+        assert settings.row_sampling is not None
         if max_rows not in row_cache:
-            row_cache[max_rows] = sketch_rows(
-                table,
-                salt=salt,
-                sampling=settings.row_sampling,
-                rate=settings.row_rate,
-                max_rows=max_rows,
-            )
+            row_cache[max_rows] = _rows_from_data(row_data, settings.row_sampling, max_rows)
         return row_cache[max_rows]
 
     last_step = SHRINK_STEPS[-1]
