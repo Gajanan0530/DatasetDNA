@@ -10,7 +10,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
 - Tests: `tests/unit/test_hashing.py` (with the frozen `KNOWN_ANSWERS`) and `tests/property/test_hashing_props.py`, 116 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026). 15 planted bugs were caught. 3 planted changes did not alter behaviour, so no test can catch them.
-- Status: **waiting for the owner's implementation.**
+- The owner implemented the module (b400ffe). All 116 tests pass locally. CI is red on `ruff format --check` (one line).
+- Review round 1 produced 4 findings:
+  1. CI fails on formatting (line 149);
+  2. integers at or above 2**53 lose precision before hashing, so large distinct IDs share hashes (a contract gap);
+  3. `hash_column_rounded` rounds every row instead of every distinct value (low priority);
+  4. the docstring names a contract file that does not exist.
+- Status: **waiting for the owner's decision on finding 2 and the fixes.**
 
 **Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
