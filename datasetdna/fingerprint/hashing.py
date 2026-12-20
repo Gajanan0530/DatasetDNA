@@ -1,6 +1,6 @@
 """Salted, one-way hashing of canonical values.
 
-Contract: docs/contracts/hashing-contract.md (v1.0).
+Contract: docs/contracts/hashing-contract.md (v1.1).
 
 Design choices:
 1. Every value is written as exact bytes first (``encode_value``), with a
@@ -8,10 +8,20 @@ Design choices:
    identically while ``1``, ``"1"`` and ``True`` never collide. Python bools
    are checked before numbers, since ``bool`` is a subclass of ``int`` and
    ``True == 1``.
-2. ``hash_column``/``hash_column_rounded`` hash each *distinct* value once
+2. A real integer (Python or numpy, never a bool) is written as its exact
+   decimal digits via ``str(int(value))`` and never touches ``float()`` at
+   all, of any size. A float only stores whole numbers exactly up to
+   ``2**53``, so routing an integer through ``float()`` first would lose or
+   shift digits for anything larger (``2**53`` and ``2**53 + 1`` both
+   became the same float before this fix). A value that is already a float
+   still goes through the shortest/whole-number form below, so ``1``,
+   ``1.0`` and ``np.int64(1)`` still match.
+3. ``hash_column``/``hash_column_rounded`` hash each *distinct* value once
    and look the rest up, since columns usually repeat values and hashing is
-   the expensive step.
-3. ``round_to_step`` uses the same half-away-from-zero arithmetic as
+   the expensive step. ``hash_column_rounded`` caches by the *raw* value,
+   not the rounded one, so a repeated raw value skips ``round_to_step`` too,
+   not just the hash.
+4. ``round_to_step`` uses the same half-away-from-zero arithmetic as
    ``round_numeric`` in ``benchmark/mutations.py``, so a value rounded here
    is bit-for-bit the same as the benchmark's rounded value, and a parent
    hashed at a step matches a child that was actually rounded to that step.
@@ -42,8 +52,16 @@ def hash_bytes(data: bytes, salt: str) -> int:
     return value or 1
 
 
-def number_text(value: float) -> str:
-    """The one canonical text form of a number."""
+def number_text(value: int | float) -> str:
+    """The one canonical text form of a number.
+
+    ``int`` and ``float`` are kept distinct on purpose, unlike the usual
+    numeric-tower convention: this function's whole job is to treat a real
+    integer differently from a float of the same value, so collapsing the
+    annotation to ``float`` would misdescribe it.
+    """
+    if isinstance(value, int | np.integer) and not isinstance(value, bool | np.bool_):
+        return str(int(value))
     x = float(value)
     if math.isnan(x) or math.isinf(x):
         raise ValueError(f"number_text requires a finite number, got {value!r}")
@@ -60,8 +78,12 @@ def encode_value(value: object) -> bytes:
         raise ValueError(f"encode_value received a missing value: {value!r}")
     if isinstance(value, bool | np.bool_):
         return b"b:1" if value else b"b:0"
-    if isinstance(value, int | float | np.integer | np.floating):
+    if isinstance(value, np.integer):
+        return b"n:" + number_text(int(value)).encode("utf-8")
+    if isinstance(value, np.floating):
         return b"n:" + number_text(float(value)).encode("utf-8")
+    if isinstance(value, int | float):
+        return b"n:" + number_text(value).encode("utf-8")
     if isinstance(value, str):
         return b"s:" + value.encode("utf-8")
     raise TypeError(f"encode_value does not support {type(value)!r}")
@@ -146,9 +168,7 @@ def hash_column_rounded(values: pd.Series, step: float, salt: str) -> np.ndarray
     """Like ``hash_column``, but each value is rounded to ``step`` first."""
     dtype_str = str(values.dtype)
     if dtype_str not in ("Int64", "float64"):
-        raise TypeError(
-            f"hash_column_rounded requires Int64 or float64, got {dtype_str!r}"
-        )
+        raise TypeError(f"hash_column_rounded requires Int64 or float64, got {dtype_str!r}")
 
     out = np.zeros(len(values), dtype=np.uint64)
     missing = values.isna().to_numpy()
@@ -156,8 +176,9 @@ def hash_column_rounded(values: pd.Series, step: float, salt: str) -> np.ndarray
     for i, value in enumerate(values):
         if missing[i]:
             continue
-        rounded = round_to_step(float(value), step)
-        if rounded not in cache:
-            cache[rounded] = hash_value(rounded, salt)
-        out[i] = cache[rounded]
+        raw = float(value)
+        if raw not in cache:
+            rounded = round_to_step(raw, step)
+            cache[raw] = hash_value(rounded, salt)
+        out[i] = cache[raw]
     return out
