@@ -19,7 +19,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - The owner agreed to contract v1.2, which covers findings 1 and 2. 7 new tests were added, checked against throwaway code and then deleted (D-026).
 - The owner fixed findings 1, 2 and 4 (2822675) and left finding 3 (speed) for later, as allowed.
 - Review round 2 had 0 findings. All 132 canonical tests pass, the full suite has 480 passed, and ruff and mypy are clean.
-- Status: explain check asked.
+- Status: **loop closed on 2026-12-20.** Explain check: pass.
 
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 
@@ -92,3 +92,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 | Module | Date | Result |
 |---|---|---|
 | `benchmark/mutations.py` | 2026-12-13 | pass. Q1 (row-map chaining): pass. Q2 (recode under row shuffle): pass with a note: the answer opened with "yes" but correctly concluded that the mapping is not stable, because `unique()` follows first-appearance order. Q3 (proving no invented rows): pass. |
+| `canonical/types.py`, `canonical/canonicalize.py` | 2026-12-20 | pass. Q1 (why the ID rule needs both checks): pass. Q2 (float32 without the shortest-text step): pass; correctly traced it to wrong decimals and mismatched hashes downstream. Q3 (a test that would have caught nullable booleans): pass, with a note: a single before-and-after pair catches this case, while a property such as "one extra missing value never changes the kind, except where a rule says so" would catch the whole class. |
