@@ -11,7 +11,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/row_and_table_sketch.md`. Contracts v1.0: `docs/contracts/row_sketch.md` and `docs/contracts/table_sketch.md`.
 - Tests: `tests/unit/test_row_sketch.py`, `tests/property/test_row_sketch_props.py`, `tests/unit/test_table_sketch.py` and `tests/property/test_table_sketch_props.py`, 58 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026). All 20 planted bugs were caught.
-- Status: **waiting for the owner's implementation.**
+- The owner implemented both files (baf88ab). All 58 tests pass. `sketch_table` builds each column sketch once and slices it down, using the loop 3 prefix properties. CI is red on one `ruff check` rule.
+- Review round 1 produced 3 findings:
+  1. CI fails on an unused `noqa` comment (`RUF100`) in `table_sketch.py`;
+  2. the `row_sketch.py` docstring says the estimator matches on coarse hashes by default, but it matches on exact hashes unless told otherwise;
+  3. row sketching is slow on big tables (per-row Python loops, and one rebuild per row cap in `sketch_table`) (low priority).
+- One note for the experiment, no action needed now: most of the time of a D2 or D3 table sketch goes to `hash_column_rounded` (loop 2), which rounds and hashes one value at a time.
+- Status: **waiting for the owner's fixes.**
 
 **Module loop 3: `fingerprint/column_sketch.py` (OWNER)**
 - Brief: `docs/briefs/column_sketch.md`. Contract v1.0: `docs/contracts/column_sketch.md`.
