@@ -1,6 +1,6 @@
 """Salted, one-way hashing of canonical values.
 
-Contract: docs/contracts/hashing-contract.md (v1.1).
+Contract: docs/contracts/hashing.md (v1.1).
 
 Design choices:
 1. Every value is written as exact bytes first (``encode_value``), with a
