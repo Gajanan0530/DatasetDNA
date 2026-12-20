@@ -1,4 +1,4 @@
-# Contract: `datasetdna/fingerprint/table_sketch.py` (v1.0)
+# Contract: `datasetdna/fingerprint/table_sketch.py` (v1.1)
 
 Owner writes the file. Tests: `tests/unit/test_table_sketch.py` and `tests/property/test_table_sketch_props.py` (skipped until the file exists; `make test-owner` runs them strictly). Brief: `docs/briefs/row_and_table_sketch.md`.
 
@@ -54,7 +54,8 @@ Method `column(name: str) -> ColumnSketch`: the sketch with that name. Raises `K
 
 ## 3. Functions
 
-### `sketch_table(table: CanonicalTable, *, salt: str, settings: FingerprintSettings = FingerprintSettings()) -> TableSketch`
+### `sketch_table(table: CanonicalTable, *, salt: str, settings: FingerprintSettings | None = None) -> TableSketch`
+`settings=None` means `FingerprintSettings()`.
 1. Raise `ValueError` if `settings.budget_bytes < 1`.
 2. For each `(k, max_levels, max_rows)` in `SHRINK_STEPS`, in order, build the candidate:
    - each kept column: `sketch_column(table.data[name], info, salt=salt, method=settings.method, k=k, resolutions=settings.resolutions, max_levels=max_levels)`;
@@ -76,3 +77,6 @@ You don't have to rebuild everything at each step. Only the result must equal wh
 6. **Presets:** `D1`, `D2` and `D3` hold exactly the settings above.
 7. **One-way:** no raw text value appears anywhere in a table sketch.
 8. **Golden example, with `D3`:** A, B, C, D and E each fit 32 KiB. B's `income` is fully contained in A's `income` at step 1,000, and D's at step 500.
+
+## Revisions
+- **v1.1 (2026-12-20):** the `settings` default is written `None`, meaning `FingerprintSettings()`, as the owner's code does. This avoids building a default object in the function signature. Behaviour is unchanged.

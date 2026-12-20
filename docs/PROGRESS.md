@@ -17,7 +17,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. the `row_sketch.py` docstring says the estimator matches on coarse hashes by default, but it matches on exact hashes unless told otherwise;
   3. row sketching is slow on big tables (per-row Python loops, and one rebuild per row cap in `sketch_table`) (low priority).
 - One note for the experiment, no action needed now: most of the time of a D2 or D3 table sketch goes to `hash_column_rounded` (loop 2), which rounds and hashes one value at a time.
-- Status: **waiting for the owner's fixes.**
+- The owner fixed all 3 findings (332c96d): scoring now works a whole column at a time, and `sketch_table` hashes and scores rows once per table. All 58 tests pass, the full suite passes in strict mode, ruff and mypy are clean, and CI is green. The contract moved to v1.1 to match the owner's `settings=None` default.
+- Review round 2 produced 1 finding (low priority, may be deferred): `anchor_hashes` rounds and hashes every numeric cell, with no cache, and is now most of a row sketch's time.
+- Status: **waiting for the owner's choice on that finding, and the explain check.**
 
 **Module loop 3: `fingerprint/column_sketch.py` (OWNER)**
 - Brief: `docs/briefs/column_sketch.md`. Contract v1.0: `docs/contracts/column_sketch.md`.
