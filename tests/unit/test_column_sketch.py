@@ -289,6 +289,8 @@ def test_estimates_are_floats_in_range(method: object) -> None:
         ("2020-01-31", "9-9-9"),
         ("a\tb", "a a"),
         ("Zürich 8001", "Aa 9"),
+        ("Ⅷ", "Ⅷ"),  # Roman numeral: isupper() but not a letter, so it stays itself
+        ("Ⓐb", "Ⓐa"),  # circled A: not a letter either
     ],
 )
 def test_value_shape(text: str, shape: str) -> None:

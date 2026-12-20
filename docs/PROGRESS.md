@@ -11,7 +11,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Tests: `tests/unit/test_column_sketch.py` and `tests/property/test_column_sketch_props.py`, 67 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026). It found one wrong test, which was fixed. All 20 planted bugs were caught.
 - D-027: the size budget is enforced in `table_sketch.py` (loop 4). This module reports its exact size.
-- Status: **waiting for the owner's implementation.**
+- The owner implemented the module (0848af0). All 67 tests pass locally. CI is red on `ruff format --check`.
+- Review round 1 produced 4 findings:
+  1. CI fails on formatting (two places);
+  2. `minhash_signature` builds a full rows-by-k matrix, so memory grows with column size times k;
+  3. `decimal_histogram` calls `decimal_places` once per row (low priority, but slow on large columns);
+  4. `value_shape` maps non-letters such as Roman numerals to `A`, against the contract. Two test cases were added.
+- Status: **waiting for the owner's fixes.**
 
 **Module loop 2: `fingerprint/hashing.py` (OWNER)**
 - Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
