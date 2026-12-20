@@ -6,6 +6,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
 
+**Module loop 4: `fingerprint/row_sketch.py` and `fingerprint/table_sketch.py` (OWNER)**
+- The owner chose two designs before the contracts: D-028 (rows picked on coarse hashes; coarse and exact hashes stored) and D-029 (over-budget tables shrink in a fixed order, then are flagged; no column dropped).
+- Brief: `docs/briefs/row_and_table_sketch.md`. Contracts v1.0: `docs/contracts/row_sketch.md` and `docs/contracts/table_sketch.md`.
+- Tests: `tests/unit/test_row_sketch.py`, `tests/property/test_row_sketch_props.py`, `tests/unit/test_table_sketch.py` and `tests/property/test_table_sketch_props.py`, 58 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). All 20 planted bugs were caught.
+- Status: **waiting for the owner's implementation.**
+
 **Module loop 3: `fingerprint/column_sketch.py` (OWNER)**
 - Brief: `docs/briefs/column_sketch.md`. Contract v1.0: `docs/contracts/column_sketch.md`.
 - Tests: `tests/unit/test_column_sketch.py` and `tests/property/test_column_sketch_props.py`, 67 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.

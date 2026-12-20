@@ -125,3 +125,9 @@ The throwaway code is never committed, never placed in an OWNER path and never s
 
 ## D-027 The table sketch, not the column sketch, enforces the size budget (Phase 2, assistant; owner may object)
 D-025 said the column-sketch contract would say how wide tables shrink. On writing it, one column cannot know the table's width or its other columns. So `column_sketch.py` takes `k` as a setting and reports its exact size with `ColumnSketch.size_bytes()`. `table_sketch.py` (loop 4) picks `k`, and which columns get rounded levels, to fit the budget. Reason: one place decides the budget, and the column sketch stays simple.
+
+## D-028 Row sketch picks rows on coarse hashes and stores coarse and exact hashes (Phase 2, owner chose 2026-12-20)
+Numeric cells are rounded to 2 significant figures to form the anchor hash used for picking rows, so most roundings in a child leave row selection unchanged. Each kept row stores both the exact and the coarse hash of every column. Matching uses exact hashes, or coarse ones for columns marked as transformed. Options rejected: exact only (a rounded column breaks row sampling) and coarse only (more false matches). Cost: rows take twice the space.
+
+## D-029 Over-budget tables shrink in a fixed order, then are flagged, never cut (Phase 2, owner chose 2026-12-20)
+`table_sketch.py` tries `SHRINK_STEPS` in order: k from 128 down to 16, then rounding levels 12, 6, 3, 0, then rows 256 down to 0, then k = 8. If nothing fits, the sketch keeps every column and sets `over_budget = True`. The experiment reports how many tables are flagged. Option rejected: dropping the columns with the most distinct values until the table fits.
