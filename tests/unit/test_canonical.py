@@ -36,6 +36,44 @@ def test_clean_bool() -> None:
     assert out.tolist() == [True, False, True]
 
 
+def test_clean_object_bool_with_missing_v12() -> None:
+    # Parquet delivers a true/false column with missing values as object dtype (contract v1.2).
+    out = c.clean_column(pd.Series([True, False, None, True], dtype=object))
+    assert str(out.dtype) == "boolean"
+    assert out.isna().tolist() == [False, False, True, False]
+    assert out.dropna().tolist() == [True, False, True]
+
+
+def test_clean_object_numpy_bools_v12() -> None:
+    out = c.clean_column(pd.Series([np.True_, np.False_, None], dtype=object))
+    assert str(out.dtype) == "boolean" and out.isna().tolist() == [False, False, True]
+
+
+def test_clean_object_mixed_bool_and_int_is_not_boolean_v12() -> None:
+    out = c.clean_column(pd.Series([True, 1, None], dtype=object))
+    assert str(out.dtype) != "boolean"
+
+
+def test_parquet_bool_with_nulls_keeps_kind_v12() -> None:
+    import pyarrow as pa  # type: ignore[import-untyped]
+
+    with_nulls = pa.table({"flag": [True, False, None, True], "v": [1.5, 2.5, 3.5, 4.5]})
+    without = pa.table({"flag": [True, False, False, True], "v": [1.5, 2.5, 3.5, 4.5]})
+    a = c.canonicalize(with_nulls.to_pandas())
+    b = c.canonicalize(without.to_pandas())
+    assert info(a, "flag").kind == info(b, "flag").kind == K.BOOLEAN
+    assert str(a.data["flag"].dtype) == "boolean"
+    assert info(a, "flag").n_missing == 1
+
+
+def test_clean_float16_shortest_repr_v12() -> None:
+    out = c.clean_column(pd.Series([0.1, 0.2, 0.3], dtype="float16"))
+    assert str(out.dtype) == "float64"
+    assert out.tolist() == [0.1, 0.2, 0.3]
+    ct = c.canonicalize(pd.DataFrame({"x": pd.Series([0.1, 0.25], dtype="float16")}))
+    assert info(ct, "x").decimals == 2
+
+
 def test_clean_int_and_whole_float_become_int64() -> None:
     a = c.clean_column(pd.Series([1, 2, 3], dtype="int64"))
     b = c.clean_column(pd.Series([1.0, 2.0, 3.0]))
@@ -236,6 +274,11 @@ def test_max_categories_parameter() -> None:
         (pd.Series([0.1, 0.7, 0.3], dtype="float32"), pd.Series([0.1, 0.7, 0.3])),
         (pd.Series([1, "2", None, 4], dtype=object), pd.Series([1, 2, None, 4], dtype="Int64")),
         (pd.Series([-0.0, 1.5, 2.5]), pd.Series([0.0, 1.5, 2.5])),
+        (pd.Series([0.1, 0.7, 0.3], dtype="float16"), pd.Series([0.1, 0.7, 0.3])),
+        (
+            pd.Series([True, False, None, True], dtype=object),
+            pd.Series([True, False, None, True], dtype="boolean"),
+        ),
     ],
 )
 def test_representation_free(left: pd.Series, right: pd.Series) -> None:

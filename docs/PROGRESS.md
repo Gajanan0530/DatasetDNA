@@ -10,7 +10,14 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
 - Tests: `tests/unit/test_canonical_types.py`, `tests/unit/test_canonical.py` and `tests/property/test_canonical_props.py`, 125 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026).
-- Status: waiting for the owner to implement.
+- The owner implemented both files (4253822, 432ac6b). All 125 tests pass and CI is green. The owner also found a contract mismatch: v1.1 makes `low_cardinality` follow `max_categories`.
+- Review round 1 produced 4 findings:
+  1. nullable booleans from Parquet came out CATEGORICAL (a contract gap);
+  2. float16 is not handled like float32;
+  3. per-value loops are slow (low priority);
+  4. docstrings name an old contract version.
+- The owner agreed to contract v1.2, which covers findings 1 and 2. 7 new tests were added, checked against throwaway code and then deleted (D-026).
+- Status: waiting for the owner's fixes.
 
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 

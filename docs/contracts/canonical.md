@@ -1,4 +1,4 @@
-# Contract: `datasetdna/canonical/types.py` and `datasetdna/canonical/canonicalize.py` (v1.1)
+# Contract: `datasetdna/canonical/types.py` and `datasetdna/canonical/canonicalize.py` (v1.2)
 
 Owner writes both files. Tests: `tests/unit/test_canonical.py`, `tests/property/test_canonical_props.py` (skipped until the files exist; `make test-owner` runs them strictly). Brief: `docs/briefs/canonical.md`.
 
@@ -80,11 +80,11 @@ Property `kept -> bool`: `kind not in DROPPED_KINDS`.
 
 ### `clean_column(values: pd.Series) -> pd.Series`
 Returns a new series with the same length and index, and one of four dtypes:
-- **Boolean input** (`bool` or `"boolean"`): returned as `"boolean"`.
+- **Boolean input:** returned as `"boolean"`, with `<NA>` for missing. Boolean input means a `bool` or `"boolean"` dtype, or an `object` column with at least one non-missing value, where every non-missing value is a Python `bool` or a numpy `bool_`. Parquet delivers a true/false column with missing values in this `object` form. An `object` column that mixes booleans with anything else, such as `[True, 1]`, is not boolean input; it takes the text path.
 - **Numeric input** (integer, float, nullable `Int*` or `Float*`):
   1. Non-finite values (NaN, +inf, -inf) become missing.
   2. `-0.0` becomes `0.0`.
-  3. `float32` and `Float32` values are first converted through their shortest text form, so float32 `0.1` becomes float64 `0.1`.
+  3. Values of any float dtype narrower than 64 bits (`float16`, `float32`, `Float32`) are first converted through their shortest text form, so float32 `0.1` and float16 `0.1` both become float64 `0.1`.
 - **Text or object input:** each non-missing value goes through `str()`, then `normalize_text`. If every remaining non-missing value fully matches `NUMBER_PATTERN = r"[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?"`, and there is at least one, the column is numeric: parse with `float()` and apply the numeric steps above. The pattern rejects `"inf"`, `"1_000"`, `"1,000"` and hex, which `float()` alone would accept or which are ambiguous. Otherwise it is `"string"`, holding the normalized text, with `<NA>` for missing.
 - **Numeric output dtype:** if every non-missing value is a whole number with absolute value below `2**53`, the dtype is `"Int64"` (with `<NA>` for missing). Otherwise it is `"float64"` (with `NaN` for missing).
 
@@ -124,6 +124,8 @@ An all-missing input of any dtype returns `"float64"` (all `NaN`) for numeric in
    | text `" Paris "` | `"Paris"` |
    | NFC `"é"` | NFD `"é"` |
    | float32 `0.1` | float64 `0.1` |
+   | float16 `0.1` | float64 `0.1` |
+   | `object` column with `True`, `False`, `None` | `"boolean"` column with `True`, `False`, `<NA>` |
    | object column with `1`, `"2"`, `None` | `Int64` column with `1`, `2`, `<NA>` |
    | `-0.0` | `0.0` |
 
@@ -142,3 +144,4 @@ EOF
 echo ok
 ## Revisions
 - **v1.1 (2026-12-20):** `low_cardinality` uses the `max_categories` parameter, not the fixed constant. The owner found the mismatch: `test_max_categories_parameter` already required the parameter, and the contract text was wrong.
+- **v1.2 (2026-12-20, owner agreed):** from review round 1. A boolean column with missing values, which Parquet delivers as `object` holding `True`, `False` and `None`, is cleaned to `"boolean"`. Before this it came out CATEGORICAL, while the same column without missing values came out BOOLEAN. Any float narrower than 64 bits, float16 included, goes through its shortest text form, like float32.
