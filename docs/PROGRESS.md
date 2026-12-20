@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
 
+**Module loop 2: `fingerprint/hashing.py` (OWNER)**
+- Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
+- Tests: `tests/unit/test_hashing.py` (with the frozen `KNOWN_ANSWERS`) and `tests/property/test_hashing_props.py`, 116 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). 15 planted bugs were caught. 3 planted changes did not alter behaviour, so no test can catch them.
+- Status: **waiting for the owner's implementation.**
+
 **Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
 - Tests: `tests/unit/test_canonical_types.py`, `tests/unit/test_canonical.py` and `tests/property/test_canonical_props.py`, 125 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.

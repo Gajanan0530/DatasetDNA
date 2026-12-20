@@ -16,7 +16,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 | `benchmark/mutations.py` | OWNER | 1 | done: written by owner (4986b5b, 544cf8a, 22121b7); review closed after round 3; explain check pass |
 | `datasetdna/canonical/types.py` | OWNER | 2 | done: written by owner (4253822, 432ac6b, 2822675); review closed after round 2; explain check pass |
 | `datasetdna/canonical/canonicalize.py` | OWNER | 2 | done: written by owner (4253822, 432ac6b, 2822675); review closed after round 2; explain check pass |
-| `datasetdna/fingerprint/hashing.py` | OWNER | 2 | not started |
+| `datasetdna/fingerprint/hashing.py` | OWNER | 2 | brief, contract v1.0 and tests ready; owner implementing |
 | `datasetdna/fingerprint/column_sketch.py` | OWNER | 2 | not started |
 | `datasetdna/fingerprint/row_sketch.py` | OWNER | 2 | not started |
 | `datasetdna/fingerprint/table_sketch.py` | OWNER | 2 | not started |
