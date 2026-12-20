@@ -17,7 +17,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. `minhash_signature` builds a full rows-by-k matrix, so memory grows with column size times k;
   3. `decimal_histogram` calls `decimal_places` once per row (low priority, but slow on large columns);
   4. `value_shape` maps non-letters such as Roman numerals to `A`, against the contract. Two test cases were added.
-- Status: **waiting for the owner's fixes.**
+- The owner fixed all 4 findings (1fcb4bc). All 69 tests pass, the full suite passes in strict mode, ruff and mypy are clean, and CI is green.
+- Review round 2 had 0 findings. One note, no action needed now: `decimal_histogram` is still slow when almost every value is distinct. If the Phase 2 experiment finds it too slow, it can be vectorized later.
+- Status: **waiting for the explain check.**
 
 **Module loop 2: `fingerprint/hashing.py` (OWNER)**
 - Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
