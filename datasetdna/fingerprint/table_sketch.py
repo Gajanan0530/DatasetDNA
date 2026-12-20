@@ -25,6 +25,11 @@ from datasetdna.fingerprint.column_sketch import (
     ValueSketch,
     sketch_column,
 )
+
+# _compute_row_data/_rows_from_data are private to row_sketch.py by
+# convention, not by accident: this module shares them on purpose, so it
+# can hash and score a table's rows once and reuse that across every
+# shrink step's row cap instead of rebuilding per step.
 from datasetdna.fingerprint.row_sketch import (
     DEFAULT_ROW_RATE,
     RowSampling,
