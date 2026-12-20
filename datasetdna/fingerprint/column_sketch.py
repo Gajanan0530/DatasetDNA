@@ -115,8 +115,13 @@ def minhash_signature(hashes: np.ndarray, k: int) -> tuple[int, ...]:
     if s.size == 0:
         return (EMPTY_SLOT,) * k
     seeds = mix64(np.arange(k, dtype=np.uint64))
-    mixed = mix64(s[:, None] ^ seeds[None, :])
-    return tuple(int(v) for v in mixed.min(axis=0))
+    # One seed at a time: an m-by-k table (m = distinct values) would need
+    # several GB at the row/k caps this project allows. This keeps memory
+    # at O(m), independent of k, at the cost of k passes over m instead of one.
+    slots = np.empty(k, dtype=np.uint64)
+    for i in range(k):
+        slots[i] = mix64(s ^ seeds[i]).min()
+    return tuple(int(v) for v in slots)
 
 
 def bottom_k(hashes: np.ndarray, k: int) -> tuple[int, ...]:
@@ -156,9 +161,7 @@ def _bottomk_threshold(v: ValueSketch) -> int:
     return EMPTY_SLOT if v.n_distinct <= v.k else v.values[-1]
 
 
-def _bottomk_restricted_sets(
-    a: ValueSketch, b: ValueSketch
-) -> tuple[set[int], set[int]]:
+def _bottomk_restricted_sets(a: ValueSketch, b: ValueSketch) -> tuple[set[int], set[int]]:
     t = min(_bottomk_threshold(a), _bottomk_threshold(b))
     return {h for h in a.values if h <= t}, {h for h in b.values if h <= t}
 
@@ -196,12 +199,17 @@ def value_shape(text: str) -> str:
     """The run-length-collapsed character shape of ``text``."""
     mapped: list[str] = []
     for ch in text:
-        if ch.isupper():
-            mapped.append("A")
-        elif ch.islower():
-            mapped.append("a")
-        elif ch.isalpha():
-            mapped.append("L")
+        if ch.isalpha():
+            # Case only distinguishes actual letters. A character that is not
+            # a letter (isalpha() False) can still answer isupper()/islower()
+            # True, e.g. the Roman numeral "Ⅷ" or the circled "Ⓐ" — those
+            # fall through to "anything else" and stay themselves.
+            if ch.isupper():
+                mapped.append("A")
+            elif ch.islower():
+                mapped.append("a")
+            else:
+                mapped.append("L")
         elif ch.isdecimal():
             mapped.append("9")
         elif ch.isspace():
@@ -226,8 +234,7 @@ def pattern_signature(
     shapes = non_missing.map(value_shape)
     counts = shapes.value_counts()
     entries = [
-        (hash_value(str(shape), salt), int(count) / total)
-        for shape, count in counts.items()
+        (hash_value(str(shape), salt), int(count) / total) for shape, count in counts.items()
     ]
     entries.sort(key=lambda p: (-p[1], p[0]))
     return tuple(entries[:n])
@@ -245,9 +252,13 @@ def decimal_histogram(values: np.ndarray) -> tuple[float, ...]:
     """The fraction of ``values`` needing each decimal-place count, 0 to ``MAX_DECIMALS``."""
     if values.size == 0:
         return (0.0,) * (MAX_DECIMALS + 1)
+    # A value's decimal places depend only on the value, so work on the
+    # distinct values once (as loop 2's hashing cache does) and weight each
+    # by how often it appears, instead of calling decimal_places per row.
+    distinct, occurrences = np.unique(values, return_counts=True)
     counts = np.zeros(MAX_DECIMALS + 1, dtype=np.int64)
-    for v in values:
-        counts[decimal_places(np.array([v]))] += 1
+    for v, n in zip(distinct, occurrences, strict=True):
+        counts[decimal_places(np.array([v]))] += n
     total = values.size
     return tuple(float(c) / total for c in counts)
 
