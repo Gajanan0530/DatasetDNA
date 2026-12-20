@@ -16,7 +16,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. integers at or above 2**53 lose precision before hashing, so large distinct IDs share hashes (a contract gap);
   3. `hash_column_rounded` rounds every row instead of every distinct value (low priority);
   4. the docstring names a contract file that does not exist.
-- Status: **waiting for the owner's decision on finding 2 and the fixes.**
+- The owner agreed to fix finding 2. Contract v1.1: integers are written exactly, never through a float. 11 new tests were added, checked against throwaway code, then deleted (D-026). All known-answer values are unchanged.
+- The owner kept the doc file names as `docs/briefs/hashing.md` and `docs/contracts/hashing.md`.
+- Status: **waiting for the owner to push the fixes for findings 1 to 4.**
 
 **Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
 - Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.

@@ -140,8 +140,7 @@ An all-missing input of any dtype returns `"float64"` (all `NaN`) for numeric in
 - Numbers as text, including `"1e3"` and `" -2.5 "`. A text column containing `"inf"` stays text.
 - Integers at or above `2**53` stay `float64`.
 - The golden example (`tests/golden/`): in A, `age` and `income` are NUMERIC with 0 decimals, `city` is CATEGORICAL and `bought` is BOOLEAN. In B, `row_id` is ID and dropped.
-EOF
-echo ok
+
 ## Revisions
 - **v1.1 (2026-12-20):** `low_cardinality` uses the `max_categories` parameter, not the fixed constant. The owner found the mismatch: `test_max_categories_parameter` already required the parameter, and the contract text was wrong.
 - **v1.2 (2026-12-20, owner agreed):** from review round 1. A boolean column with missing values, which Parquet delivers as `object` holding `True`, `False` and `None`, is cleaned to `"boolean"`. Before this it came out CATEGORICAL, while the same column without missing values came out BOOLEAN. Any float narrower than 64 bits, float16 included, goes through its shortest text form, like float32.

@@ -97,6 +97,14 @@ def test_salted_differs_from_unsalted() -> None:
         (1 / 3, "0.3333333333333333"),
         (2**53 - 1, "9007199254740991"),
         (float(2**53), "9007199254740992.0"),
+        (2**53, "9007199254740992"),  # v1.1: integers never go through float
+        (2**53 + 1, "9007199254740993"),
+        (np.int64(2**53 + 1), "9007199254740993"),
+        (-(2**53) - 1, "-9007199254740993"),
+        (np.int64(10**18), "1000000000000000000"),
+        (np.uint64(2**64 - 1), "18446744073709551615"),
+        (10**30, "1" + "0" * 30),
+        (1e18, "1e+18"),
         (1e16, "1e+16"),
         (1.5e-07, "1.5e-07"),
         (123456.789, "123456.789"),
@@ -110,6 +118,22 @@ def test_number_text(value: object, text: str) -> None:
 def test_number_text_rejects_non_finite(bad: float) -> None:
     with pytest.raises(ValueError):
         h.number_text(bad)
+
+
+def test_large_integers_stay_distinct() -> None:
+    # v1.1: 2**53 and 2**53 + 1 are the same float, but different integers.
+    assert h.hash_value(2**53, SALT) != h.hash_value(2**53 + 1, SALT)
+    assert h.encode_value(np.int64(2**53 + 1)) == b"n:9007199254740993"
+    ids = pd.Series(np.arange(10**18, 10**18 + 1000, dtype=np.int64)).astype("Int64")
+    assert len(set(h.hash_column(ids, SALT).tolist())) == 1000
+
+
+def test_large_integer_column_hashes_match_values() -> None:
+    col = pd.Series([2**60 + 1, None, 2**60 + 3], dtype="Int64")
+    out = h.hash_column(col, SALT)
+    assert out[0] == h.hash_value(2**60 + 1, SALT)
+    assert out[2] == h.hash_value(2**60 + 3, SALT)
+    assert out[1] == h.MISSING_HASH
 
 
 # ----------------------------------------------------------------------------- encode_value

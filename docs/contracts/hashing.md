@@ -1,4 +1,4 @@
-# Contract: `datasetdna/fingerprint/hashing.py` (v1.0)
+# Contract: `datasetdna/fingerprint/hashing.py` (v1.1)
 
 Owner writes the file. Tests: `tests/unit/test_hashing.py` and `tests/property/test_hashing_props.py` (skipped until the file exists; `make test-owner` runs them strictly). Brief: `docs/briefs/hashing.md`.
 
@@ -24,10 +24,13 @@ Raises `ValueError` if `salt` is empty or longer than 64 bytes in UTF-8. Returns
 
 ### `number_text(value: int | float) -> str`
 The one canonical text form of a number. `value` may be a Python or numpy int or float, but not a bool.
-1. `x = float(value)`. Raise `ValueError` if `x` is NaN or infinite.
-2. If `x == 0`, return `"0"`. This covers `-0.0`.
-3. If `x` is a whole number and `abs(x) < 2**53`, return `str(int(x))`.
-4. Otherwise return `repr(x)`, Python's shortest round-trip form, which is the same on every platform.
+1. If `value` is a Python or numpy **integer**, return `str(int(value))`. No float is involved, so every integer, however large, keeps its exact digits.
+2. Otherwise `x = float(value)`. Raise `ValueError` if `x` is NaN or infinite.
+3. If `x == 0`, return `"0"`. This covers `-0.0`.
+4. If `x` is a whole number and `abs(x) < 2**53`, return `str(int(x))`.
+5. Otherwise return `repr(x)`, Python's shortest round-trip form, which is the same on every platform.
+
+Why step 1 (v1.1): a float holds whole numbers exactly only up to `2**53`. Converting a large integer to float first would merge neighbours, so distinct IDs such as `2**53` and `2**53 + 1` would share a hash. Below `2**53`, steps 1 and 4 give the same text, so `1`, `1.0` and `np.int64(1)` still agree. At or above `2**53`, an integer and a float of "the same" value may differ (`10**18` gives `"1000000000000000000"`, `1e18` gives `"1e+18"`). That is accepted: such a float has already lost its exact digits.
 
 | Input | Output |
 |---|---|
@@ -37,6 +40,8 @@ The one canonical text form of a number. `value` may be a Python or numpy int or
 | `-2.5` | `"-2.5"` |
 | `1/3` | `"0.3333333333333333"` |
 | `2**53 - 1` | `"9007199254740991"` |
+| `2**53 + 1`, `np.int64(2**53 + 1)` | `"9007199254740993"` |
+| `float(2**53)` | `"9007199254740992.0"` |
 | `1e16` | `"1e+16"` |
 | `1.5e-07` | `"1.5e-07"` |
 
@@ -106,7 +111,7 @@ For dtype `"Int64"` or `"float64"` only; any other dtype raises `TypeError`. It'
 
 ## 4. Invariants (all tested)
 1. **Deterministic and platform-free:** fixed known-answer values (section 5) hold on every machine.
-2. **Representation-free:** `hash_value(1) == hash_value(1.0) == hash_value(np.int64(1))`.
+2. **Representation-free:** `hash_value(1) == hash_value(1.0) == hash_value(np.int64(1))`, for every whole number below `2**53` in absolute value.
 3. **Types kept apart:** `hash_value(1)`, `hash_value("1")` and `hash_value(True)` are all different.
 4. **Salted:** changing the salt changes every hash. A salted hash never equals the unsalted BLAKE2b of the same bytes.
 5. **Never 0** for a real value; `MISSING_HASH` exactly where values are missing.
@@ -118,6 +123,10 @@ For dtype `"Int64"` or `"float64"` only; any other dtype raises `TypeError`. It'
     - every hash of B's `income` (rounded to 1,000) is in `hash_column_rounded(A.income, 1000.0)`;
     - every hash of D's `income` (rounded to 500) is in `hash_column_rounded(A.income, 500.0)`;
     - both steps appear in A's ladder.
+11. **Integers stay distinct (v1.1):** distinct integers, of any size, always have distinct encodings.
 
 ## 5. Known-answer values
 With salt `"datasetdna-test-salt"`, `hash_value` must return the values listed in `tests/unit/test_hashing.py::KNOWN_ANSWERS`. They were computed once with Python's `hashlib`, following section 3. If any of them changes, every stored fingerprint is invalid.
+
+## Revisions
+- **v1.1 (2026-12-20, owner agreed):** from review round 1, finding 2. `number_text` writes Python and numpy integers with `str(int(value))`, never through a float. Before this, integers at or above `2**53` lost digits, so distinct large IDs could share a hash. All known-answer values are unchanged.

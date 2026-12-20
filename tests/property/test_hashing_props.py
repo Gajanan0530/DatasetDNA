@@ -30,6 +30,13 @@ def test_int_and_float_hash_alike(n: int) -> None:
     assert h.hash_value(n, SALT) == h.hash_value(float(n), SALT)
 
 
+@given(st.integers(min_value=-(2**70), max_value=2**70), st.integers(min_value=1, max_value=10**6))
+def test_distinct_integers_distinct_encodings(n: int, gap: int) -> None:
+    # Invariant 11 (v1.1): no two integers share an encoding, however large.
+    assert h.encode_value(n) != h.encode_value(n + gap)
+    assert h.number_text(n) == str(n)
+
+
 @given(st.one_of(finite, st.text(), st.booleans(), st.integers(-(10**6), 10**6)))
 def test_hash_never_missing_and_deterministic(v: object) -> None:
     a = h.hash_value(v, SALT)
