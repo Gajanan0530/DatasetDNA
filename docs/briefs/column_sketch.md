@@ -29,7 +29,7 @@ Two libraries want to know how many books they share, without swapping full cata
 - **Quantile:** the value below which a given share of the column lies. The 0.5 quantile is the median.
 
 ## Design options
-1. **MinHash or bottom-k for the value set: you write both** (D-023). The experiment picks one. MinHash is the classic choice. Bottom-k is better when one set is much bigger than the other, which is the ROW_SUBSET case.
+1. **MinHash or bottom-k for the value set: you write both** (D-023). The experiment picks one. MinHash is the classic choice. Bottom-k reads containment directly, which suits the ROW_SUBSET case where one set is much bigger. Neither is reliable when the size gap is extreme: a fixed k leaves only a handful of shared samples (see `docs/NEGATIVE_RESULTS.md`).
 2. **Exact distinct count vs an estimate:** the canonicalizer already counts distinct values exactly, and storing one number costs nothing. The contract stores the exact count instead of a HyperLogLog-style estimate.
 3. **Quantiles without the minimum and maximum:** they keep 5% to 95% in steps of 5%. The minimum and maximum are often one person's single cell, so they are left out on purpose.
 

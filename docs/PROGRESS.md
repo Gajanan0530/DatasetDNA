@@ -19,7 +19,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   4. `value_shape` maps non-letters such as Roman numerals to `A`, against the contract. Two test cases were added.
 - The owner fixed all 4 findings (1fcb4bc). All 69 tests pass, the full suite passes in strict mode, ruff and mypy are clean, and CI is green.
 - Review round 2 had 0 findings. One note, no action needed now: `decimal_histogram` is still slow when almost every value is distinct. If the Phase 2 experiment finds it too slow, it can be vectorized later.
-- Status: **waiting for the explain check.**
+- Status: **loop closed on 2026-12-20.** Explain check: pass. A limit found during it is logged in `docs/NEGATIVE_RESULTS.md`: both sketches weaken when one set is far bigger than the other.
 
 **Module loop 2: `fingerprint/hashing.py` (OWNER)**
 - Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
@@ -125,3 +125,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 | `benchmark/mutations.py` | 2026-12-13 | pass. Q1 (row-map chaining): pass. Q2 (recode under row shuffle): pass with a note: the answer opened with "yes" but correctly concluded that the mapping is not stable, because `unique()` follows first-appearance order. Q3 (proving no invented rows): pass. |
 | `canonical/types.py`, `canonical/canonicalize.py` | 2026-12-20 | pass. Q1 (why the ID rule needs both checks): pass. Q2 (float32 without the shortest-text step): pass; correctly traced it to wrong decimals and mismatched hashes downstream. Q3 (a test that would have caught nullable booleans): pass, with a note: a single before-and-after pair catches this case, while a property such as "one extra missing value never changes the kind, except where a rule says so" would catch the whole class. |
 | `fingerprint/hashing.py` | 2026-12-20 | pass. Q1 (large integers in exact and rounded hashing): pass; correctly saw that `hash_column_rounded` converts to float first and that this loss is acceptable. Q2 (why the ladder keeps the finest steps): pass, with a note: the coarse ladders of parent and child would still overlap in the middle; the real failure is that the parent's finest steps, where real rounding happens, get dropped. Q3 (reserved missing hash): pass. |
+| `fingerprint/column_sketch.py` | 2026-12-20 | pass. Q1 (why bottom-k needs a shared threshold): pass. Q2 (MinHash on a small subset of a big set): pass, with a note: bottom-k also weakens at this size ratio, because only about one of the child's values survives the shared cut; logged in `docs/NEGATIVE_RESULTS.md`. Q3 (why a 4-value column is sensitive despite one-way hashes): pass. |
