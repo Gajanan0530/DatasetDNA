@@ -1,6 +1,6 @@
 """Types and column-kind inference for the canonicalizer.
 
-Contract: docs/contracts/canonical.md (v1.0).
+Contract: docs/contracts/canonical.md (v1.2).
 
 Design choices:
 1. Kind inference looks at every non-missing value (not a sample), so the

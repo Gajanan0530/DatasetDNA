@@ -1,15 +1,24 @@
 """Turn any pandas table into one standard form, plus a description of every column.
 
-Contract: docs/contracts/canonical.md (v1.0).
+Contract: docs/contracts/canonical.md (v1.2).
 
 Design choices:
 1. ``clean_column`` always produces one of four dtypes ("boolean", "Int64",
    "float64", "string"), so every later step only has to handle four cases,
    not every dtype pandas or a file format can produce.
-2. A float32 value is converted through its shortest text form before
-   widening to float64, so float32 0.1 becomes float64 0.1 instead of the
-   float32 bit pattern's exact (longer) value.
-3. ``canonicalize`` never modifies the input frame: every column is read
+2. A float value narrower than 64 bits (float16, float32, Float32) is
+   converted through its *own* shortest text form before widening to
+   float64, so float32 0.1 becomes float64 0.1 and float16 0.1 becomes
+   float64 0.1, instead of the narrow dtype's exact (longer) stored value.
+   Widening through a different narrow dtype first (e.g. float16 through
+   float32) would give the wrong shortest form, so each narrow dtype takes
+   its own text.
+3. An ``object`` column is treated as boolean input when every non-missing
+   value is a Python ``bool`` or numpy ``bool_`` (this is what Parquet
+   delivers for a true/false column with missing values), so a parent and
+   a column-dropped child don't disagree on a column's kind just because
+   one of them has a missing value.
+4. ``canonicalize`` never modifies the input frame: every column is read
    into a fresh array or Series before any cleaning happens.
 """
 
@@ -35,6 +44,25 @@ from datasetdna.canonical.types import (
 
 _NUMBER_RE = re.compile(NUMBER_PATTERN)
 
+# Narrow float dtypes, each mapped to the numpy scalar type whose own
+# shortest text form must be taken (never widen to a different narrow dtype
+# first: float16 through float32 gives the wrong shortest form).
+_NARROW_FLOAT_SCALAR: dict[str, type[np.floating[Any]]] = {
+    "float16": np.float16,
+    "float32": np.float32,
+    "Float32": np.float32,
+}
+
+
+def _is_object_boolean_column(values: pd.Series) -> bool:
+    """Whether an ``object`` column's non-missing values are all booleans."""
+    if not pd.api.types.is_object_dtype(values.dtype):
+        return False
+    non_missing = [v for v in values if not pd.isna(v)]
+    if not non_missing:
+        return False
+    return all(isinstance(v, (bool, np.bool_)) for v in non_missing)
+
 
 def _finalize_numeric(arr: np.ndarray, index: pd.Index) -> pd.Series:
     finite = np.isfinite(arr)
@@ -59,12 +87,14 @@ def _finalize_numeric(arr: np.ndarray, index: pd.Index) -> pd.Series:
 
 
 def _clean_numeric(values: pd.Series) -> pd.Series:
-    is_float32 = str(values.dtype) in ("float32", "Float32")
+    narrow_scalar = _NARROW_FLOAT_SCALAR.get(str(values.dtype))
 
     def to_float(value: Any) -> float:
         if pd.isna(value):
             return float("nan")
-        return float(str(np.float32(value))) if is_float32 else float(value)
+        if narrow_scalar is not None:
+            return float(str(narrow_scalar(value)))
+        return float(value)
 
     arr = np.array([to_float(v) for v in values], dtype=np.float64)
     return _finalize_numeric(arr, values.index)
@@ -93,7 +123,7 @@ def _clean_text_or_object(values: pd.Series) -> pd.Series:
 def clean_column(values: pd.Series) -> pd.Series:
     """Clean one column into "boolean", "Int64", "float64" or "string" dtype."""
     dtype = values.dtype
-    if pd.api.types.is_bool_dtype(dtype):
+    if pd.api.types.is_bool_dtype(dtype) or _is_object_boolean_column(values):
         return values.astype("boolean")
     if pd.api.types.is_numeric_dtype(dtype):
         return _clean_numeric(values)
