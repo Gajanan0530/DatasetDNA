@@ -131,3 +131,22 @@ Numeric cells are rounded to 2 significant figures to form the anchor hash used 
 
 ## D-029 Over-budget tables shrink in a fixed order, then are flagged, never cut (Phase 2, owner chose 2026-12-20)
 `table_sketch.py` tries `SHRINK_STEPS` in order: k from 128 down to 16, then rounding levels 12, 6, 3, 0, then rows 256 down to 0, then k = 8. If nothing fits, the sketch keeps every column and sets `over_budget = True`. The experiment reports how many tables are flagged. Option rejected: dropping the columns with the most distinct values until the table fits.
+
+## D-030 How the Phase 2 experiment measures the three designs (Phase 2, assistant; owner may object)
+The experiment is `eval/fingerprint_experiment.py`, assistant code, run on benchmark v2 train and val pairs only. It never reads the test split. In each pair, `b` is the child and `a` the parent. Every table is fingerprinted with the owner's `sketch_table`, for D1, D2 and D3, at 8, 32 and 128 KiB. The salt is `index_salt` from the config.
+
+**The truth (oracle).** The truth is worked out from the full tables, not from sketches:
+- per shared column name, the share of the child's distinct values found in the parent ("exact");
+- the same share after rounding the parent to each step of its full 12-level ladder ("best rounded" is the largest);
+- for D2 and D3, the share of child rows whose key appears in the parent. The key uses the shared columns whose true exact containment is at least 0.9, plus numeric columns that only reach 0.9 after rounding, matched on their 2-significant-figure hash. A key must hold at least one column that is not low-cardinality; otherwise the pair gets no row truth, because a key of yes/no columns matches almost any table.
+
+**The estimates.**
+- When two sketches ended at different `k`, both are cut to the smaller `k` before `estimate_containment`. This is valid because of the prefix property from loop 3.
+- "Best rounded" estimates use only the levels the parent's sketch kept, so the result shows estimation error and the loss from dropped levels separately.
+- Row results are also reported for the pairs where both sketches kept rows, because tight budgets shrink a wide table's row sketch to 0 rows.
+
+**Speed.** `sketch_table` redoes its budget-free work (full column sketches and row hashes) on every call. While one table is sketched, the experiment memoizes those two private helpers, so its three budgets share one build. A test checks that the output is identical to plain calls. No OWNER file is changed.
+
+**Very wide tables** (up to 1,637 columns) are kept, not capped. They are slow, so the run saves each base's results in the gitignored data cache and can resume.
+
+**Output.** Only aggregate statistics go to `results/phase2_fingerprint_designs.json`: no column names, no values, no hashes and no salt.
