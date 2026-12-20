@@ -1,4 +1,4 @@
-# Contract: `datasetdna/canonical/types.py` and `datasetdna/canonical/canonicalize.py` (v1.0)
+# Contract: `datasetdna/canonical/types.py` and `datasetdna/canonical/canonicalize.py` (v1.1)
 
 Owner writes both files. Tests: `tests/unit/test_canonical.py`, `tests/property/test_canonical_props.py` (skipped until the files exist; `make test-owner` runs them strictly). Brief: `docs/briefs/canonical.md`.
 
@@ -28,7 +28,7 @@ Members, with string values equal to their names: `NUMERIC`, `CATEGORICAL`, `TEX
 | `n_missing` | `int` | Missing values after cleaning. |
 | `n_distinct` | `int` | Distinct non-missing values after cleaning. |
 | `decimals` | `int \| None` | `decimal_places` of the non-missing values for NUMERIC; `None` for every other kind. |
-| `low_cardinality` | `bool` | True for BOOLEAN; for NUMERIC and CATEGORICAL, True when `n_distinct <= MAX_CATEGORIES`; False otherwise. Low-cardinality columns are privacy-sensitive (spec non-negotiable 3). |
+| `low_cardinality` | `bool` | True for BOOLEAN; for NUMERIC and CATEGORICAL, True when `n_distinct <= max_categories` (the parameter passed to `canonicalize`, default `MAX_CATEGORIES`); False otherwise. Low-cardinality columns are privacy-sensitive (spec non-negotiable 3). |
 
 Property `kept -> bool`: `kind not in DROPPED_KINDS`.
 
@@ -140,3 +140,5 @@ An all-missing input of any dtype returns `"float64"` (all `NaN`) for numeric in
 - The golden example (`tests/golden/`): in A, `age` and `income` are NUMERIC with 0 decimals, `city` is CATEGORICAL and `bought` is BOOLEAN. In B, `row_id` is ID and dropped.
 EOF
 echo ok
+## Revisions
+- **v1.1 (2026-12-20):** `low_cardinality` uses the `max_categories` parameter, not the fixed constant. The owner found the mismatch: `test_max_categories_parameter` already required the parameter, and the contract text was wrong.
