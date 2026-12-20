@@ -105,3 +105,20 @@ A model could separate these pairs by distinct counts alone, which would oversta
 - Other numeric columns are drawn through their empirical quantile function and rounded to their usual decimals, with a float32-tolerant check.
 
 v1 stays committed and replays exactly, because recipes without a method field use `normal-v1`. v1 is superseded and will not be used for training or evaluation. Nothing was trained or tuned on v1, and its test split was never read. v2 uses the same split salt, so its test families are the same.
+
+## D-023 Phase 2 plan: three fingerprint designs built from the owner's own building blocks (Phase 2, owner approved 2026-12-20)
+The owner approved the Phase 2 plan as proposed. The owner writes the 6 OWNER files in 4 module loops: canonical (types, canonicalize), hashing, column sketch, row and table sketch. The building blocks take settings: MinHash or bottom-k, numeric rounding levels on or off, row sampling on or off. The assistant's experiment runs the owner's code under three settings: D1 simple, D2 MinHash plus resolutions plus anchor rows, D3 bottom-k plus resolutions plus threshold rows. It measures containment-estimate error against exact containment, and fingerprint size, on benchmark v2 train and val pairs only. The owner then picks the design. Reason: the chosen design stays fully the owner's code, and the owner does not write three versions.
+
+## D-024 MinHash and bottom-k are hand-written, not taken from `datasketch` (Phase 2, owner approved 2026-12-20)
+Both sit on top of the owner's salted hash in `fingerprint/hashing.py`. Reason: about 20 lines each, full control of determinism across platforms, and easy to explain. `datasketch` stays out of the dependencies for now.
+
+## D-025 Default fingerprint size budget: 32 KiB per table (Phase 2, owner approved 2026-12-20)
+The experiment also reports 8 KiB and 128 KiB, so the owner can see the trade-off before the design is chosen. Wide tables (up to 1,778 columns in benchmark v2) must shrink the per-column sketch to fit. The column-sketch contract will say how.
+
+## D-026 Contract tests are checked against a throwaway implementation before hand-over (Phase 2, assistant; owner may object)
+In Phase 1, two bugs in the assistant's property tests cost the owner time. From Phase 2 on, before handing over a module's tests, the assistant does three things:
+- copies the repo to its scratch folder, outside the project;
+- writes a quick throwaway version of the module there, runs the tests against it, and plants a few typical bugs to confirm the tests catch them;
+- deletes the copy.
+
+The throwaway code is never committed, never placed in an OWNER path and never shown to the owner. It only checks that the tests are correct and achievable. For loop 1, all 125 canonical tests passed against it, and each of the 3 planted bugs failed at least one test. The owner may ask the assistant to stop doing this.

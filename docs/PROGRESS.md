@@ -2,6 +2,16 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 2: canonicalizer and fingerprints (started 2026-12-20), branch `Caesar/phase-2-fingerprints`
+
+**Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
+
+**Module loop 1: `canonical/types.py` and `canonical/canonicalize.py` (OWNER)**
+- Brief: `docs/briefs/canonical.md`. Contract v1.0: `docs/contracts/canonical.md`.
+- Tests: `tests/unit/test_canonical_types.py`, `tests/unit/test_canonical.py` and `tests/property/test_canonical_props.py`, 125 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026).
+- Status: waiting for the owner to implement.
+
 ## Phase 1: benchmark generator and ground truth (started 2026-12-13), branch `Caesar/phase-1-benchmark`
 
 **Status:** the `benchmark/mutations.py` (OWNER) module loop is closed on 2026-12-13. The owner wrote it in commits 4986b5b, 544cf8a and 22121b7. Contract v1.3. 225 of 225 contract tests pass, and CI is green (https://github.com/Gajanan0530/DatasetDNA/actions/runs/49111477974). The three review rounds produced 10 findings, then 2, then 0. Explain check: pass. The owner also found two bugs in the assistant's property tests (all-missing `f` from the strategy; sampling before rounding); both were fixed in the tests.
