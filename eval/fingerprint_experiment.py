@@ -22,10 +22,11 @@ Two choices worth knowing (decision D-030):
   compared after cutting both to the smaller ``k`` (the prefix property
   from loop 3 makes that the same as building at the smaller ``k``).
 * ``sketch_table`` rebuilds the full-size column sketches and row hashes
-  for every call, though they do not depend on the budget. While one table
-  is sketched, ``_share_budget_free_work`` memoizes those two private
-  helpers so the three budgets of one design reuse one build. Outputs are
-  identical (``tests/unit/test_fingerprint_experiment.py`` checks this).
+  for every call, though they do not depend on the budget, and the three
+  designs hash the same cells. While one table is sketched,
+  ``_share_budget_free_work`` memoizes those owner functions, so each piece
+  of work runs once. Outputs are identical
+  (``tests/unit/test_fingerprint_experiment.py`` checks this).
 """
 
 from __future__ import annotations
@@ -46,6 +47,8 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
+import datasetdna.fingerprint.column_sketch as cs
+import datasetdna.fingerprint.row_sketch as rs
 import datasetdna.fingerprint.table_sketch as ts
 from benchmark.base_tables import load_registry
 from benchmark.build_benchmark import CachedLoader
@@ -92,17 +95,79 @@ def configs() -> list[Config]:
 # --------------------------------------------------------------------------- sketches
 
 
+HASH_MEMO_MAX_BYTES = 1_200_000_000  # per worker; past this, hashes are recomputed
+
+
+def _attr(module: Any, name: str) -> Any:
+    """A module attribute looked up by name (the owner modules do not export these)."""
+    return getattr(module, name)
+
+
+@contextmanager
+def _patched(targets: list[tuple[Any, str, Any]]) -> Iterator[None]:
+    """Swap module attributes for the duration of the block, then restore them."""
+    originals = [(mod, name, getattr(mod, name)) for mod, name, _ in targets]
+    for mod, name, fn in targets:
+        setattr(mod, name, fn)
+    try:
+        yield
+    finally:
+        for mod, name, fn in originals:
+            setattr(mod, name, fn)
+
+
 @contextmanager
 def _share_budget_free_work() -> Iterator[None]:
-    """Reuse the full column sketches and row hashes across budgets of one table.
+    """Reuse work that does not depend on the budget or design, within one table.
 
-    Only valid while a single table is being sketched: the cache key leaves
-    the table out on purpose, and the cache is dropped on exit.
+    Two layers, both pure memoization of the owner's functions:
+
+    * the full column sketches and row data, across the budgets of one design
+      (``sketch_table`` would otherwise rebuild them for every budget);
+    * the per-column hash arrays (exact, rounded and anchor), across designs:
+      D1, D2 and D3 all hash the same cells. Keys use the column name, which
+      is unique within one canonical table. Cached arrays are read-only, so
+      any in-place change by a caller would raise instead of corrupting the
+      cache. Past ``HASH_MEMO_MAX_BYTES`` new arrays are not cached.
+
+    Only valid while a single table is being sketched: no key holds the table,
+    and the caches are dropped on exit.
     """
     cache: dict[tuple[Any, ...], Any] = {}
-    # Looked up by name: sketch_table resolves both through its own module globals.
-    names = ("_full_columns", "_compute_row_data")
-    orig_full, orig_rows = (getattr(ts, n) for n in names)
+    memo: dict[tuple[Any, ...], np.ndarray] = {}
+    memo_bytes = [0]
+    orig_full = _attr(ts, "_full_columns")
+    orig_rows = _attr(ts, "_compute_row_data")
+    orig_exact = _attr(cs, "hash_column")
+    orig_rounded = _attr(cs, "hash_column_rounded")
+    orig_anchor = _attr(rs, "anchor_hashes")
+
+    def remember(key: tuple[Any, ...], compute: Callable[[], np.ndarray]) -> np.ndarray:
+        if key[1] is None:  # unnamed series: no safe key
+            return compute()
+        if key not in memo:
+            arr = compute()
+            if memo_bytes[0] + arr.nbytes > HASH_MEMO_MAX_BYTES:
+                return arr
+            arr.setflags(write=False)
+            memo[key] = arr
+            memo_bytes[0] += arr.nbytes
+        return memo[key]
+
+    def exact(values: pd.Series, salt: str) -> np.ndarray:
+        return remember(("exact", values.name, len(values), salt), lambda: orig_exact(values, salt))
+
+    def rounded(values: pd.Series, step: float, salt: str) -> np.ndarray:
+        return remember(
+            ("rounded", values.name, len(values), step, salt),
+            lambda: orig_rounded(values, step, salt),
+        )
+
+    def anchor(values: pd.Series, kind: ColumnKind, salt: str) -> np.ndarray:
+        return remember(
+            ("anchor", values.name, len(values), kind, salt),
+            lambda: orig_anchor(values, kind, salt),
+        )
 
     def full(
         table: CanonicalTable,
@@ -121,13 +186,19 @@ def _share_budget_free_work() -> Iterator[None]:
             cache[key] = orig_rows(table, salt=salt, sampling=sampling, rate=rate)
         return cache[key]
 
-    for n, fn in zip(names, (full, rows), strict=True):
-        setattr(ts, n, fn)
-    try:
+    # Each owner module looks these names up in its own globals, so each is
+    # patched where it is called.
+    with _patched(
+        [
+            (ts, "_full_columns", full),
+            (ts, "_compute_row_data", rows),
+            (cs, "hash_column", exact),
+            (cs, "hash_column_rounded", rounded),
+            (rs, "hash_column", exact),
+            (rs, "anchor_hashes", anchor),
+        ]
+    ):
         yield
-    finally:
-        for n, fn in zip(names, (orig_full, orig_rows), strict=True):
-            setattr(ts, n, fn)
 
 
 def sketch_all(table: CanonicalTable, salt: str) -> dict[Config, TableSketch]:

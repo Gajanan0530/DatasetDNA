@@ -13,6 +13,8 @@ import numpy as np
 import pandas as pd
 import pytest
 
+import datasetdna.fingerprint.column_sketch as cs
+import datasetdna.fingerprint.row_sketch as rs
 import datasetdna.fingerprint.table_sketch as ts
 from benchmark.recipes import PairRecipe, TableRef
 from datasetdna.canonical.canonicalize import canonicalize
@@ -63,10 +65,38 @@ def test_shared_build_gives_the_same_sketches_as_plain_calls(parent_df: pd.DataF
         assert got == ts.sketch_table(table, salt=SALT, settings=settings)
 
 
+PATCHED = [
+    (ts, "_full_columns"),
+    (ts, "_compute_row_data"),
+    (cs, "hash_column"),
+    (cs, "hash_column_rounded"),
+    (rs, "hash_column"),
+    (rs, "anchor_hashes"),
+]
+
+
 def test_shared_build_restores_the_owner_helpers(parent_df: pd.DataFrame) -> None:
-    before = (ts._full_columns, ts._compute_row_data)  # type: ignore[attr-defined]
+    before = [fx._attr(m, n) for m, n in PATCHED]
     fx.sketch_all(canonicalize(parent_df.head(50)), SALT)
-    assert (ts._full_columns, ts._compute_row_data) == before  # type: ignore[attr-defined]
+    assert [fx._attr(m, n) for m, n in PATCHED] == before
+
+
+def test_each_column_is_hashed_once_across_designs(
+    parent_df: pd.DataFrame, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    calls: list[str] = []
+    real = fx._attr(cs, "hash_column")
+
+    def counting(values: pd.Series, salt: str) -> np.ndarray:
+        calls.append(str(values.name))
+        result: np.ndarray = real(values, salt)
+        return result
+
+    monkeypatch.setattr(cs, "hash_column", counting)
+    monkeypatch.setattr(rs, "hash_column", counting)
+    table = canonicalize(parent_df.head(200))
+    fx.sketch_all(table, SALT)
+    assert sorted(calls) == sorted(table.data.columns)
 
 
 def test_shared_build_restores_helpers_on_error() -> None:

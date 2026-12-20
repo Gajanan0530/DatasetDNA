@@ -145,7 +145,7 @@ The experiment is `eval/fingerprint_experiment.py`, assistant code, run on bench
 - "Best rounded" estimates use only the levels the parent's sketch kept, so the result shows estimation error and the loss from dropped levels separately.
 - Row results are also reported for the pairs where both sketches kept rows, because tight budgets shrink a wide table's row sketch to 0 rows.
 
-**Speed.** `sketch_table` redoes its budget-free work (full column sketches and row hashes) on every call. While one table is sketched, the experiment memoizes those two private helpers, so its three budgets share one build. A test checks that the output is identical to plain calls. No OWNER file is changed.
+**Speed.** `sketch_table` redoes its budget-free work (full column sketches and row hashes) on every call, and the three designs hash the same cells. While one table is sketched, the experiment memoizes those owner functions: the two private table helpers, plus `hash_column`, `hash_column_rounded` and `anchor_hashes`, keyed by column name. Each piece of work then runs once. A test checks that the output is identical to plain calls. No OWNER file is changed.
 
 **Very wide tables** (up to 1,637 columns) are kept, not capped. They are slow, so the run saves each base's results in the gitignored data cache and can resume.
 
