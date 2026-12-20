@@ -122,3 +122,6 @@ In Phase 1, two bugs in the assistant's property tests cost the owner time. From
 - deletes the copy.
 
 The throwaway code is never committed, never placed in an OWNER path and never shown to the owner. It only checks that the tests are correct and achievable. For loop 1, all 125 canonical tests passed against it, and each of the 3 planted bugs failed at least one test. The owner may ask the assistant to stop doing this.
+
+## D-027 The table sketch, not the column sketch, enforces the size budget (Phase 2, assistant; owner may object)
+D-025 said the column-sketch contract would say how wide tables shrink. On writing it, one column cannot know the table's width or its other columns. So `column_sketch.py` takes `k` as a setting and reports its exact size with `ColumnSketch.size_bytes()`. `table_sketch.py` (loop 4) picks `k`, and which columns get rounded levels, to fit the budget. Reason: one place decides the budget, and the column sketch stays simple.

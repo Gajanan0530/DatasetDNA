@@ -6,6 +6,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
 
+**Module loop 3: `fingerprint/column_sketch.py` (OWNER)**
+- Brief: `docs/briefs/column_sketch.md`. Contract v1.0: `docs/contracts/column_sketch.md`.
+- Tests: `tests/unit/test_column_sketch.py` and `tests/property/test_column_sketch_props.py`, 67 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). It found one wrong test, which was fixed. All 20 planted bugs were caught.
+- D-027: the size budget is enforced in `table_sketch.py` (loop 4). This module reports its exact size.
+- Status: **waiting for the owner's implementation.**
+
 **Module loop 2: `fingerprint/hashing.py` (OWNER)**
 - Brief: `docs/briefs/hashing.md`. Contract v1.0: `docs/contracts/hashing.md`.
 - Tests: `tests/unit/test_hashing.py` (with the frozen `KNOWN_ANSWERS`) and `tests/property/test_hashing_props.py`, 116 tests in all. They are skipped in `make test` and run strictly in `make test-owner`.
