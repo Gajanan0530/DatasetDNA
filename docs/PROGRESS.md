@@ -15,7 +15,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   1. a query re-scans the query hashes once per candidate column, which is slow when a common hash has a long posting list (risk);
   2. helper parameters typed `object`, with 4 `type: ignore` comments (style);
   3. two checks that can never be true (style).
-- Status: waiting for the owner's fixes or reply.
+- The owner fixed all 3 findings (d9ef81d): one pass over the query hashes, with the same summation order. All 30 tests pass, the full suite passes in strict mode (801), ruff and mypy are clean, and CI is green.
+- Review round 2 had 0 findings.
+- Status: explain check asked; waiting for the owner's answers.
 
 ## Phase 2: canonicalizer and fingerprints (started 2026-12-20), branch `Caesar/phase-2-fingerprints`
 
