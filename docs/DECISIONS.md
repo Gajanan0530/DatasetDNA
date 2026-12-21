@@ -150,3 +150,6 @@ The experiment is `eval/fingerprint_experiment.py`, assistant code, run on bench
 **Very wide tables** (up to 1,637 columns) are kept, not capped. They are slow, so the run saves each base's results in the gitignored data cache and can resume.
 
 **Output.** Only aggregate statistics go to `results/phase2_fingerprint_designs.json`: no column names, no values, no hashes and no salt.
+
+## D-031 Fingerprint design: D3 at 32 KiB (Phase 2, owner chose 2026-12-21)
+After the experiment (`results/phase2_fingerprint_designs.json`), the owner chose D3 (bottom-k, rounded levels, bottom-score row sampling) at the 32 KiB budget. D3 had the lowest exact-containment error at every budget (0.0154 at 32 KiB). The row sketch stays as designed for now: the owner did not ask for a smaller row record. Its known limit is logged in `docs/NEGATIVE_RESULTS.md`: at 32 KiB, 55% of usable pairs have no sampled rows on one side. The choice lives in `configs/default.yaml` (`fingerprint.design`, `fingerprint.budget_kib`). `datasetdna/fingerprint/settings.py` (assistant) turns it into the owner's `FingerprintSettings`.

@@ -39,6 +39,7 @@ Everything not listed above, including:
 - Scaffold and tooling: `pyproject.toml`, `uv.lock`, `Makefile`, `.pre-commit-config.yaml`, `.github/`, `.gitignore`, `.editorconfig`, `.vscode/`, `configs/`.
 - Every package `__init__.py` (created empty in Phase 0; they never re-export OWNER code without the owner's say-so). Decision D-006.
 - `datasetdna/config.py`, `datasetdna/logging.py`, `datasetdna/cli.py`.
+- `datasetdna/fingerprint/settings.py` (maps the config's design choice to the owner's presets, D-031).
 - Later phases: `datasetdna/collectors/`, `datasetdna/index/store.py`, `benchmark/generator.py`, `benchmark/real_families.py`, `eval/run_eval.py`, `eval/baselines/`, experiment and plotting scripts, `datasetdna/api/`, `web/`.
 - All tests (the owner may add tests too), `tests/fakes/`, the golden-example generator.
 - All docs, except where a doc says otherwise.

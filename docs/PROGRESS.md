@@ -18,7 +18,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   5. At 32 KiB, 18% of tables stay over budget even at the smallest step (D3: 0.1818).
   6. Column containment alone cannot reject false friends.
 - Logged in `docs/NEGATIVE_RESULTS.md` (4 entries).
-- Next: the phase report, then the owner picks the design and budget.
+- Phase report sent. **Owner checkpoint (2026-12-21): D3 at 32 KiB** (D-031). The choice is in `configs/default.yaml` and read by `datasetdna/fingerprint/settings.py`. The row sketch stays as is for now.
+- Status: Phase 2 work complete; waiting for "approved, start phase 3".
 
 **Module loop 4: `fingerprint/row_sketch.py` and `fingerprint/table_sketch.py` (OWNER)**
 - The owner chose two designs before the contracts: D-028 (rows picked on coarse hashes; coarse and exact hashes stored) and D-029 (over-budget tables shrink in a fixed order, then are flagged; no column dropped).

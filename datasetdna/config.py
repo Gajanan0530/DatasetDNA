@@ -7,7 +7,7 @@ Values come from, in order of priority: environment variables prefixed with
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal
 
 import yaml
 from pydantic import BaseModel, Field, model_validator
@@ -34,6 +34,13 @@ class SizeCaps(BaseModel):
         return self
 
 
+class FingerprintChoice(BaseModel):
+    """Which fingerprint design and budget to use (owner's Phase 2 choice, D-031)."""
+
+    design: Literal["D1", "D2", "D3"] = "D3"
+    budget_kib: int = Field(default=32, ge=1)
+
+
 class Settings(BaseSettings):
     """All tunable knobs live here so that runs are reproducible."""
 
@@ -45,6 +52,7 @@ class Settings(BaseSettings):
     # Fixed per-index salt for one-way hashing. Changing it invalidates every stored fingerprint.
     index_salt: str = "datasetdna-v1-salt"
     size_caps: SizeCaps = SizeCaps()
+    fingerprint: FingerprintChoice = FingerprintChoice()
     data_cache_dir: Path = REPO_ROOT / "data" / "cache"
     results_dir: Path = REPO_ROOT / "results"
     log_level: str = "INFO"

@@ -6,4 +6,7 @@ size_caps:
   max_rows: 2000000
   min_cols: 3
   max_cols: 2000
+fingerprint:
+  design: D3
+  budget_kib: 32
 log_level: INFO
