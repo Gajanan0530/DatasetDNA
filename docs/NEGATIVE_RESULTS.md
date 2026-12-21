@@ -21,3 +21,21 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 - **Happened:** the loop 3 explain check asked about a 1,000-value child inside a 100,000-value parent, with k = 128. Bottom-k cuts both sketches at the parent's threshold, so only about k × 1,000 / 100,000 of the child's values (around one) survive the cut. When none survive, the estimate is 0 for a true subset. MinHash has the matching problem: only about one slot is expected to agree. A quick check during review confirmed that both methods often return 0 for this case. The numbers are not committed, so they are not quoted here.
 - **Status:** an expected limit of fixed-size sketches, not a bug in the owner's code. The brief's line "bottom-k is better" was too strong and is corrected.
 - **Next:** the Phase 2 experiment must report containment error broken down by the child-to-parent size ratio, so the owner sees this before picking a design and a `k`.
+
+## 2026-12-21, Phase 2: row sketches rarely fit the budget
+- **Tried:** D2 and D3 row sketches, at 8, 32 and 128 KiB (`results/phase2_fingerprint_designs.json`, `row_containment`).
+- **Happened:** each sampled row stores 8 + 16 bytes per column. At 256 rows, a 20-column table's rows alone are about 84 KB. At 32 KiB, 55% of the D3 pairs with a usable key had no sampled rows on one side (`share_with_no_sampled_rows` 0.5516), so their estimate is 0. When both sides kept rows, the D3/32 row error was small (MAE 0.0892 over 643 pairs).
+- **Learned:** row matching works, but the row sketch is too big per row to survive the budget. A smaller row record (a few hashed columns, or one combined row hash) is a design question for the owner before Phase 3.
+
+## 2026-12-21, Phase 2: rounded levels are almost always dropped under the budget
+- **Happened:** the shrink order drops rounded levels before rows. At 32 KiB, numeric parent columns kept on average 0.196 of 9.21 possible levels (D3). On the 135 columns where rounding really matters, D3/32 had an error of 0.4534 against 0.6578 with exact hashes only. At 128 KiB the error was 0.2225.
+- **Learned:** rounding detection needs either a bigger budget or fewer, better-chosen levels. Only 135 such columns exist in train+val, so this estimate is thin.
+
+## 2026-12-21, Phase 2: value containment alone cannot reject false friends
+- **Happened:** in false-friend and unrelated pairs, 73% of shared columns have a true best containment of at least 0.5 (`unrelated_and_false_friend_columns`, `share_true_best_at_least_0.5` 0.7296 at D3/32). False friends share the parent's value domain by design. The sketches report this faithfully.
+- **Learned:** later phases need other evidence to reject false friends (row overlap, distribution shape, joint patterns). Column containment is necessary but not sufficient.
+
+## 2026-12-21, Phase 2: the experiment was slow and ran out of memory once
+- **Happened:** 2,085 pairs took about 4 hours of wall time on 4 CPUs (`wall_seconds` 14344.3); the slowest table took 1219.761 s for its 9 sketches (`sketch_seconds_per_table.max`). One worker was killed for lack of memory on a wide numeric table, because the oracle kept value sets as Python sets. A second worker was stopped by hand to protect the others. Their bases were rerun, so no pair is missing.
+- **Fix:** oracle sets became `uint64` arrays with a size cap (fb46f71).
+- **Learned:** the owner's per-value loops (`hash_column_rounded`, `anchor_hashes`, `decimal_histogram`) dominate the time on wide numeric tables. These are the speed findings deferred in loops 2 to 4. They matter before indexing the full hub.

@@ -6,6 +6,20 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
 
+**Experiment: three designs at three budgets (assistant), done 2026-12-21**
+- Harness `eval/fingerprint_experiment.py` with 23 tests, plus privacy tests `tests/integration/test_fingerprint_privacy.py` (7 tests). Method: D-030.
+- Run on all 2,085 train+val pairs (139 bases), never test. 0 failed pairs. Result: `results/phase2_fingerprint_designs.json` (commit fb46f71, clean tree).
+- Timing figures in the result mix two harness versions (before and after the hashing memo). They are indicative only.
+- Main findings, from the result file:
+  1. Exact column containment is accurate for all designs. D3 (bottom-k) is best: MAE 0.0154 at 32 KiB, against 0.0219 for D1 and 0.023 for D2.
+  2. Error grows when the child is far smaller than the parent. For D3/32, MAE is 0.2439 when the child is below 1% of the parent's rows (123 columns), and 0.0011 between 50% and 100%.
+  3. Rounded levels rarely survive the budget (0.196 of 9.21 levels kept at D3/32).
+  4. Row sketches are accurate when present, but missing on one side in 55% of usable D3/32 pairs.
+  5. At 32 KiB, 18% of tables stay over budget even at the smallest step (D3: 0.1818).
+  6. Column containment alone cannot reject false friends.
+- Logged in `docs/NEGATIVE_RESULTS.md` (4 entries).
+- Next: the phase report, then the owner picks the design and budget.
+
 **Module loop 4: `fingerprint/row_sketch.py` and `fingerprint/table_sketch.py` (OWNER)**
 - The owner chose two designs before the contracts: D-028 (rows picked on coarse hashes; coarse and exact hashes stored) and D-029 (over-budget tables shrink in a fixed order, then are flagged; no column dropped).
 - Brief: `docs/briefs/row_and_table_sketch.md`. Contracts v1.0: `docs/contracts/row_sketch.md` and `docs/contracts/table_sketch.md`.
