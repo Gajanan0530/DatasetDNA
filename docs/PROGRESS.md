@@ -14,7 +14,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Review round 1 produced 2 findings:
   1. the result matrix is pre-filled with `None` under a `type: ignore[list-item]` (style; the same theme as loops 5 and 6);
   2. the docstring says a value match "always" outranks a shape lookalike, but an exact score below 0.8 loses to a perfect scaled fit (0.8) (docs).
-- Status: waiting for the owner's fixes.
+- The owner fixed both findings (dae8060): each matrix row is built from its `pair_score` tuples, so no `type: ignore` is left, and the docstring now says the weights tilt the contest without deciding it, with the 0.7 against 0.8 example. The full suite passes in strict mode (946), ruff and mypy are clean, and CI is green.
+- Review round 2 had 0 findings.
+- Status: review closed; explain check asked.
 
 **Module loop 6: `align/transforms.py` (OWNER)**
 - Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
