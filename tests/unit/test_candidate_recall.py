@@ -77,3 +77,10 @@ def test_evaluate_skips_failed_pairs(tmp_path: Path) -> None:
             store.put(key, sk, out.meta[key])
         result = cr.evaluate(store, pairs, failed={"p1"})
     assert result["n_queries"] == 0
+
+
+def test_pairs_without_sketch_are_counted(tmp_path: Path) -> None:
+    with SketchStore(tmp_path / "empty.sqlite") as store:
+        result = cr.evaluate(store, _pairs(), failed=set())
+    assert result["n_queries"] == 0
+    assert result["pairs_skipped_no_sketch"] == {"n_pairs": 2, "n_bases": 1}

@@ -82,3 +82,17 @@ def test_summarize_counts_wrong_partner_and_new() -> None:
     assert s["partner_accuracy"]["all"] == 0.5
     assert s["new_column_recall"] == {"n": 2, "recall": 0.5}
     assert s["kind_confusion_given_right_partner"] == {"exact": {"exact": 1}}
+
+
+def test_pairs_without_sketch_or_truth_are_counted(tmp_path: Path) -> None:
+    parent = ref()
+    child = ref(("sample_rows", {"frac": 0.5}))
+    pairs = [
+        PairRecipe(
+            pair_id="p1", kind="parent_child", edge="PARENT_OF", a=parent, b=child, family_ids=[]
+        )
+    ]
+    with SketchStore(tmp_path / "empty.sqlite") as store:
+        result = td.evaluate(store, pairs, {})
+    assert result["n_pairs"] == 0
+    assert result["pairs_skipped_no_sketch"] == {"n_pairs": 1, "n_bases": 1}

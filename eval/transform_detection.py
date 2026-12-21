@@ -149,11 +149,13 @@ def evaluate(
     tp = n_pred = n_actual = 0
     pairs_exact = n_pairs = 0
     secs: list[float] = []
+    missing: list[str] = []  # base ids of pairs whose sketches are not in the store
     for pair in pairs:
-        if pair.edge != "PARENT_OF" or pair.pair_id in failed or pair.pair_id not in truths:
+        if pair.edge != "PARENT_OF" or pair.pair_id in failed:
             continue
         a, b = pair.a.key(), pair.b.key()
-        if a not in store or b not in store:
+        if pair.pair_id not in truths or a not in store or b not in store:
+            missing.append(pair.a.base_id)
             continue
         truth = truths[pair.pair_id]
         parent, child = store.get(a), store.get(b)
@@ -176,6 +178,7 @@ def evaluate(
     secs.sort()
     return {
         "n_pairs": n_pairs,
+        "pairs_skipped_no_sketch": {"n_pairs": len(missing), "n_bases": len(set(missing))},
         "share_pairs_fully_right": _ratio(pairs_exact, n_pairs),
         "overall": summarize(records),
         "by_pair_kind": {k: summarize(v) for k, v in sorted(by_pair_kind.items())},

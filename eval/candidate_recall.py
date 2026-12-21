@@ -96,11 +96,13 @@ def evaluate(
     query_secs: list[float] = []
     touched: list[int] = []
     ff_ranks: list[int | None] = []
+    missing: list[str] = []  # base ids of pairs whose sketches are not in the store
     for pair in pairs:
         if pair.pair_id in failed:
             continue
         a, b = pair.a.key(), pair.b.key()
         if a not in index or b not in index:
+            missing.append(pair.a.base_id)
             continue
         if pair.kind == "false_friend":
             # b is the false friend; a is the real table it imitates.
@@ -143,6 +145,7 @@ def evaluate(
     return {
         "n_tables_indexed": n_tables,
         "n_queries": len(records),
+        "pairs_skipped_no_sketch": {"n_pairs": len(missing), "n_bases": len(set(missing))},
         "overall": summarize([r["rank"] for r in records]),
         "recall@10_over_bases": {
             "n_bases": len(base_r10),
