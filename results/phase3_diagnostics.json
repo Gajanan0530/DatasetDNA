@@ -1,0 +1,23 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-21T20:05:30+00:00",
+    "git_dirty": false,
+    "git_sha": "1e75cc04bc6638f8f3f9a9a1cd6e41b1d2a1511a",
+    "seed": 20260101
+  },
+  "result": {
+    "children_with_no_indexable_column": 144,
+    "hidden_copy_changes_indexable_count": 47,
+    "n_children": 1244,
+    "n_children_with_hidden_copy": 1242,
+    "no_indexable_column_by_pair_kind": {
+      "merge": 18,
+      "parent_child": 126
+    },
+    "share_with_no_indexable_column": 0.1158,
+    "splits": [
+      "train",
+      "val"
+    ]
+  }
+}
