@@ -20,7 +20,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 | `datasetdna/fingerprint/column_sketch.py` | OWNER | 2 | written by owner (0848af0, 1fcb4bc); review closed after round 2; explain check pass |
 | `datasetdna/fingerprint/row_sketch.py` | OWNER | 2 | done: written by owner (baf88ab, 332c96d); review closed after round 2; explain check pass |
 | `datasetdna/fingerprint/table_sketch.py` | OWNER | 2 | done: written by owner (baf88ab, 332c96d); review closed after round 2; explain check pass |
-| `datasetdna/index/lsh.py` | OWNER | 3 | not started |
+| `datasetdna/index/lsh.py` | OWNER | 3 | done: written by owner (3ea2bd1, d9ef81d); review closed after round 2; explain check pass |
 | `datasetdna/align/column_matcher.py` | OWNER | 3 | not started |
 | `datasetdna/align/transforms.py` | OWNER | 3 | not started |
 | `datasetdna/features/pair_features.py` | OWNER | 4 | not started |
