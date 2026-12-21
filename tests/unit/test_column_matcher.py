@@ -237,7 +237,9 @@ def test_identical_sketches_tie_broken_by_name() -> None:
     def twin(name: str) -> Any:
         return plain(name, block(100))
 
-    al = cm.match_columns(table(twin("b"), twin("a")), table(twin("y"), twin("x")))
+    # The two input orders differ on purpose: without the canonical sort the pairing
+    # would follow input order (b-x, a-y), not the names.
+    al = cm.match_columns(table(twin("b"), twin("a")), table(twin("x"), twin("y")))
     assert pairs_of(al) == {"a": "x", "b": "y"}
 
 

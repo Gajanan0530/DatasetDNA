@@ -16,7 +16,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. the docstring says a value match "always" outranks a shape lookalike, but an exact score below 0.8 loses to a perfect scaled fit (0.8) (docs).
 - The owner fixed both findings (dae8060): each matrix row is built from its `pair_score` tuples, so no `type: ignore` is left, and the docstring now says the weights tilt the contest without deciding it, with the 0.7 against 0.8 example. The full suite passes in strict mode (946), ruff and mypy are clean, and CI is green.
 - Review round 2 had 0 findings.
-- Status: review closed; explain check asked.
+- Explain check, first answers: Q1 and Q2 pass, Q3 needs a retry. Q2 showed a weak test: with mirrored input orders, `test_identical_sketches_tie_broken_by_name` also passed without the canonical sort. The assistant changed its parent order so it now fails without the sort; only the shuffle property test had caught that before.
+- Status: review closed; explain check retry on Q3 asked.
 
 **Module loop 6: `align/transforms.py` (OWNER)**
 - Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
