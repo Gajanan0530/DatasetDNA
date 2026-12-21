@@ -153,3 +153,13 @@ The experiment is `eval/fingerprint_experiment.py`, assistant code, run on bench
 
 ## D-031 Fingerprint design: D3 at 32 KiB (Phase 2, owner chose 2026-12-21)
 After the experiment (`results/phase2_fingerprint_designs.json`), the owner chose D3 (bottom-k, rounded levels, bottom-score row sampling) at the 32 KiB budget. D3 had the lowest exact-containment error at every budget (0.0154 at 32 KiB). The row sketch stays as designed for now: the owner did not ask for a smaller row record. Its known limit is logged in `docs/NEGATIVE_RESULTS.md`: at 32 KiB, 55% of usable pairs have no sampled rows on one side. The choice lives in `configs/default.yaml` (`fingerprint.design`, `fingerprint.budget_kib`). `datasetdna/fingerprint/settings.py` (assistant) turns it into the owner's `FingerprintSettings`.
+
+## D-032 Phase 3 plan: three owner loops, then the store, experiments and scale test (Phase 3, owner approved 2026-12-21)
+The owner approved the Phase 3 plan as proposed. The owner writes `index/lsh.py` (loop 5), `align/transforms.py` (loop 6) and `align/column_matcher.py` (loop 7). Transform detectors and the matcher work from sketches only, and never rely on column names. The assistant then writes:
+- `index/store.py`;
+- the recall-at-K experiment (K = 10, 25, 50; train+val only);
+- the transform-detection experiment (also with column names hidden);
+- the golden tests;
+- a scale test from 1,000 up to 10,000 synthetic tables.
+
+Metric targets are proposed at the end of Phase 3, before any test run.

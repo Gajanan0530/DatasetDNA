@@ -2,6 +2,13 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 3: candidate search and aligner (started 2026-12-21), branch `Caesar/phase-3-candidates`
+
+**Plan approved as proposed (2026-12-21):** D-032.
+
+**Module loop 5: `index/lsh.py` (OWNER)**
+- Brief: `docs/briefs/lsh.md`. Waiting for the owner's design choice before the contract.
+
 ## Phase 2: canonicalizer and fingerprints (started 2026-12-20), branch `Caesar/phase-2-fingerprints`
 
 **Plan approved as proposed (2026-12-20):** three designs built from the owner's own building blocks (D-023), hand-written MinHash and bottom-k (D-024), 32 KiB default budget (D-025).
