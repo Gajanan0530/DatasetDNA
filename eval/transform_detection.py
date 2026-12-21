@@ -31,9 +31,12 @@ from typing import Any
 from benchmark.recipes import PairRecipe
 from datasetdna.align.column_matcher import Alignment, match_columns
 from datasetdna.index.store import SketchStore
-from datasetdna.logging import configure_logging
+from datasetdna.logging import configure_logging, get_logger
 from datasetdna.results import write_result
 from eval import phase3_corpus as pc
+
+log = get_logger(__name__)
+PROGRESS_EVERY = 200
 
 RESULT_NAME = "phase3_transform_detection"
 NEW = "new"
@@ -150,7 +153,9 @@ def evaluate(
     pairs_exact = n_pairs = 0
     secs: list[float] = []
     missing: list[str] = []  # base ids of pairs whose sketches are not in the store
-    for pair in pairs:
+    for i, pair in enumerate(pairs, 1):
+        if i % PROGRESS_EVERY == 0:
+            log.info("progress", extra={"pairs_seen": i, "of": len(pairs)})
         if pair.edge != "PARENT_OF" or pair.pair_id in failed:
             continue
         a, b = pair.a.key(), pair.b.key()

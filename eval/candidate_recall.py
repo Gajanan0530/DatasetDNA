@@ -29,9 +29,12 @@ import numpy as np
 from benchmark.recipes import PairRecipe
 from datasetdna.index.lsh import CandidateIndex
 from datasetdna.index.store import SketchStore
-from datasetdna.logging import configure_logging
+from datasetdna.logging import configure_logging, get_logger
 from datasetdna.results import write_result
 from eval import phase3_corpus as pc
+
+log = get_logger(__name__)
+PROGRESS_EVERY = 200
 
 RESULT_NAME = "phase3_candidate_recall"
 KS = (1, 5, 10, 25, 50)
@@ -97,7 +100,9 @@ def evaluate(
     touched: list[int] = []
     ff_ranks: list[int | None] = []
     missing: list[str] = []  # base ids of pairs whose sketches are not in the store
-    for pair in pairs:
+    for i, pair in enumerate(pairs, 1):
+        if i % PROGRESS_EVERY == 0:
+            log.info("progress", extra={"pairs_seen": i, "of": len(pairs)})
         if pair.pair_id in failed:
             continue
         a, b = pair.a.key(), pair.b.key()
