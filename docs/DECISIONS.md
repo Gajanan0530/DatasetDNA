@@ -186,3 +186,21 @@ Metric targets are proposed at the end of Phase 3, before any test run.
 **Scale** (`eval/scale_test.py`, `tests/golden/test_scale.py`). The golden tables plus N generated unrelated tables (N = 1,000 in CI; 1,000 and 10,000 in the committed result). The generated tables are deliberately plausible (age-like integers, 0/1 flags, money-like amounts, small category sets) so that chance containment happens. A must rank in the top K = 10 for B and for D.
 
 All three write aggregates only: no table names, column names, values or hashes.
+
+## D-038 Metric targets: PROPOSED, awaiting the owner (Phase 3, assistant proposal)
+Proposed before any run on the frozen test split. Once the owner approves, they are never moved after seeing test results. Phase 3 values come from train+val (`results/phase3_*.json`); targets sit near them, because the test split has unseen bases.
+
+**Candidate search (Phase 3 modules, measured once on test):**
+- recall@25 over lineage pairs at least 0.80 (train+val: 0.8181);
+- comparisons avoided at K = 25 at least 0.98 (train+val: 0.9888);
+- scale: A in the top 10 for B and D with 10,000 generated tables (holds: ranks 2 and 4).
+
+**Alignment:**
+- partner accuracy averaged over bases at least 0.80 (train+val: 0.8233);
+- new-column recall at least 0.80 (train+val: 0.8505).
+
+**Models (Phase 4; no baseline yet, so these are aims, to be confirmed or lowered by the owner before Phase 4 training):**
+- related vs unrelated: F1 at least 0.85 and AUC at least 0.90, mean over 5 group-folds;
+- direction accuracy at least 0.80 on non-abstained pairs, with an abstain rate of at most 0.20;
+- calibration: ECE at most 0.05;
+- false friends: at most 0.20 of false-friend pairs predicted related.

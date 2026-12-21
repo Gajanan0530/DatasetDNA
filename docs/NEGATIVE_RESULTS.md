@@ -39,3 +39,19 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 - **Happened:** 2,085 pairs took about 4 hours of wall time on 4 CPUs (`wall_seconds` 14344.3); the slowest table took 1219.761 s for its 9 sketches (`sketch_seconds_per_table.max`). One worker was killed for lack of memory on a wide numeric table, because the oracle kept value sets as Python sets. A second worker was stopped by hand to protect the others. Their bases were rerun, so no pair is missing.
 - **Fix:** oracle sets became `uint64` arrays with a size cap (fb46f71).
 - **Learned:** the owner's per-value loops (`hash_column_rounded`, `anchor_hashes`, `decimal_histogram`) dominate the time on wide numeric tables. These are the speed findings deferred in loops 2 to 4. They matter before indexing the full hub.
+
+## 2026-12-21, Phase 3: the index cannot see children made only of low-cardinality columns
+- **Happened:** 144 of 1,244 train+val children (0.1158) have no indexable column (`results/phase3_diagnostics.json`). The index skips low-cardinality columns (D-033), so these queries return nothing, and 0.1326 of recall queries give the true parent no score (`results/phase3_candidate_recall.json`).
+- **Learned:** skipping low-cardinality columns keeps posting lists short, but it needs a fallback for tables that have nothing else: for example, index such tables by their column-type profile or by their low-cardinality columns together. A design question for the owner (`index/lsh.py`).
+
+## 2026-12-21, Phase 3: interchangeable columns defeat the matcher on wide tables
+- **Happened:** partner accuracy is 0.6755 over all child columns but 0.8233 averaged over bases; the worst base is at 0.1451 (`results/phase3_transform_detection.json`). Review-time checks showed the misses are mostly exact columns whose value sketches fully contain each other (for example many integer columns with the same small range), so the true partner and the chosen one both score 1.0. With names hidden, partner accuracy falls to 0.5299, because names only break ties last (D-035).
+- **Learned:** value containment cannot tell apart columns that share a value domain. Distribution shape (quantiles), null rate, position or names as a real feature are needed; Phase 4 can learn this.
+
+## 2026-12-21, Phase 3: rounding is often called exact, and steps are rarely recovered
+- **Happened:** with the right partner, truly rounded columns were called rounded 75 times and exact 64 times; the found step or bin count equals the truth in 0.257 of 214 cases (`results/phase3_transform_detection.json`). Most rounded levels are dropped at 32 KiB (Phase 2), so the fallback fires without a step, and whole numbers rounded to a step they already sit on look exact.
+- **Learned:** expected from Phase 2 and the loop 6 explain check. A bigger budget for rounded levels, or the child's own grid check, would help.
+
+## 2026-12-21, Phase 3: one very large base did not finish sketching
+- **Happened:** openml:42705 (400,000 rows by 101 columns) did not finish sketching in time for these results. The corpus saves once per base group, so a run that stops mid-group loses that group's work. Its pairs are skipped and counted in the results (15 recall pairs, 10 detection pairs).
+- **Learned:** save per table, not per group, and speed up the owner's per-value loops (the deferred speed findings for `hash_column_rounded`, `anchor_hashes` and `decimal_histogram`) before indexing the full hub.
