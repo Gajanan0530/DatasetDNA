@@ -10,7 +10,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/lsh.md`. The owner chose an inverted index on bottom-k hashes, exact values only (D-033).
 - Contract v1.0: `docs/contracts/lsh.md`. Tests: `tests/unit/test_lsh.py` and `tests/property/test_lsh_props.py` (30 tests), with shared helpers in `tests/lsh_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026). All 10 planted bugs were caught; 2 planted changes did not alter behaviour.
-- Status: waiting for the owner's implementation.
+- The owner implemented the module (3ea2bd1). All 30 tests pass, the full suite passes in strict mode (801), ruff and mypy are clean, and CI is green.
+- Review round 1 produced 3 findings:
+  1. a query re-scans the query hashes once per candidate column, which is slow when a common hash has a long posting list (risk);
+  2. helper parameters typed `object`, with 4 `type: ignore` comments (style);
+  3. two checks that can never be true (style).
+- Status: waiting for the owner's fixes or reply.
 
 ## Phase 2: canonicalizer and fingerprints (started 2026-12-20), branch `Caesar/phase-2-fingerprints`
 
