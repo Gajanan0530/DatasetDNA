@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-21):** D-032.
 
+**Module loop 7: `align/column_matcher.py` (OWNER)**
+- Brief: `docs/briefs/column_matcher.md`. The owner chose the loop 6 score weighted by evidence strength, and scipy's `linear_sum_assignment` as the solver (D-035). `scipy` is now a runtime dependency, and `scipy-stubs` a dev dependency for mypy.
+- Contract v1.0: `docs/contracts/column_matcher.md`. Tests: `tests/unit/test_column_matcher.py` and `tests/property/test_column_matcher_props.py` (35 test cases), using the shared helpers in `tests/lsh_helpers.py` and `tests/transform_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`. Two end-to-end tests use real mutations, one with deliberately misleading column names.
+- The tests were checked against a throwaway implementation, then deleted (D-026). All 16 planted bugs were caught, including a greedy solver, a minimizing solver, flooring after solving, and name-based ordering.
+- Status: tests handed over; waiting for the owner's implementation.
+
 **Module loop 6: `align/transforms.py` (OWNER)**
 - Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
 - Contract v1.0: `docs/contracts/transforms.md`. Tests: `tests/unit/test_transforms.py` and `tests/property/test_transforms_props.py` (110 test cases, counting parametrized ones), with shared helpers in `tests/transform_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`. Ten end-to-end tests use real mutations, canonicalized and sketched by the owner's earlier modules.
