@@ -7,7 +7,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 **Plan approved as proposed (2026-12-21):** D-032.
 
 **Module loop 5: `index/lsh.py` (OWNER)**
-- Brief: `docs/briefs/lsh.md`. Waiting for the owner's design choice before the contract.
+- Brief: `docs/briefs/lsh.md`. The owner chose an inverted index on bottom-k hashes, exact values only (D-033).
+- Contract v1.0: `docs/contracts/lsh.md`. Tests: `tests/unit/test_lsh.py` and `tests/property/test_lsh_props.py` (30 tests), with shared helpers in `tests/lsh_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). All 10 planted bugs were caught; 2 planted changes did not alter behaviour.
+- Status: waiting for the owner's implementation.
 
 ## Phase 2: canonicalizer and fingerprints (started 2026-12-20), branch `Caesar/phase-2-fingerprints`
 

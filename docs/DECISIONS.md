@@ -163,3 +163,6 @@ The owner approved the Phase 3 plan as proposed. The owner writes `index/lsh.py`
 - a scale test from 1,000 up to 10,000 synthetic tables.
 
 Metric targets are proposed at the end of Phase 3, before any test run.
+
+## D-033 Candidate index: inverted index on bottom-k hashes, exact values only (Phase 3, owner chose 2026-12-21)
+`index/lsh.py` keeps posting lists from each stored exact-value hash to (table, column). A query scores each table by IDF-weighted shared hashes, best column per query column, summed (contract v1.0). Sensitive (low-cardinality) columns are skipped. Row hashes are not indexed. Options rejected: MinHash LSH banding (Jaccard, not containment, and extra bytes) and LSH Ensemble (most complex, extra bytes). A shared minimum hash is itself a locality-sensitive bucket for Jaccard, so this stays within the spec's "locality-sensitive hashing". Known limit: a child with far fewer distinct values than its parent (more than about k times) may share no stored hash. The recall experiment reports recall by size ratio. LSH Ensemble is the documented fallback.
