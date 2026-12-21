@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved as proposed (2026-12-21):** D-032.
 
+**Module loop 6: `align/transforms.py` (OWNER)**
+- Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
+- Contract v1.0: `docs/contracts/transforms.md`. Tests: `tests/unit/test_transforms.py` and `tests/property/test_transforms_props.py` (110 test cases, counting parametrized ones), with shared helpers in `tests/transform_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`. Ten end-to-end tests use real mutations, canonicalized and sketched by the owner's earlier modules.
+- The tests were checked against a throwaway implementation, then deleted (D-026). 24 of 25 planted bugs were caught. The 25th (dropping the method check) changes nothing, because `estimate_containment` raises on its own.
+- Status: tests handed over; waiting for the owner's implementation.
+
 **Module loop 5: `index/lsh.py` (OWNER)**
 - Brief: `docs/briefs/lsh.md`. The owner chose an inverted index on bottom-k hashes, exact values only (D-033).
 - Contract v1.0: `docs/contracts/lsh.md`. Tests: `tests/unit/test_lsh.py` and `tests/property/test_lsh_props.py` (30 tests), with shared helpers in `tests/lsh_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
