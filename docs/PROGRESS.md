@@ -10,7 +10,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
 - Contract v1.0: `docs/contracts/transforms.md`. Tests: `tests/unit/test_transforms.py` and `tests/property/test_transforms_props.py` (110 test cases, counting parametrized ones), with shared helpers in `tests/transform_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`. Ten end-to-end tests use real mutations, canonicalized and sketched by the owner's earlier modules.
 - The tests were checked against a throwaway implementation, then deleted (D-026). 24 of 25 planted bugs were caught. The 25th (dropping the method check) changes nothing, because `estimate_containment` raises on its own.
-- Status: tests handed over; waiting for the owner's implementation.
+- The owner implemented the module (81e78bb). All 110 tests pass, the full suite passes in strict mode (911), ruff and mypy are clean, and CI is green.
+- Review round 1 produced 3 findings:
+  1. `scores` is a `MappingProxyType`, so a `TransformResult` cannot be pickled or deep-copied; worker processes in the Phase 3 experiments would fail (risk);
+  2. two `type: ignore[index]` comments where the type could be narrowed (style);
+  3. the module docstring explains noise as "outside the tolerances", but small noise is stopped by the near-identity rule and larger noise by the distinct-count rule (docs).
+- Status: waiting for the owner's fixes.
 
 **Module loop 5: `index/lsh.py` (OWNER)**
 - Brief: `docs/briefs/lsh.md`. The owner chose an inverted index on bottom-k hashes, exact values only (D-033).
