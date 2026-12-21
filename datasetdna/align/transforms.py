@@ -10,13 +10,17 @@ Design choices (D-034):
    a later, better-fitting rule behind an earlier threshold; scoring
    everything keeps the decision explainable and gives Phase 4 a feature
    vector (every detector's score) instead of just a label.
-2. Noise is not a separate outcome. A noisy numeric column (small random
-   perturbation) looks like a weak, inconsistent fit to every detector —
-   its exact-value containment is low (noise changes most values) and its
-   quantile shape is close but not within the scaling/rounding tolerances
-   either, since the perturbation is not a clean affine map. It therefore
-   falls below ``SCORE_FLOOR`` on every detector and comes out ``UNKNOWN``
-   without any special-cased "is this noise" check.
+2. Noise is not a separate outcome, and no detector special-cases "is this
+   noise". Added noise instead falls through the existing gates: small
+   noise fits a line so close to child = parent that the near-identity
+   rule zeroes out ``score_scaled``; larger noise perturbs enough values
+   that ``child.n_distinct`` exceeds ``parent.n_distinct``, which also
+   zeroes ``score_scaled``; and the rounding fallback never applies
+   because noise does not reduce the number of decimals. With every
+   detector at 0, the result is ``UNKNOWN``. This is a consequence of the
+   gates, not a guarantee: strong noise on a parent whose values are all
+   distinct (so ``child.n_distinct`` stays within ``parent.n_distinct``)
+   could still clear the near-identity gate and score as ``SCALED``.
 
 The module reads sketches only, never raw values, and never reads column
 names: every detector takes ``ColumnSketch``/``ValueSketch`` objects and
@@ -27,7 +31,6 @@ from __future__ import annotations
 
 import dataclasses
 from enum import StrEnum
-from types import MappingProxyType
 from typing import TYPE_CHECKING
 
 from datasetdna.canonical.types import ColumnKind
@@ -152,10 +155,11 @@ def score_rounded(child: ColumnSketch, parent: ColumnSketch) -> tuple[float, flo
         and parent.decimals is not None
         and child.decimals < parent.decimals
     ):
-        fit = quantile_fit(child.quantiles, parent.quantiles)
-        if fit is not None:
+        parent_q = parent.quantiles
+        fit = quantile_fit(child.quantiles, parent_q)
+        if fit is not None and parent_q is not None:
             a, b, r2 = fit
-            spread = parent.quantiles[-1] - parent.quantiles[0]  # type: ignore[index]
+            spread = parent_q[-1] - parent_q[0]
             if abs(a - 1) <= ROUND_FIT_TOL and abs(b) <= ROUND_FIT_TOL * spread:
                 return (r2 * (1 - c_exact) * null_agreement, None)
 
@@ -170,11 +174,12 @@ def score_scaled(
     if child.n_distinct > parent.n_distinct:
         return (0.0, None, None)
 
-    fit = quantile_fit(child.quantiles, parent.quantiles)
-    if fit is None:
+    parent_q = parent.quantiles
+    fit = quantile_fit(child.quantiles, parent_q)
+    if fit is None or parent_q is None:
         return (0.0, None, None)
     a, b, r2 = fit
-    spread = parent.quantiles[-1] - parent.quantiles[0]  # type: ignore[index]
+    spread = parent_q[-1] - parent_q[0]
     near_identity = abs(a - 1) <= IDENTITY_TOL and abs(b) <= IDENTITY_TOL * spread
     if near_identity:
         return (0.0, None, None)
@@ -236,18 +241,17 @@ def detect_transform(
         TransformKind.RECODED: score_recoded(child, parent),
         TransformKind.SCALED: scaled_score,
     }
-    frozen_scores = MappingProxyType(dict(scores))
 
     best = max(scores.values())
     winner = next(k for k in DETECTORS if scores[k] == best)
 
     if best < floor:
-        return TransformResult(kind=TransformKind.UNKNOWN, score=best, scores=frozen_scores)
+        return TransformResult(kind=TransformKind.UNKNOWN, score=best, scores=scores)
 
     return TransformResult(
         kind=winner,
         score=best,
-        scores=frozen_scores,
+        scores=scores,
         step=step if winner == TransformKind.ROUNDED else None,
         factor=factor if winner == TransformKind.SCALED else None,
         offset=offset if winner == TransformKind.SCALED else None,
