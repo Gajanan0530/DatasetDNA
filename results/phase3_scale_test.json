@@ -1,0 +1,47 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-21T16:30:29+00:00",
+    "git_dirty": false,
+    "git_sha": "d32b1e31ef1d9d6625e98f02dc269c557af6b7d9",
+    "seed": 20261221
+  },
+  "result": {
+    "runs": [
+      {
+        "A_found_for_B": true,
+        "A_found_for_D": true,
+        "A_rank_for_B": 2,
+        "A_rank_for_D": 2,
+        "K": 10,
+        "comparisons_avoided": 0.99,
+        "n_generated": 1000,
+        "n_tables": 1005,
+        "seconds": {
+          "index_all": 0.22,
+          "query_max": 0.0017,
+          "sketch_all": 86.63
+        },
+        "tables_scored_for_B": 463,
+        "tables_scored_for_D": 471
+      },
+      {
+        "A_found_for_B": true,
+        "A_found_for_D": true,
+        "A_rank_for_B": 2,
+        "A_rank_for_D": 4,
+        "K": 10,
+        "comparisons_avoided": 0.999,
+        "n_generated": 10000,
+        "n_tables": 10005,
+        "seconds": {
+          "index_all": 0.58,
+          "query_max": 2.0268,
+          "sketch_all": 858.58
+        },
+        "tables_scored_for_B": 4759,
+        "tables_scored_for_D": 4838
+      }
+    ],
+    "seed": 20261221
+  }
+}
