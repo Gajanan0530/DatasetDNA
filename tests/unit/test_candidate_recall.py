@@ -84,3 +84,17 @@ def test_pairs_without_sketch_are_counted(tmp_path: Path) -> None:
         result = cr.evaluate(store, _pairs(), failed=set())
     assert result["n_queries"] == 0
     assert result["pairs_skipped_no_sketch"] == {"n_pairs": 2, "n_bases": 1}
+
+
+@pytest.mark.filterwarnings("ignore:This process .* is multi-threaded:DeprecationWarning")
+def test_parallel_queries_give_the_same_result(tmp_path: Path) -> None:
+    pairs = _pairs()
+    out = pc.build_group(pairs, load, "salt", ts.D3)
+    with SketchStore(tmp_path / "s.sqlite") as store:
+        for key, sk in out.sketches.items():
+            store.put(key, sk, out.meta[key])
+        one = cr.evaluate(store, pairs, failed=set(), workers=1)
+        two = cr.evaluate(store, pairs, failed=set(), workers=2)
+    for r in (one, two):
+        r.pop("timing_seconds")
+    assert one == two

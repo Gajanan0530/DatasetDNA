@@ -22,6 +22,7 @@ import argparse
 import time
 from collections import defaultdict
 from collections.abc import Collection, Sequence
+from multiprocessing import get_context
 from typing import Any
 
 import numpy as np
@@ -75,14 +76,36 @@ def summarize(ranks: Sequence[int | None]) -> dict[str, Any]:
 LINEAGE_KINDS = ("parent_child", "grandparent", "merge")
 
 
-def run() -> dict[str, Any]:
+def run(workers: int = 1) -> dict[str, Any]:
     with SketchStore(pc.store_path()) as store:
-        result = evaluate(store, pc.load_pairs(), set(pc.load_failed()))
+        result = evaluate(store, pc.load_pairs(), set(pc.load_failed()), workers=workers)
     return {"corpus": pc.corpus_summary(), "splits": list(pc.SPLITS_USED), **result}
 
 
+_STATE: dict[str, Any] = {}
+
+
+def _answer(job: tuple[str, str, str]) -> tuple[int | None, int, float]:
+    """(rank of the true parent, tables scored, query seconds) for one query."""
+    _, query_id, target = job
+    exclude = [query_id.removesuffix(pc.HIDDEN_SUFFIX)]
+    t0 = time.perf_counter()
+    suspects = _STATE["index"].query(
+        _STATE["sketches"][query_id], _STATE["n_tables"], exclude=exclude
+    )
+    secs = time.perf_counter() - t0
+    done = _STATE.setdefault("done", 0) + 1
+    _STATE["done"] = done
+    if done % PROGRESS_EVERY == 0:
+        log.info("progress", extra={"queries_done_this_process": done})
+    return rank_of(suspects, target), len(suspects), secs
+
+
 def evaluate(
-    store: SketchStore, pairs: Sequence[PairRecipe], failed: Collection[str]
+    store: SketchStore,
+    pairs: Sequence[PairRecipe],
+    failed: Collection[str],
+    workers: int = 1,
 ) -> dict[str, Any]:
     """Rank every pair's true parent; aggregates only."""
     ids = [i for i in store.ids() if not i.endswith(pc.HIDDEN_SUFFIX)]
@@ -95,14 +118,10 @@ def evaluate(
     build_seconds = time.perf_counter() - start
     n_tables = len(index)
 
-    records: list[dict[str, Any]] = []
-    query_secs: list[float] = []
-    touched: list[int] = []
-    ff_ranks: list[int | None] = []
+    jobs: list[tuple[str, str, str]] = []  # (role, query id, true parent id)
+    lineage: list[PairRecipe] = []
     missing: list[str] = []  # base ids of pairs whose sketches are not in the store
-    for i, pair in enumerate(pairs, 1):
-        if i % PROGRESS_EVERY == 0:
-            log.info("progress", extra={"pairs_seen": i, "of": len(pairs)})
+    for pair in pairs:
         if pair.pair_id in failed:
             continue
         a, b = pair.a.key(), pair.b.key()
@@ -111,28 +130,53 @@ def evaluate(
             continue
         if pair.kind == "false_friend":
             # b is the false friend; a is the real table it imitates.
-            ff_ranks.append(rank_of(index.query(store.get(b), n_tables, exclude=[b]), a))
-            continue
-        if pair.edge != "PARENT_OF" or pair.kind not in LINEAGE_KINDS:
-            continue
-        t0 = time.perf_counter()
-        suspects = index.query(store.get(b), n_tables, exclude=[b])
-        query_secs.append(time.perf_counter() - t0)
-        touched.append(len(suspects))
-        rec: dict[str, Any] = {
-            "base": pair.a.base_id,
-            "kind": pair.kind,
-            "labels": sorted(pair.labels),
-            "ratio": rows[b] / rows[a] if rows[a] else 0.0,
-            "rank": rank_of(suspects, a),
-            "rank_hidden": None,
-            "has_hidden": False,
-        }
-        if b + pc.HIDDEN_SUFFIX in hidden_ids:
-            hidden = store.get(b + pc.HIDDEN_SUFFIX)
-            rec["rank_hidden"] = rank_of(index.query(hidden, n_tables, exclude=[b]), a)
-            rec["has_hidden"] = True
-        records.append(rec)
+            jobs.append(("false_friend", b, a))
+        elif pair.edge == "PARENT_OF" and pair.kind in LINEAGE_KINDS:
+            jobs.append(("lineage", b, a))
+            lineage.append(pair)
+            if b + pc.HIDDEN_SUFFIX in hidden_ids:
+                jobs.append(("hidden", b + pc.HIDDEN_SUFFIX, a))
+
+    _STATE.clear()
+    _STATE.update(
+        index=index,
+        n_tables=n_tables,
+        sketches={q: store.get(q) for _, q, _ in jobs},
+    )
+    if workers <= 1:
+        answers = [_answer(j) for j in jobs]
+    else:
+        # Fork after the index is built, so workers share it copy-on-write.
+        with get_context("fork").Pool(workers) as pool:
+            answers = pool.map(_answer, jobs, chunksize=4)
+    _STATE.clear()
+
+    ff_ranks = [
+        ans[0] for (role, _, _), ans in zip(jobs, answers, strict=True) if role == "false_friend"
+    ]
+    hidden_rank = {
+        q: ans[0] for (role, q, _), ans in zip(jobs, answers, strict=True) if role == "hidden"
+    }
+    lineage_answers = [
+        ans for (role, _, _), ans in zip(jobs, answers, strict=True) if role == "lineage"
+    ]
+    query_secs = [ans[2] for ans in lineage_answers]
+    touched = [ans[1] for ans in lineage_answers]
+    records: list[dict[str, Any]] = []
+    for pair, (rank, _, _) in zip(lineage, lineage_answers, strict=True):
+        a, b = pair.a.key(), pair.b.key()
+        hid = b + pc.HIDDEN_SUFFIX
+        records.append(
+            {
+                "base": pair.a.base_id,
+                "kind": pair.kind,
+                "labels": sorted(pair.labels),
+                "ratio": rows[b] / rows[a] if rows[a] else 0.0,
+                "rank": rank,
+                "rank_hidden": hidden_rank.get(hid),
+                "has_hidden": hid in hidden_rank,
+            }
+        )
 
     by_kind: dict[str, list[int | None]] = defaultdict(list)
     by_ratio: dict[str, list[int | None]] = defaultdict(list)
@@ -189,9 +233,10 @@ def evaluate(
 def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0] if __doc__ else None)
     parser.add_argument("--no-write", action="store_true")
+    parser.add_argument("--workers", type=int, default=3)
     args = parser.parse_args(argv)
     configure_logging()
-    result = run()
+    result = run(args.workers)
     if args.no_write:
         import json
 
