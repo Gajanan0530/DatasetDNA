@@ -15,7 +15,9 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   1. `scores` is a `MappingProxyType`, so a `TransformResult` cannot be pickled or deep-copied; worker processes in the Phase 3 experiments would fail (risk);
   2. two `type: ignore[index]` comments where the type could be narrowed (style);
   3. the module docstring explains noise as "outside the tolerances", but small noise is stopped by the near-identity rule and larger noise by the distinct-count rule (docs).
-- Status: waiting for the owner's fixes.
+- The owner fixed all 3 findings (18fe2b1): `scores` is a plain dict (results now pickle and deep-copy), the quantiles are narrowed through a local name, and the docstring names the real noise gates. All 110 tests pass, the full suite passes in strict mode (911), ruff and mypy are clean, and CI is green.
+- Review round 2 had 0 findings.
+- Status: review closed; explain check asked.
 
 **Module loop 5: `index/lsh.py` (OWNER)**
 - Brief: `docs/briefs/lsh.md`. The owner chose an inverted index on bottom-k hashes, exact values only (D-033).
