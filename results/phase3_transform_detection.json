@@ -1,0 +1,430 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-21T19:27:41+00:00",
+    "git_dirty": false,
+    "git_sha": "fd0f53cb53cb86301b5cc7a35ea35d4b13ed8e89",
+    "seed": 20260101
+  },
+  "result": {
+    "by_pair_kind": {
+      "grandparent": {
+        "ambiguous_truth_columns": 0,
+        "kind_confusion_given_right_partner": {
+          "binned": {
+            "binned": 6,
+            "exact": 1,
+            "rounded": 1,
+            "scaled": 1
+          },
+          "composite": {},
+          "exact": {
+            "exact": 10548,
+            "rounded": 2,
+            "scaled": 18
+          },
+          "noise": {},
+          "one_hot": {
+            "recoded": 1
+          },
+          "recoded": {
+            "recoded": 7
+          },
+          "rounded": {
+            "exact": 9,
+            "rounded": 11,
+            "scaled": 3
+          },
+          "scaled": {
+            "scaled": 42
+          },
+          "target_change": {
+            "exact": 3,
+            "recoded": 5
+          }
+        },
+        "n_child_columns": 17281,
+        "new_column_recall": {
+          "n": 24,
+          "recall": 0.9167
+        },
+        "parameter_match_given_right_partner": {
+          "n": 32,
+          "share": 0.3125
+        },
+        "partner_accuracy": {
+          "all": 0.6176,
+          "by_truth_kind": {
+            "binned": {
+              "accuracy": 0.36,
+              "n": 25
+            },
+            "composite": {
+              "accuracy": 0.0,
+              "n": 1
+            },
+            "exact": {
+              "accuracy": 0.6202,
+              "n": 17041
+            },
+            "noise": {
+              "accuracy": 0.0,
+              "n": 37
+            },
+            "one_hot": {
+              "accuracy": 0.0526,
+              "n": 19
+            },
+            "recoded": {
+              "accuracy": 0.2593,
+              "n": 27
+            },
+            "rounded": {
+              "accuracy": 0.6571,
+              "n": 35
+            },
+            "scaled": {
+              "accuracy": 0.7778,
+              "n": 54
+            },
+            "target_change": {
+              "accuracy": 0.4444,
+              "n": 18
+            }
+          },
+          "n": 17257
+        }
+      },
+      "merge": {
+        "ambiguous_truth_columns": 0,
+        "kind_confusion_given_right_partner": {
+          "exact": {
+            "exact": 9162
+          }
+        },
+        "n_child_columns": 17789,
+        "new_column_recall": {
+          "n": 0,
+          "recall": null
+        },
+        "parameter_match_given_right_partner": {
+          "n": 0,
+          "share": null
+        },
+        "partner_accuracy": {
+          "all": 0.515,
+          "by_truth_kind": {
+            "exact": {
+              "accuracy": 0.515,
+              "n": 17789
+            }
+          },
+          "n": 17789
+        }
+      },
+      "parent_child": {
+        "ambiguous_truth_columns": 13,
+        "kind_confusion_given_right_partner": {
+          "binned": {
+            "binned": 29,
+            "exact": 10,
+            "rounded": 2,
+            "scaled": 2
+          },
+          "composite": {},
+          "exact": {
+            "exact": 96213,
+            "rounded": 1,
+            "scaled": 42
+          },
+          "noise": {
+            "scaled": 4
+          },
+          "one_hot": {
+            "recoded": 8
+          },
+          "recoded": {
+            "exact": 4,
+            "recoded": 43
+          },
+          "rounded": {
+            "binned": 6,
+            "exact": 55,
+            "rounded": 64,
+            "scaled": 14
+          },
+          "scaled": {
+            "scaled": 183
+          },
+          "target_change": {
+            "exact": 15,
+            "recoded": 16
+          }
+        },
+        "n_child_columns": 137558,
+        "new_column_recall": {
+          "n": 83,
+          "recall": 0.8313
+        },
+        "parameter_match_given_right_partner": {
+          "n": 182,
+          "share": 0.2473
+        },
+        "partner_accuracy": {
+          "all": 0.7035,
+          "by_truth_kind": {
+            "binned": {
+              "accuracy": 0.4674,
+              "n": 92
+            },
+            "composite": {
+              "accuracy": 0.0,
+              "n": 6
+            },
+            "exact": {
+              "accuracy": 0.7048,
+              "n": 136570
+            },
+            "noise": {
+              "accuracy": 0.0315,
+              "n": 127
+            },
+            "one_hot": {
+              "accuracy": 0.1039,
+              "n": 77
+            },
+            "recoded": {
+              "accuracy": 0.3615,
+              "n": 130
+            },
+            "rounded": {
+              "accuracy": 0.768,
+              "n": 181
+            },
+            "scaled": {
+              "accuracy": 0.8512,
+              "n": 215
+            },
+            "target_change": {
+              "accuracy": 0.4844,
+              "n": 64
+            }
+          },
+          "n": 137462
+        }
+      }
+    },
+    "corpus": {
+      "failed_pairs": [],
+      "n_hidden_name_copies": 1242,
+      "n_tables": 2241,
+      "sketch_seconds_max": 383.294,
+      "sketch_seconds_median": 0.723
+    },
+    "dropped_columns": {
+      "n_actual": 5225,
+      "precision": 0.3111,
+      "recall": 0.41
+    },
+    "hidden_names": {
+      "ambiguous_truth_columns": 13,
+      "kind_confusion_given_right_partner": {
+        "binned": {
+          "binned": 35,
+          "exact": 11,
+          "rounded": 3,
+          "scaled": 3
+        },
+        "composite": {},
+        "exact": {
+          "exact": 90811,
+          "rounded": 3,
+          "scaled": 61
+        },
+        "noise": {
+          "scaled": 4
+        },
+        "one_hot": {
+          "recoded": 9
+        },
+        "recoded": {
+          "exact": 1,
+          "recoded": 50
+        },
+        "rounded": {
+          "binned": 6,
+          "exact": 58,
+          "rounded": 76,
+          "scaled": 17
+        },
+        "scaled": {
+          "scaled": 225
+        },
+        "target_change": {
+          "exact": 18,
+          "recoded": 21
+        }
+      },
+      "n_child_columns": 172628,
+      "new_column_recall": {
+        "n": 107,
+        "recall": 0.8505
+      },
+      "parameter_match_given_right_partner": {
+        "n": 209,
+        "share": 0.2632
+      },
+      "partner_accuracy": {
+        "all": 0.5299,
+        "by_truth_kind": {
+          "binned": {
+            "accuracy": 0.4444,
+            "n": 117
+          },
+          "composite": {
+            "accuracy": 0.0,
+            "n": 7
+          },
+          "exact": {
+            "accuracy": 0.5302,
+            "n": 171400
+          },
+          "noise": {
+            "accuracy": 0.0244,
+            "n": 164
+          },
+          "one_hot": {
+            "accuracy": 0.0938,
+            "n": 96
+          },
+          "recoded": {
+            "accuracy": 0.3248,
+            "n": 157
+          },
+          "rounded": {
+            "accuracy": 0.7269,
+            "n": 216
+          },
+          "scaled": {
+            "accuracy": 0.8364,
+            "n": 269
+          },
+          "target_change": {
+            "accuracy": 0.4756,
+            "n": 82
+          }
+        },
+        "n": 172508
+      }
+    },
+    "n_pairs": 1380,
+    "overall": {
+      "ambiguous_truth_columns": 13,
+      "kind_confusion_given_right_partner": {
+        "binned": {
+          "binned": 35,
+          "exact": 11,
+          "rounded": 3,
+          "scaled": 3
+        },
+        "composite": {},
+        "exact": {
+          "exact": 115923,
+          "rounded": 3,
+          "scaled": 60
+        },
+        "noise": {
+          "scaled": 4
+        },
+        "one_hot": {
+          "recoded": 9
+        },
+        "recoded": {
+          "exact": 4,
+          "recoded": 50
+        },
+        "rounded": {
+          "binned": 6,
+          "exact": 64,
+          "rounded": 75,
+          "scaled": 17
+        },
+        "scaled": {
+          "scaled": 225
+        },
+        "target_change": {
+          "exact": 18,
+          "recoded": 21
+        }
+      },
+      "n_child_columns": 172628,
+      "new_column_recall": {
+        "n": 107,
+        "recall": 0.8505
+      },
+      "parameter_match_given_right_partner": {
+        "n": 214,
+        "share": 0.257
+      },
+      "partner_accuracy": {
+        "all": 0.6755,
+        "by_truth_kind": {
+          "binned": {
+            "accuracy": 0.4444,
+            "n": 117
+          },
+          "composite": {
+            "accuracy": 0.0,
+            "n": 7
+          },
+          "exact": {
+            "accuracy": 0.6767,
+            "n": 171400
+          },
+          "noise": {
+            "accuracy": 0.0244,
+            "n": 164
+          },
+          "one_hot": {
+            "accuracy": 0.0938,
+            "n": 96
+          },
+          "recoded": {
+            "accuracy": 0.3439,
+            "n": 157
+          },
+          "rounded": {
+            "accuracy": 0.75,
+            "n": 216
+          },
+          "scaled": {
+            "accuracy": 0.8364,
+            "n": 269
+          },
+          "target_change": {
+            "accuracy": 0.4756,
+            "n": 82
+          }
+        },
+        "n": 172508
+      }
+    },
+    "pairs_skipped_no_sketch": {
+      "n_bases": 1,
+      "n_pairs": 10
+    },
+    "partner_accuracy_mean_over_bases": {
+      "mean": 0.8233,
+      "min": 0.1451,
+      "n_bases": 138
+    },
+    "share_pairs_fully_right": 0.3797,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing_seconds": {
+      "match_median": 0.0084,
+      "match_p95": 6.4693
+    }
+  }
+}
