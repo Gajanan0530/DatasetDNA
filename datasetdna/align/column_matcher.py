@@ -4,9 +4,12 @@ Contract: docs/contracts/column_matcher.md (v1.0).
 
 Design choices (D-035):
 1. The pair score is the loop 6 (``transforms.py``) score, weighted by how
-   strong its evidence is: value evidence (exact, rounded, binned) counts
-   fully, while shape-only and count-only evidence (scaled, recoded) is
-   discounted, so a real value match always outranks a shape lookalike.
+   strong its evidence is: value evidence (exact, rounded, binned) keeps its
+   full score, while shape-only and count-only evidence (scaled, recoded) is
+   discounted by 0.8. This only tilts the contest towards value evidence; it
+   does not decide it outright. A weak value match can still lose to a
+   strong shape lookalike (a 0.7 exact match scores 0.7, below a 1.0 scaled
+   match's weighted 0.8).
 2. The one-to-one assignment is solved exactly with
    ``scipy.optimize.linear_sum_assignment`` rather than a greedy or
    hand-written Hungarian algorithm: greedy can lock in a good pair that
@@ -102,13 +105,12 @@ def match_columns(
             dropped=tuple(sorted(p.name for p in parent_cols)),
         )
 
-    scores: list[list[float]] = [[0.0] * m for _ in range(n)]
-    results: list[list[TransformResult]] = [[None] * m for _ in range(n)]  # type: ignore[list-item]
-    for i, c in enumerate(child_cols):
-        for j, p in enumerate(parent_cols):
-            s, res = pair_score(c, p)
-            results[i][j] = res
-            scores[i][j] = s if s >= floor else 0.0
+    scores: list[list[float]] = []
+    results: list[list[TransformResult]] = []
+    for c in child_cols:
+        row = [pair_score(c, p) for p in parent_cols]
+        scores.append([s if s >= floor else 0.0 for s, _ in row])
+        results.append([res for _, res in row])
 
     row_ind, col_ind = linear_sum_assignment(scores, maximize=True)
 
