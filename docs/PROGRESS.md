@@ -10,7 +10,11 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/column_matcher.md`. The owner chose the loop 6 score weighted by evidence strength, and scipy's `linear_sum_assignment` as the solver (D-035). `scipy` is now a runtime dependency, and `scipy-stubs` a dev dependency for mypy.
 - Contract v1.0: `docs/contracts/column_matcher.md`. Tests: `tests/unit/test_column_matcher.py` and `tests/property/test_column_matcher_props.py` (35 test cases), using the shared helpers in `tests/lsh_helpers.py` and `tests/transform_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`. Two end-to-end tests use real mutations, one with deliberately misleading column names.
 - The tests were checked against a throwaway implementation, then deleted (D-026). All 16 planted bugs were caught, including a greedy solver, a minimizing solver, flooring after solving, and name-based ordering.
-- Status: tests handed over; waiting for the owner's implementation.
+- The owner implemented the module (91d02db). All 35 tests pass, the full suite passes in strict mode (946), ruff and mypy are clean, and CI is green. A self-match of a 100-column table took 0.13 s here (about 13 microseconds a cell; a review-time measurement, not a committed result).
+- Review round 1 produced 2 findings:
+  1. the result matrix is pre-filled with `None` under a `type: ignore[list-item]` (style; the same theme as loops 5 and 6);
+  2. the docstring says a value match "always" outranks a shape lookalike, but an exact score below 0.8 loses to a perfect scaled fit (0.8) (docs).
+- Status: waiting for the owner's fixes.
 
 **Module loop 6: `align/transforms.py` (OWNER)**
 - Brief: `docs/briefs/transforms.md`. The owner chose "score every detector, pick the best" and "noise is left as unknown" (D-034).
