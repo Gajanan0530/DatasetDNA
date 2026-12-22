@@ -161,6 +161,14 @@ def _row_containment(
     }
     if not column_map:
         return NAN
+    shared_threshold = min(child.rows.threshold, parent.rows.threshold)
+    child_has_comparable = any(r.score <= shared_threshold for r in child.rows.rows)
+    parent_has_comparable = any(r.score <= shared_threshold for r in parent.rows.rows)
+    if not child_has_comparable or not parent_has_comparable:
+        # No row on one side falls within the region both sketches actually
+        # cover: "no comparable rows" is not the same claim as "no rows in
+        # common".
+        return NAN
     coarse = {
         pair.child
         for pair in al.pairs
