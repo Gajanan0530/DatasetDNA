@@ -14,6 +14,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Review round 1 produced 2 findings:
   1. the module docstring swaps the two directions: it says `ba_*` treats a as the parent, but the code and the contract use `ab_*` for that (docs);
   2. when both row sketches have rows but none of the child's rows fall under the shared threshold, `estimate_row_containment` returns 0.0, so "no comparable rows" reads as "no overlap"; a gap in contract v1.0 (the assistant's), raised for the owner to decide (risk).
+- The owner chose NaN for finding 2. Contract v1.1: row containment is `NaN` when either side has no row under the shared threshold. New test `test_row_containment_nan_when_a_side_has_no_comparable_row` (29 test cases); it fails on 9687f27 and passed against a scratch copy with the change, which was then deleted.
 
 ## Phase 3: candidate search and aligner (started 2026-12-21), branch `Caesar/phase-3-candidates`
 

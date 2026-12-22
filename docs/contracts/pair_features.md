@@ -1,4 +1,4 @@
-# Contract: `datasetdna/features/pair_features.py` (v1.0)
+# Contract: `datasetdna/features/pair_features.py` (v1.1)
 
 Owner writes the file. Tests: `tests/unit/test_pair_features.py` and `tests/property/test_pair_features_props.py`. They are skipped until the file exists; `make test-owner` runs them strictly. Brief: `docs/briefs/pair_features.md`.
 
@@ -81,7 +81,8 @@ Each `diff_*` belongs to the same group as `ab_X`. If either side is `NaN`, the 
 ### 5.4 Row containment
 `{d}_row_containment` is `NaN` unless all of these hold:
 - `C.rows` and `P.rows` are not `None`, and both have at least one row record;
-- the column map `{pair.child: pair.parent for pair in AL.pairs if pair.child in C.rows.columns and pair.parent in P.rows.columns}` is not empty.
+- the column map `{pair.child: pair.parent for pair in AL.pairs if pair.child in C.rows.columns and pair.parent in P.rows.columns}` is not empty;
+- at least one of C's row records **and** at least one of P's row records have `score ≤ t`, where `t = min(C.rows.threshold, P.rows.threshold)` (v1.1). Otherwise one side has no comparable row, and "no comparable rows" must not read as "no shared rows".
 
 Then it is `estimate_row_containment(C.rows, P.rows, column_map, coarse=…)`, where `coarse` holds the child names of the mapped pairs whose kind is `ROUNDED`.
 
@@ -102,7 +103,10 @@ Returns a dict whose keys are exactly `FEATURE_NAMES`, in that order. Every valu
 - **Empty tables:** a table with no columns never raises. Its value, alignment and names features are `NaN` where 5.1 says so.
 - Same inputs, same output. Inputs are never modified.
 
-## 9. Known limits
+## 9. Changes
+- v1.1 (2026-12-22, owner chose, loop 8 review round 1): row containment is `NaN` when either side has no row under the shared threshold, instead of `0.0`.
+
+## 10. Known limits
 - A child built only from low-cardinality columns has small weights everywhere; its shares rest on few, weak columns.
 - Row containment is `NaN` for most wide tables at 32 KiB, because their row sketches keep no rows (Phase 2).
 - Names are a feature group of their own. The Phase 4 ablation measures how much the model leans on them.

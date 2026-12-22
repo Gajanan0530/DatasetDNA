@@ -210,6 +210,22 @@ def test_row_containment_uses_coarse_hashes_for_rounded_pairs() -> None:
     assert out["ab_row_containment"] == pytest.approx(1.0)
 
 
+def test_row_containment_nan_when_a_side_has_no_comparable_row() -> None:
+    # Contract v1.1: the shared threshold is 1, and every row of b scores above it,
+    # so neither direction has comparable rows on both sides.
+    a_rows = dataclasses.replace(rows(["x"], [(11,), (12,)]), threshold=1)
+    b_rows = rows(["x"], [(11,), (12,)])
+    b_rows = dataclasses.replace(
+        b_rows, rows=tuple(dataclasses.replace(r, score=5 + i) for i, r in enumerate(b_rows.rows))
+    )
+    a = tbl(named("x", range(1, 101)), row_sketch=a_rows)
+    b = tbl(named("x", range(1, 101)), row_sketch=b_rows)
+    out = feats(a, b)
+    assert isnan(out["ab_row_containment"])  # b as child: none of its rows score <= 1
+    assert isnan(out["ba_row_containment"])  # b as parent: none of its rows score <= 1
+    assert isnan(out["diff_row_containment"])
+
+
 @pytest.mark.parametrize(
     "a_rows, b_rows",
     [
