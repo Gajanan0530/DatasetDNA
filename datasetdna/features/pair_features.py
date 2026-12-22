@@ -4,7 +4,7 @@ Contract: docs/contracts/pair_features.md (v1.0).
 
 Design choices (D-040):
 1. Every directional measurement is computed twice, once as if ``a`` were
-   the parent (``ba_*``) and once as if ``b`` were (``ab_*``), with key
+   the parent (``ab_*``) and once as if ``b`` were (``ba_*``), with key
    differences (``diff_* = ab_* - ba_*``) added explicitly. Most lineage
    clues are lopsided (a child sits inside its parent, not the other way
    round), so the direction itself is a feature, not something a later
