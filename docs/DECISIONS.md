@@ -204,3 +204,11 @@ Proposed before any run on the frozen test split. The owner approved them with P
 - direction accuracy at least 0.80 on non-abstained pairs, with an abstain rate of at most 0.20;
 - calibration: ECE at most 0.05;
 - false friends: at most 0.20 of false-friend pairs predicted related.
+
+## D-039 Phase 4 plan: five owner loops, XGBoost, offline W&B (Phase 4, owner approved 2026-12-22)
+The owner approved the Phase 4 plan. The owner writes `features/pair_features.py` (loop 8), `models/relation.py` (loop 9), `models/direction.py` (loop 10), `models/calibrate.py` (loop 11) and `models/train.py` (loop 12), in that order. Owner choices:
+- **XGBoost** for the relation and direction models (rejected: LightGBM, the spec's other option);
+- **ECE and Brier score live in `calibrate.py`**; other metrics use scikit-learn; `eval/metrics.py` stays in Phase 5;
+- **W&B offline only** (`WANDB_MODE=offline`): run logs go to a local, gitignored folder; no account and no key.
+
+Validation is 5-fold cross-validation over train+val, grouped by base dataset, with a fixed seed. The test split is not touched in Phase 4. Each PARENT_OF pair is used both ways round for the direction model. Benchmark tables have no real upload dates, so date features are left out of training for now. The assistant writes the feature harness, baselines, the validation report, the W&B wrapper, SHAP evidence text, model cards and the golden Phase 4 test. New dependencies, added when needed: `xgboost`, `scikit-learn`, `shap`, `wandb`.

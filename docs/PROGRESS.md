@@ -2,6 +2,10 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 4: features and models (started 2026-12-22), branch `Caesar/phase-4-models`
+
+**Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
+
 ## Phase 3: candidate search and aligner (started 2026-12-21), branch `Caesar/phase-3-candidates`
 
 **Plan approved as proposed (2026-12-21):** D-032.
