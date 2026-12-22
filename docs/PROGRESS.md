@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Module loop 9: `models/relation.py` (OWNER)**
+- Brief: `docs/briefs/relation.md`. The owner chose one edge-type model plus label models on parent pairs, both orders averaged, and no class weights (D-041). New dependencies: `scikit-learn` and the CPU-only XGBoost build.
+- Contract v1.0: `docs/contracts/relation.md`. Tests: `tests/unit/test_relation.py` and `tests/property/test_relation_props.py` (32 test cases), on synthetic separable feature rows from `tests/relation_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). The first run missed 3 of 16 planted bugs; a test that the seed reaches XGBoost was added. Then 14 of 16 were caught. The two left: dropping the empty-input check changes nothing (XGBoost raises the same `ValueError`), and training without the swapped copies is nearly invisible from outside because prediction averages both orders; review will check that part by reading the code.
+- Status: waiting for the owner's implementation.
+
 **Module loop 8: `features/pair_features.py` (OWNER)**
 - Brief: `docs/briefs/pair_features.md`. The owner chose two direction blocks plus differences, log-distinct weights and NaN for missing features (D-040).
 - Contract v1.0: `docs/contracts/pair_features.md` (51 features). Tests: `tests/unit/test_pair_features.py` and `tests/property/test_pair_features_props.py` (28 test cases), with shared helpers in `tests/pair_feature_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
