@@ -10,7 +10,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/relation.md`. The owner chose one edge-type model plus label models on parent pairs, both orders averaged, and no class weights (D-041). New dependencies: `scikit-learn` and the CPU-only XGBoost build.
 - Contract v1.0: `docs/contracts/relation.md`. Tests: `tests/unit/test_relation.py` and `tests/property/test_relation_props.py` (32 test cases), on synthetic separable feature rows from `tests/relation_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
 - The tests were checked against a throwaway implementation, then deleted (D-026). The first run missed 3 of 16 planted bugs; a test that the seed reaches XGBoost was added. Then 14 of 16 were caught. The two left: dropping the empty-input check changes nothing (XGBoost raises the same `ValueError`), and training without the swapped copies is nearly invisible from outside because prediction averages both orders; review will check that part by reading the code.
-- Status: waiting for the owner's implementation.
+- Implementation: written by owner (920595f). Strict owner tests 32 of 32 pass; full strict suite 1,056 passed; ruff check and mypy clean. CI failed on the format check only.
+- Review round 1 (2026-12-22), 3 findings, no correctness bugs. Read-only check done: `fit` trains on the swapped copies for both the edge model and the label models (the part the tests can't see).
+  1. Blocker (CI): the file is not ruff-formatted, so `make lint` fails in CI. Fix: run the formatter on this one file.
+  2. Small risk: `p_edge` and `p_related` come back as float32 (XGBoost's `predict_proba`), while `p_labels` is float64. Mixed types will reach calibration in loop 11. Suggest turning the probabilities into float64 before averaging.
+  3. Nit: `swap_features` repeats the shape check that `_check_shape` already does; it could call it.
+  Noted, no change now: `predict` doesn't compare the stored `feature_names` with the current list. The contract only asks to store it; the check belongs to loop 12, where models are saved and reloaded.
+- Status: waiting for the owner's fixes.
 
 **Module loop 8: `features/pair_features.py` (OWNER)**
 - Brief: `docs/briefs/pair_features.md`. The owner chose two direction blocks plus differences, log-distinct weights and NaN for missing features (D-040).
