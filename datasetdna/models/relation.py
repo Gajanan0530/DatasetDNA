@@ -84,9 +84,7 @@ def swap_features(features: np.ndarray) -> np.ndarray:
 
 def _check_shape(features: np.ndarray) -> None:
     if features.ndim != 2 or features.shape[1] != _WIDTH:
-        raise ValueError(
-            f"features must have shape (n, {_WIDTH}), got {features.shape!r}"
-        )
+        raise ValueError(f"features must have shape (n, {_WIDTH}), got {features.shape!r}")
 
 
 @dataclass(frozen=True)
@@ -97,9 +95,7 @@ class RelationOutput:
 
 
 def _edge_classifier(seed: int) -> XGBClassifier:
-    return XGBClassifier(
-        **XGB_PARAMS, random_state=seed, objective="multi:softprob", num_class=3
-    )
+    return XGBClassifier(**XGB_PARAMS, random_state=seed, objective="multi:softprob", num_class=3)
 
 
 def _label_classifier(seed: int) -> XGBClassifier:
@@ -165,9 +161,7 @@ class RelationModel:
             if not parent_idx:
                 label_models[label] = 0.0
                 continue
-            y_label = np.array(
-                [1 if label in labels[i] else 0 for i in parent_idx], dtype=np.intp
-            )
+            y_label = np.array([1 if label in labels[i] else 0 for i in parent_idx], dtype=np.intp)
             if y_label.min() == y_label.max():
                 label_models[label] = float(y_label.mean())
                 continue
@@ -198,8 +192,7 @@ class RelationModel:
         swapped = swap_features(features_arr)
 
         p_edge = (
-            _proba64(self._edge_model, features_arr)
-            + _proba64(self._edge_model, swapped)
+            _proba64(self._edge_model, features_arr) + _proba64(self._edge_model, swapped)
         ) / 2
         p_related = 1.0 - p_edge[:, 2]
 
