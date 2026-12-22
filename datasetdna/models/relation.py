@@ -76,8 +76,7 @@ _SWAP_PERM, _SWAP_SIGN = _build_swap_plan()
 
 def swap_features(features: np.ndarray) -> np.ndarray:
     """The feature row(s) as they would read with the two tables swapped."""
-    if features.ndim != 2 or features.shape[1] != _WIDTH:
-        raise ValueError(f"features must have shape (n, {_WIDTH}), got {features.shape!r}")
+    _check_shape(features)
     out = features[:, _SWAP_PERM].astype(np.float64, copy=True)
     out *= _SWAP_SIGN
     return out
@@ -85,7 +84,9 @@ def swap_features(features: np.ndarray) -> np.ndarray:
 
 def _check_shape(features: np.ndarray) -> None:
     if features.ndim != 2 or features.shape[1] != _WIDTH:
-        raise ValueError(f"features must have shape (n, {_WIDTH}), got {features.shape!r}")
+        raise ValueError(
+            f"features must have shape (n, {_WIDTH}), got {features.shape!r}"
+        )
 
 
 @dataclass(frozen=True)
@@ -96,11 +97,21 @@ class RelationOutput:
 
 
 def _edge_classifier(seed: int) -> XGBClassifier:
-    return XGBClassifier(**XGB_PARAMS, random_state=seed, objective="multi:softprob", num_class=3)
+    return XGBClassifier(
+        **XGB_PARAMS, random_state=seed, objective="multi:softprob", num_class=3
+    )
 
 
 def _label_classifier(seed: int) -> XGBClassifier:
     return XGBClassifier(**XGB_PARAMS, random_state=seed, objective="binary:logistic")
+
+
+def _proba64(model: XGBClassifier, features: np.ndarray) -> np.ndarray:
+    """``predict_proba``, as float64: XGBoost returns float32, and every probability
+    here (edge, related, labels) should share one dtype before loop 11 calibrates them.
+    """
+    proba: np.ndarray = model.predict_proba(features)
+    return proba.astype(np.float64, copy=False)
 
 
 class RelationModel:
@@ -154,7 +165,9 @@ class RelationModel:
             if not parent_idx:
                 label_models[label] = 0.0
                 continue
-            y_label = np.array([1 if label in labels[i] else 0 for i in parent_idx], dtype=np.intp)
+            y_label = np.array(
+                [1 if label in labels[i] else 0 for i in parent_idx], dtype=np.intp
+            )
             if y_label.min() == y_label.max():
                 label_models[label] = float(y_label.mean())
                 continue
@@ -185,7 +198,8 @@ class RelationModel:
         swapped = swap_features(features_arr)
 
         p_edge = (
-            self._edge_model.predict_proba(features_arr) + self._edge_model.predict_proba(swapped)
+            _proba64(self._edge_model, features_arr)
+            + _proba64(self._edge_model, swapped)
         ) / 2
         p_related = 1.0 - p_edge[:, 2]
 
@@ -195,8 +209,8 @@ class RelationModel:
             if isinstance(model_or_const, float):
                 p_labels[:, j] = model_or_const
             else:
-                p_a = model_or_const.predict_proba(features_arr)[:, 1]
-                p_b = model_or_const.predict_proba(swapped)[:, 1]
+                p_a = _proba64(model_or_const, features_arr)[:, 1]
+                p_b = _proba64(model_or_const, swapped)[:, 1]
                 p_labels[:, j] = (p_a + p_b) / 2
 
         return RelationOutput(p_edge=p_edge, p_related=p_related, p_labels=p_labels)
