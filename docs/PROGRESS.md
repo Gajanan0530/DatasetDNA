@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Module loop 10: `models/direction.py` (OWNER)**
+- Brief: `docs/briefs/direction.md`. The owner chose to train and average both ways, to train on all PARENT_OF pairs, and to pass the abstain threshold to `decide` (D-042).
+- Contract v1.0: `docs/contracts/direction.md`. Tests: `tests/unit/test_direction.py` and `tests/property/test_direction_props.py` (32 test cases), on the synthetic rows from `tests/relation_helpers.py`.
+- The tests were checked against a throwaway implementation, then deleted (D-026): 16 of 18 planted bugs caught. The two left behave the same from outside: averaging written as `(q(f) + 1 − q(swap)) / 2` (equal up to rounding; the contract's form guarantees exactly 0.5 for identical tables), and a missing length check (XGBoost raises the same `ValueError`).
+- Status: waiting for the owner's implementation.
+
 **Module loop 9: `models/relation.py` (OWNER)**
 - Brief: `docs/briefs/relation.md`. The owner chose one edge-type model plus label models on parent pairs, both orders averaged, and no class weights (D-041). New dependencies: `scikit-learn` and the CPU-only XGBoost build.
 - Contract v1.0: `docs/contracts/relation.md`. Tests: `tests/unit/test_relation.py` and `tests/property/test_relation_props.py` (32 test cases), on synthetic separable feature rows from `tests/relation_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
