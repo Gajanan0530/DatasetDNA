@@ -16,7 +16,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. Small risk: `p_edge` and `p_related` come back as float32 (XGBoost's `predict_proba`), while `p_labels` is float64. Mixed types will reach calibration in loop 11. Suggest turning the probabilities into float64 before averaging.
   3. Nit: `swap_features` repeats the shape check that `_check_shape` already does; it could call it.
   Noted, no change now: `predict` doesn't compare the stored `feature_names` with the current list. The contract only asks to store it; the check belongs to loop 12, where models are saved and reloaded.
-- Status: waiting for the owner's fixes.
+- Fixes: 436c8b8 (format only), 9088a47 (findings 2 and 3).
+- Review round 2 (2026-12-22): findings 2 and 3 closed. Probabilities are float64 through a small `_proba64` helper, and `swap_features` calls `_check_shape`. Strict tests 32 of 32 pass; ruff check and mypy clean. 1 finding:
+  1. Blocker (CI): the file is unformatted again. 9088a47 rewraps lines at 88 characters, while the project uses 100, so `make lint` fails in CI. Likely cause: an editor formatter (Black, or ruff without the project settings) ran on save. Fix: run the project formatter on the file, and check the editor's formatter.
+- Status: waiting for the owner's format fix.
 
 **Module loop 8: `features/pair_features.py` (OWNER)**
 - Brief: `docs/briefs/pair_features.md`. The owner chose two direction blocks plus differences, log-distinct weights and NaN for missing features (D-040).
