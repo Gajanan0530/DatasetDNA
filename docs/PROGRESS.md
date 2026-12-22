@@ -15,7 +15,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Diagnostics (`results/phase3_diagnostics.json`): 144 of 1,244 children (0.1158) have no indexable column, because all their columns are low-cardinality and the index skips those (D-033). This explains most unscored parents. In 47 of 1,242 children, hiding names changes the number of indexable columns, because the canonicalizer reads names when it infers a kind.
 - Transform detection (`results/phase3_transform_detection.json`, 1,380 pairs): partner accuracy 0.6755 over all child columns, 0.8233 averaged over 138 bases (minimum 0.1451). With the partner right, exact is called exact 115,923 times out of 115,986; scaled is always scaled (225); rounded is split between rounded (75) and exact (64); binned is mostly binned (35 of 52). The found step or bin count equals the truth in 0.257 of the 214 cases. New columns: recall 0.8505 (107). Dropped columns: precision 0.3111, recall 0.41. Hidden names: partner accuracy 0.5299. Whole pairs fully right: 0.3797.
 - Where it fails, in plain words: wide tables with many columns that hold the same small set of values (the matcher sees true ties, and names only break ties last); children made only of low-cardinality columns (the index cannot see them); merges (the other parts outrank the parent); rounding to a step that whole numbers already sit on (called exact); one-hot and noise (no detector, by design D-034).
-- Metric targets: proposed in D-038, awaiting the owner.
+- Metric targets: D-038, approved by the owner with Phase 3.
+- Windows fix (131cf50): where `fork` is missing, the recall experiment runs its queries in one process. The owner confirmed the full suite passes on Windows.
+- openml:42705 finished sketching after the results were written. The owner approved Phase 3 without a rerun, so the committed results still skip its pairs.
+- **Phase 3 approved by the owner on 2026-12-22** ("Approved start phase 4").
 
 **Module loop 7: `align/column_matcher.py` (OWNER)**
 - Brief: `docs/briefs/column_matcher.md`. The owner chose the loop 6 score weighted by evidence strength, and scipy's `linear_sum_assignment` as the solver (D-035). `scipy` is now a runtime dependency, and `scipy-stubs` a dev dependency for mypy.

@@ -187,8 +187,8 @@ Metric targets are proposed at the end of Phase 3, before any test run.
 
 All three write aggregates only: no table names, column names, values or hashes.
 
-## D-038 Metric targets: PROPOSED, awaiting the owner (Phase 3, assistant proposal)
-Proposed before any run on the frozen test split. Once the owner approves, they are never moved after seeing test results. Phase 3 values come from train+val (`results/phase3_*.json`); targets sit near them, because the test split has unseen bases.
+## D-038 Metric targets (Phase 3, proposed by the assistant, approved by the owner 2026-12-22)
+Proposed before any run on the frozen test split. The owner approved them with Phase 3 on 2026-12-22. They are never moved after seeing test results. Phase 3 values come from train+val (`results/phase3_*.json`); targets sit near them, because the test split has unseen bases.
 
 **Candidate search (Phase 3 modules, measured once on test):**
 - recall@25 over lineage pairs at least 0.80 (train+val: 0.8181);
