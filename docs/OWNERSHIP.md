@@ -24,7 +24,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 | `datasetdna/align/column_matcher.py` | OWNER | 3 | written by owner (91d02db, dae8060); review closed after round 2; explain check pass |
 | `datasetdna/align/transforms.py` | OWNER | 3 | written by owner (81e78bb, 18fe2b1); review closed after round 2; explain check pass |
 | `datasetdna/features/pair_features.py` | OWNER | 4 | done: written by owner (9687f27, a152139, a380741); review closed after round 2; explain check pass |
-| `datasetdna/models/relation.py` | OWNER | 4 | written by owner (920595f, 436c8b8, 9088a47, 88c315e); review closed after round 2; explain check pending |
+| `datasetdna/models/relation.py` | OWNER | 4 | done: written by owner (920595f, 436c8b8, 9088a47, 88c315e); review closed after round 2; explain check pass |
 | `datasetdna/models/direction.py` | OWNER | 4 | not started |
 | `datasetdna/models/calibrate.py` | OWNER | 4 | not started |
 | `datasetdna/models/train.py` | OWNER | 4 | not started |
