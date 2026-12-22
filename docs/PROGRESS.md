@@ -19,7 +19,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Fixes: 436c8b8 (format only), 9088a47 (findings 2 and 3).
 - Review round 2 (2026-12-22): findings 2 and 3 closed. Probabilities are float64 through a small `_proba64` helper, and `swap_features` calls `_check_shape`. Strict tests 32 of 32 pass; ruff check and mypy clean. 1 finding:
   1. Blocker (CI): the file is unformatted again. 9088a47 rewraps lines at 88 characters, while the project uses 100, so `make lint` fails in CI. Likely cause: an editor formatter (Black, or ruff without the project settings) ran on save. Fix: run the project formatter on the file, and check the editor's formatter.
-- Status: waiting for the owner's format fix.
+- Format fix: 88c315e. Checked here: ruff format check, ruff check and mypy clean; strict tests 32 of 32 pass. Review closed after round 2.
+- Explain check: questions asked, waiting for answers.
 
 **Module loop 8: `features/pair_features.py` (OWNER)**
 - Brief: `docs/briefs/pair_features.md`. The owner chose two direction blocks plus differences, log-distinct weights and NaN for missing features (D-040).
