@@ -98,3 +98,18 @@ def test_parallel_queries_give_the_same_result(tmp_path: Path) -> None:
     for r in (one, two):
         r.pop("timing_seconds")
     assert one == two
+
+
+def test_falls_back_to_one_process_without_fork(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Windows offers only "spawn"; the run must still work there.
+    monkeypatch.setattr(cr, "get_all_start_methods", lambda: ["spawn"])
+    monkeypatch.setattr(cr, "get_context", lambda *_: pytest.fail("must not start a pool"))
+    pairs = _pairs()
+    out = pc.build_group(pairs, load, "salt", ts.D3)
+    with SketchStore(tmp_path / "s.sqlite") as store:
+        for key, sk in out.sketches.items():
+            store.put(key, sk, out.meta[key])
+        result = cr.evaluate(store, pairs, failed=set(), workers=3)
+    assert result["n_queries"] == 1

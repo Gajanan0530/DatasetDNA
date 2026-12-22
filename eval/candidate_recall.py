@@ -22,7 +22,7 @@ import argparse
 import time
 from collections import defaultdict
 from collections.abc import Collection, Sequence
-from multiprocessing import get_context
+from multiprocessing import get_all_start_methods, get_context
 from typing import Any
 
 import numpy as np
@@ -143,6 +143,11 @@ def evaluate(
         n_tables=n_tables,
         sketches={q: store.get(q) for _, q, _ in jobs},
     )
+    if workers > 1 and "fork" not in get_all_start_methods():
+        # Windows has no fork; sending the whole index to spawned workers would cost
+        # more than it saves, so run the queries in this process instead.
+        log.info("no_fork_running_sequentially", extra={"workers_asked": workers})
+        workers = 1
     if workers <= 1:
         answers = [_answer(j) for j in jobs]
     else:
