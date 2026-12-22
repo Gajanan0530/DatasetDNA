@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Module loop 8: `features/pair_features.py` (OWNER)**
+- Brief: `docs/briefs/pair_features.md`. The owner chose two direction blocks plus differences, log-distinct weights and NaN for missing features (D-040).
+- Contract v1.0: `docs/contracts/pair_features.md` (51 features). Tests: `tests/unit/test_pair_features.py` and `tests/property/test_pair_features_props.py` (28 test cases), with shared helpers in `tests/pair_feature_helpers.py`. They are skipped in `make test` and run strictly in `make test-owner`.
+- The tests were checked against a throwaway implementation, then deleted (D-026). The first run missed 2 of 22 planted bugs (both about a shape-only SCALED pair); a test for that case was added, and then all 22 were caught.
+- Status: waiting for the owner's implementation.
+
 ## Phase 3: candidate search and aligner (started 2026-12-21), branch `Caesar/phase-3-candidates`
 
 **Plan approved as proposed (2026-12-21):** D-032.
