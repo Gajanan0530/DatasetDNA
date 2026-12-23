@@ -46,6 +46,7 @@ class UciMeta:
     n_rows: int | None
     n_cols: int | None
     target: str | None
+    slug: str = ""  # last part of the page URL, e.g. 'statlog+german+credit+data'
 
 
 def page_url(uci_id: int) -> str:
@@ -81,6 +82,7 @@ def parse_meta(d: dict[str, Any]) -> UciMeta:
         n_rows=_int_or_none(d.get("num_instances")),
         n_cols=_int_or_none(d.get("num_features")),
         target=target,
+        slug=str(d.get("repository_url") or "").rstrip("/").rsplit("/", 1)[-1],
     )
 
 

@@ -1,0 +1,51 @@
+"""Tests for the UCI registry's no-overlap rule (D-057). No network."""
+
+from __future__ import annotations
+
+from benchmark import build_uci_registry as bu
+
+
+def test_norm() -> None:
+    assert bu.norm("Statlog (German Credit Data)") == "statloggermancreditdata"
+    assert bu.norm("statlog+(german+credit+data)") == "statloggermancreditdata"
+
+
+def test_openml_side_keys_reads_old_and_new_uci_links() -> None:
+    keys, ids = bu.openml_side_keys(
+        [
+            "https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)",
+            "https://archive.ics.uci.edu/dataset/42/glass+identification",
+            "https://example.org/other",
+            None,
+        ],
+        ["credit-g", "Abalone"],
+    )
+    assert "statloggermancreditdata" in keys
+    assert {"creditg", "abalone"} <= keys
+    assert ids == {42}
+
+
+def test_overlap_reason_blocks_every_kind_of_overlap() -> None:
+    keys, ids = bu.openml_side_keys(
+        ["https://archive.ics.uci.edu/ml/datasets/statlog+(german+credit+data)",
+         "https://archive.ics.uci.edu/dataset/42/glass+identification"],
+        ["abalone"],
+    )  # fmt: skip
+    members = {"uci:105"}
+    assert bu.overlap_reason(105, "Congressional Voting", "", keys, ids, members)
+    assert bu.overlap_reason(42, "Glass Identification", "", keys, ids, members)
+    assert bu.overlap_reason(144, "Statlog (German Credit Data)", "", keys, ids, members)
+    assert bu.overlap_reason(1, "Abalone", "abalone", keys, ids, members)
+    assert bu.overlap_reason(7, "Something", "statlog+german+credit+data", keys, ids, members)
+    assert bu.overlap_reason(9, "Auto MPG", "auto+mpg", keys, ids, members) is None
+
+
+def test_real_family_uci_members_are_all_blocked() -> None:
+    """Every UCI table in the real-family list is refused as a cross-hub training base."""
+    from benchmark import real_families as rf
+
+    members = set(rf.load_families().members())
+    for m in members:
+        if m.startswith("uci:"):
+            uid = int(m.split(":")[1])
+            assert bu.overlap_reason(uid, "x", "", set(), set(), members)
