@@ -25,6 +25,8 @@ from collections.abc import Iterable, Sequence
 from pathlib import Path
 from typing import Any
 
+import pandas as pd
+
 from benchmark import real_families as rf
 from benchmark.base_tables import (
     BaseTable,
@@ -127,6 +129,10 @@ def fetch_one(
     dest = settings.data_cache_dir / "uci" / f"{meta.uci_id}.parquet"
     raw = dest.with_suffix(".csv")
     dest.parent.mkdir(parents=True, exist_ok=True)
+    if dest.exists():  # cached by an earlier run: reuse it, download nothing
+        df = pd.read_parquet(dest)
+        sha = hashlib.sha256(dest.read_bytes()).hexdigest()
+        return to_base_table(meta, licence, df.shape, int(df.isna().sum().sum()), sha), 0
     try:
         nbytes, _ = client.download(meta.data_url or "", raw)
         df = uci.read_csv(raw, min_rows=caps.min_rows, max_rows=caps.max_rows,
@@ -173,14 +179,14 @@ def build(client: HttpClient, settings: Settings, dry_run: bool) -> dict[str, An
             if lic not in uci.OPEN_LICENCES:
                 raise uci.UciSkipError(f"licence {lic}")
             if dry_run:
-                log.info("would_use", extra={"id": uid, "name": meta.name})
+                log.info("would_use", extra={"id": uid, "title": meta.name})
                 continue
             table, nbytes = fetch_one(client, meta, lic, settings)
             tables.append(table)
             downloaded += nbytes
             if downloaded > MAX_TOTAL_BYTES:
                 raise SystemExit(f"downloads passed {MAX_TOTAL_BYTES} bytes; ask the owner first")
-            log.info("uci_cached", extra={"id": uid, "name": meta.name})
+            log.info("uci_cached", extra={"id": uid, "title": meta.name})
         except Exception as exc:  # counted and recorded, never silently dropped
             skipped[f"uci:{uid}"] = str(exc)[:200]
     summary = {
