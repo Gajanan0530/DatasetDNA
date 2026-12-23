@@ -2,6 +2,10 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 6: real-family validation (started 2026-12-23), branch `Caesar/phase-6-real-families`
+
+**Plan approved (2026-12-23):** D-055. A real-family list from issue 167 and OpenML and UCI sources; a pipeline run with the frozen model; a UCI-trained model for the cross-hub test; 30 edges hand-checked by the owner.
+
 ## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
 
 **Plan approved (2026-12-23):** D-049. Loop 13 (`eval/metrics.py`), SimClone, the single guarded test run, figures, error analysis, `make eval`.

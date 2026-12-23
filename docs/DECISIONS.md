@@ -273,3 +273,10 @@ Sketching the test split failed on 21 of 360 pairs: a subnormal value made `anch
 ## D-054 Phase 5 approved (Phase 5, owner approved 2026-12-23)
 The owner approved Phase 5 after the Windows run (1,314 passed, 7 skipped). Accepted with it: the single test run in `results/phase5_test.json` is final and is never re-scored; the weak spots (siblings called parent-child, TARGET_CHANGE and RECODE, an abstain interval that reaches past 0.20) stay logged in `docs/NEGATIVE_RESULTS.md`. On a machine without the local caches, `make eval` checks only the figures; the full check needs the caches (rebuilt by `make reproduce`, Phase 11).
 
+## D-055 Phase 6 plan: real families, a UCI-trained cross-hub model, 30 hand-checked edges (Phase 6, owner chose 2026-12-23)
+The owner approved the Phase 6 plan and chose:
+- **cross-hub as the spec writes it:** a second model is trained on a benchmark built from UCI base tables, with the owner's `train.py` unchanged, and tested on real OpenML families. The frozen Phase 4 model is scored on the same families for comparison. The Phase 5 test split is not scored again (D-049);
+- **sources: OpenML and UCI.** PMLB's data host is refused by this network; its issue 167 is still used as documentation;
+- **leakage: every family is scored, reported in three groups:** a member in the OpenML train or val bases, a member in the test bases, or no member in the registry;
+- **a hand check of the top 30 edges** by the owner, for precision@30.
+
