@@ -44,6 +44,7 @@ from datasetdna.results import stamp, write_result
 log = get_logger(__name__)
 UCI_REGISTRY_PATH = Path(__file__).with_name("uci_tables.yaml")
 LIST_URL = f"{uci.API}/datasets/list?filter=python"
+MAX_TOTAL_BYTES = 1_000_000_000  # CLAUDE.md: ask the owner before downloading over 1 GB
 _UCI_OLD = re.compile(r"ics\.uci\.edu/ml/datasets/([^?#]+)", re.I)
 _UCI_NEW = re.compile(r"ics\.uci\.edu/dataset/(\d+)", re.I)
 MIN_CONTAIN = 8  # a name this long inside another counts as a match ("steelplatesfault")
@@ -118,14 +119,16 @@ def to_base_table(meta: uci.UciMeta, licence: str, shape: tuple[int, int], n_mis
     )
 
 
-def fetch_one(client: HttpClient, meta: uci.UciMeta, licence: str, settings: Settings) -> BaseTable:
+def fetch_one(
+    client: HttpClient, meta: uci.UciMeta, licence: str, settings: Settings
+) -> tuple[BaseTable, int]:
     """Download the CSV, check it, save it as Parquet in the cache, delete the CSV."""
     caps = settings.size_caps
     dest = settings.data_cache_dir / "uci" / f"{meta.uci_id}.parquet"
     raw = dest.with_suffix(".csv")
     dest.parent.mkdir(parents=True, exist_ok=True)
     try:
-        client.download(meta.data_url or "", raw)
+        nbytes, _ = client.download(meta.data_url or "", raw)
         df = uci.read_csv(raw, min_rows=caps.min_rows, max_rows=caps.max_rows,
                           max_cols=caps.max_cols)  # fmt: skip
         if df.shape[1] < caps.min_cols:
@@ -139,7 +142,7 @@ def fetch_one(client: HttpClient, meta: uci.UciMeta, licence: str, settings: Set
         raw.unlink(missing_ok=True)
         raw.with_suffix(".csv.part").unlink(missing_ok=True)
     sha = hashlib.sha256(dest.read_bytes()).hexdigest()
-    return to_base_table(meta, licence, df.shape, int(df.isna().sum().sum()), sha)
+    return to_base_table(meta, licence, df.shape, int(df.isna().sum().sum()), sha), nbytes
 
 
 def build(client: HttpClient, settings: Settings, dry_run: bool) -> dict[str, Any]:
@@ -155,6 +158,7 @@ def build(client: HttpClient, settings: Settings, dry_run: bool) -> dict[str, An
 
     listing: list[dict[str, Any]] = client.get_json(LIST_URL)["data"]
     tables: list[BaseTable] = []
+    downloaded = 0
     skipped: dict[str, str] = {}
     for item in sorted(listing, key=lambda d: int(d["id"])):
         uid = int(item["id"])
@@ -171,7 +175,11 @@ def build(client: HttpClient, settings: Settings, dry_run: bool) -> dict[str, An
             if dry_run:
                 log.info("would_use", extra={"id": uid, "name": meta.name})
                 continue
-            tables.append(fetch_one(client, meta, lic, settings))
+            table, nbytes = fetch_one(client, meta, lic, settings)
+            tables.append(table)
+            downloaded += nbytes
+            if downloaded > MAX_TOTAL_BYTES:
+                raise SystemExit(f"downloads passed {MAX_TOTAL_BYTES} bytes; ask the owner first")
             log.info("uci_cached", extra={"id": uid, "name": meta.name})
         except Exception as exc:  # counted and recorded, never silently dropped
             skipped[f"uci:{uid}"] = str(exc)[:200]
@@ -179,6 +187,7 @@ def build(client: HttpClient, settings: Settings, dry_run: bool) -> dict[str, An
         "listed": len(listing),
         "used": len(tables),
         "skipped": len(skipped),
+        "downloaded_bytes": downloaded,
         "skip_reasons": skipped,
     }
     if not dry_run:
