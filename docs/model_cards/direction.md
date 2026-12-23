@@ -49,10 +49,13 @@ The same 1,390 PARENT_OF pairs of benchmark v2 train+val as the relation model (
 
 The abstain rate meets the aim, but its interval reaches past 0.20. The baseline "bigger table is the parent" gets 0.7716 with abstain 0.325. Figure: `results/figures/reliability.png` (right panel).
 
+## Real families (Phase 6)
+On the 20 parent-to-child steps that a source documents (D-056), the frozen model decided 10 and got 9 right; it abstained on the other 10 (`results/phase6_real_families.json`, `derivations`). The UCI-trained model decided 8 and got 0.625 right (`results/phase6_cross_hub.json`). Too few steps for an interval to mean much.
+
 ## Known limits
 - **Exact copies.** Content-identical copies (shuffles) can never get a direction from content. Upload dates could help on real hubs, but dates are left out of training because benchmark tables have none (D-039).
 - **Children as large as the parent.** These depend on weaker signals.
-- **Real hubs.** Performance on real hubs is not yet measured.
+- **Real hubs.** Measured only on 20 documented steps (above); a larger real test is not yet measured.
 
 ## Evidence
 `evidence.direction_shap` gives the reasons behind the chosen direction: the direction model's TreeSHAP values on the pair minus those on the swapped pair (D-046). When the model abstains, the text says so and gives the confidence and the threshold.

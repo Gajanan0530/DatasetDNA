@@ -6,14 +6,20 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-23):** D-055. A real-family list from issue 167 and OpenML and UCI sources; a pipeline run with the frozen model; a UCI-trained model for the cross-hub test; 30 edges hand-checked by the owner.
 
-**Done so far (2026-12-23):**
-- Real-family list (D-056): 25 families, 116 tables, 299 pairs, 20 documented steps. Four missed members found by a check and added; a test guards against more.
-- Index (D-057): 246 tables sketched (165 bases less the 2 truncated ones, plus the non-base members). Raw member files deleted after sketching.
-- Real-family run with the frozen model: `results/phase6_real_families.json`. Family recall ("found": retrieved in the top 10 and called related) is 0.5632 on the 7 unseen families (87 pairs), 0.5 on the 15 train/val families, 0.6667 on the 3 test families. Direction right on 9 of 10 decided documented steps (abstain 0.5). 24 of 1,344 open candidate pairs are called related.
-- Three negative results logged: low-cardinality tables are not searchable, the model leans on column names, documented changes are rarely named.
-- Hand-check sheet ready: `docs/HAND_CHECK.md`, verdicts go in `benchmark/hand_check.yaml` (owner).
-- Cross-hub: UCI registry of 130 tables (`results/phase6_uci_registry.json`), benchmark v3-uci with 1,950 pairs (`results/benchmark_v3-uci_stats.json`). UCI model trained on train+val (1,665 pairs, 111 bases) with the owner's `train.py` unchanged; its own CV related F1 is 0.9884. On the real OpenML families it finds 0.5747 of unseen-family pairs (frozen model: 0.5632); direction 0.625 on 8 decided steps (frozen: 0.9 on 10). `results/phase6_cross_hub.json`.
-- Hand check done by the owner (D-059): precision@30 is 0.3333 (95% interval 0.1923 to 0.5122), 10 related of 30. Of the 10 related edges, both models call all 10 related; of the 20 not related, the frozen model calls 14 related and the UCI model 11.
+**Phase report (2026-12-23)**
+- **Goal:** test the frozen pipeline on real, documented dataset families, run the cross-hub test, and have the owner hand-check the top edges.
+- **Built (all by the assistant; no OWNER module this phase):** `benchmark/real_families.yaml` and `real_families.py`, `datasetdna/collectors/uci.py`, `benchmark/build_uci_registry.py` with `benchmark/uci_tables.yaml`, `eval/phase6_sketch.py`, `eval/phase6_real_families.py`, `eval/phase6_hand_check.py`, `eval/phase6_cross_hub.py`, Phase 6 steps in `eval/reproduce_eval.py`, `docs/HAND_CHECK.md`, the v3-uci manifests, and tests for each. The owner's modules (LSH, pair features, train, calibrate, metrics) ran unchanged.
+- **Tests (Linux):** full suite 1,372 passed, 1 failed (golden false friend C, the known limit in D-048); ruff check, format check and mypy clean; `make eval` reproduced all 6 result files (3 of them Phase 6), the test run and every figure, in 3.5 minutes.
+- **Results:**
+  - Real families with the frozen model (`results/phase6_real_families.json`): found (in the top 10 and called related) 0.5632 [0.3972, 0.7466] on the 7 families with no member in the benchmark (87 pairs); 0.5 [0.08, 0.7741] on 15 train/val families; 0.6667 [0.6186, 1.0] on 3 test families. Direction right on 9 of 10 decided documented steps, abstain 0.5. Documented label named in 1 of 15.
+  - Hand check (`results/phase6_hand_check.json`): precision@30 0.3333 [0.1923, 0.5122], 10 related of 30, none unsure.
+  - Cross-hub (`results/phase6_cross_hub.json`): the UCI-trained model (1,665 pairs, 111 bases) gets related F1 0.9892 on its own UCI test split. On the real OpenML families it finds 0.5747 of the headline pairs (frozen: 0.5632), direction 0.625 on 8 decided steps (frozen: 0.9 on 10), and calls 11 of the 20 rejected edges related (frozen: 14).
+  - Registry (`results/phase6_uci_registry.json`): 130 of 210 UCI tables used, every refusal with a reason; benchmark v3-uci 1,950 pairs (`results/benchmark_v3-uci_stats.json`).
+- **Decisions:** D-055 (owner's choices), D-056 (family rules and leakage groups), D-057 (UCI registry, no-overlap rule, how the index sketches tables), D-058 (hand-check protocol), D-059 (hand check done; 43063 and heart_statlog kept; families not changed after seeing results, which the owner confirmed).
+- **Negative results (`docs/NEGATIVE_RESULTS.md`):** tables of low-cardinality columns cannot be found by search; the model leans on column names; documented changes are rarely named; training on UCI changes little; shared schemas (NASA defect sets, ChaLearn tasks) fool the model. Also: my first family draft missed four members, two OpenML bases are truncated, and a log-key clash miscounted the first UCI build (all fixed).
+- **Ownership:** no OWNER file was written or changed. The owner reviewed the family list (two entries) and wrote all 30 hand-check verdicts. No explain check is due (no new OWNER module).
+- **Open questions for the owner:** (1) Low-cardinality columns: should a later phase add a privacy-safe way to index them (a design change to your canonical and LSH modules)? (2) Should the benchmark recipes add column renames and target changes, which real re-uploads have and the model misses?
+- **Exit gate (results plus limitations): pass.** Results are committed above with their files; limits are in the model cards and `docs/NEGATIVE_RESULTS.md`. Human checkpoint passed: the owner hand-checked 30 top edges. Waiting for "approved, start phase 7".
 
 ## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
 

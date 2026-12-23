@@ -88,12 +88,25 @@ It reads sketches only, never raw rows.
 
 Figures: `results/figures/reliability.png`, `edge_confusion.png`, `label_f1.png`, `baselines_auc.png`. Mistakes: `docs/FAILURE_GALLERY.md`.
 
+## Real families (Phase 6)
+The frozen bundle, unchanged, on 25 documented families of real OpenML and UCI tables (116 tables, 299 within-family pairs; D-056). Candidates come from the LSH index over 246 tables, top 10 per table. "Found" means a documented pair is in the top 10 and called related. Intervals redraw whole families. Source: `results/phase6_real_families.json`.
+
+| Group | Families | Pairs | Found | In top 10 |
+|---|---|---|---|---|
+| No member in the benchmark (headline) | 7 | 87 | 0.5632 [0.3972, 0.7466] | 0.7011 |
+| A member in train or val | 15 | 200 | 0.5 [0.08, 0.7741] | 0.595 |
+| A member in test | 3 | 12 | 0.6667 [0.6186, 1.0] | 1.0 |
+
+**Hand check (owner, D-059).** Of the top 30 open edges by confidence, the owner judged 10 related: precision@30 0.3333 [0.1923, 0.5122] (Wilson). The model called 24 of the 30 related, 14 of them wrongly. Source: `results/phase6_hand_check.json`.
+
+**Cross-hub.** A model trained only on UCI-built pairs finds 0.5747 of the headline pairs and calls 11 of the 20 rejected edges related (`results/phase6_cross_hub.json`).
+
 ## Known limits
 - **Golden false friend.** The golden false friend C is predicted related (`docs/NEGATIVE_RESULTS.md`). Same names, same value domain and few columns leave the features little to separate it.
 - **TARGET_CHANGE.** It is almost never found.
 - **Grouping.** Unrelated pairs borrow table B from another base, so that base can appear in training folds (D-045). This makes unrelated pairs slightly easier.
 - **Siblings.** On both cross-validation and test, most sibling pairs are called parent-child.
-- **Real hub tables.** Performance on real hub tables is not yet measured (Phase 8).
+- **Real hub tables.** On real families it finds about half the documented pairs (see above). Search misses tables made only of low-cardinality columns, which the index skips for privacy. The model leans on column names: renamed re-uploads are often missed. Tables that share a metric schema without sharing data (NASA defect sets, ChaLearn tasks) are called related. All in `docs/NEGATIVE_RESULTS.md`.
 
 ## Evidence
 `datasetdna/models/evidence.py` explains each prediction with TreeSHAP values (D-046):

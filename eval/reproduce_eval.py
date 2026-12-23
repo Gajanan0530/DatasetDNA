@@ -9,6 +9,8 @@ steps read.
 
 Needs the local caches the earlier phases built (base tables, sketches, feature
 rows, the frozen bundle); rebuilding those from nothing is `make reproduce` (Phase 11).
+The Phase 6 steps need their own caches (the real-family sketch store and feature
+rows, the UCI bundle); without them those steps are skipped and the run says so.
 """
 
 from __future__ import annotations
@@ -28,6 +30,8 @@ from datasetdna.config import REPO_ROOT
 
 RESULTS = REPO_ROOT / "results"
 GALLERY = REPO_ROOT / "docs" / "FAILURE_GALLERY.md"
+HAND_CHECK_MD = REPO_ROOT / "docs" / "HAND_CHECK.md"
+DOCS = (GALLERY, HAND_CHECK_MD)  # written by steps; the check restores them
 WRITTEN = ("phase4_validation", "phase5_simclone_cv", "phase5_error_analysis")
 COPIED = ("phase5_test",)  # read by later steps, never re-scored
 STEPS: tuple[tuple[str, ...], ...] = (
@@ -37,15 +41,23 @@ STEPS: tuple[tuple[str, ...], ...] = (
     ("eval.phase5_errors",),
     ("eval.phase5_figures",),
 )
+PHASE6_WRITTEN = ("phase6_real_families", "phase6_hand_check", "phase6_cross_hub")
+PHASE6_STEPS: tuple[tuple[str, ...], ...] = (
+    ("eval.phase6_real_families",),
+    ("eval.phase6_hand_check",),
+    ("eval.phase6_cross_hub", "score"),
+)
 
 
 def payload(path: Path) -> Any:
     return json.loads(path.read_text(encoding="utf-8"))["result"]
 
 
-def differences(out: Path, committed: Path = RESULTS) -> list[str]:
+def differences(
+    out: Path, committed: Path = RESULTS, written: Sequence[str] = WRITTEN
+) -> list[str]:
     """Names of results and figures in ``out`` that differ from ``committed``."""
-    bad = [n for n in WRITTEN if payload(out / f"{n}.json") != payload(committed / f"{n}.json")]
+    bad = [n for n in written if payload(out / f"{n}.json") != payload(committed / f"{n}.json")]
     for fig in sorted((committed / "figures").glob("*.png")):
         new = out / "figures" / fig.name
         if not new.exists() or new.read_bytes() != fig.read_bytes():
@@ -67,6 +79,21 @@ def missing_caches() -> list[str]:
     return [name for name, path in need.items() if not path.exists()]
 
 
+def missing_phase6_caches() -> list[str]:
+    """The local caches the Phase 6 steps need, if any are absent."""
+    from eval import phase6_cross_hub as ch
+    from eval import phase6_real_families as p6
+    from eval import phase6_sketch as s6
+
+    need = {
+        "real-family sketch store": s6.store_path(),
+        "real-family feature rows": p6.features_path(),
+        "UCI bundle": ch.bundle_path(),
+        "UCI training summary": ch.work_dir() / "train_info.json",
+    }
+    return [name for name, path in need.items() if not path.exists()]
+
+
 def run_figures_only(out: Path) -> list[str]:
     """Without data: redraw the figures from the committed JSON and compare them."""
     env = {**os.environ, "DATASETDNA_RESULTS_DIR": str(out)}
@@ -84,11 +111,11 @@ def run_figures_only(out: Path) -> list[str]:
     return bad
 
 
-def run_steps(out: Path) -> None:
+def run_steps(out: Path, steps: Sequence[tuple[str, ...]] = STEPS) -> None:
     env = {**os.environ, "DATASETDNA_RESULTS_DIR": str(out)}
     for name in COPIED:
         shutil.copy2(RESULTS / f"{name}.json", out / f"{name}.json")
-    for step in STEPS:
+    for step in steps:
         # The re-check compares against the committed file, so it reads results/.
         step_env = os.environ.copy() if step[0] == "eval.phase5_test_run" else env
         print("==>", " ".join(step), flush=True)
@@ -109,21 +136,26 @@ def main(argv: Sequence[str] | None = None) -> None:
             raise SystemExit("not reproduced: " + ", ".join(bad))
         print("reproduced: every figure (results not rechecked: they need the caches)")
         return
-    gallery_before = GALLERY.read_bytes()
+    absent6 = missing_phase6_caches()
+    if absent6:
+        print("Phase 6 caches missing: " + ", ".join(absent6) + "; skipping the Phase 6 steps")
+    steps = STEPS if absent6 else (*STEPS, *PHASE6_STEPS)
+    written = WRITTEN if absent6 else (*WRITTEN, *PHASE6_WRITTEN)
+    before = {doc: doc.read_bytes() for doc in DOCS}
     with tempfile.TemporaryDirectory() as tmp:
         out = args.keep or Path(tmp)
         out.mkdir(parents=True, exist_ok=True)
         try:
-            run_steps(out)
-            gallery_after = GALLERY.read_bytes()
+            run_steps(out, steps)
+            after = {doc: doc.read_bytes() for doc in DOCS}
         finally:
-            GALLERY.write_bytes(gallery_before)  # the check never edits docs
-        bad = differences(out)
-        if gallery_after != gallery_before:
-            bad.append("docs/FAILURE_GALLERY.md")
+            for doc, data in before.items():
+                doc.write_bytes(data)  # the check never edits docs
+        bad = differences(out, written=written)
+        bad += [str(d.relative_to(REPO_ROOT)) for d in DOCS if after[d] != before[d]]
     if bad:
         raise SystemExit("not reproduced: " + ", ".join(bad))
-    print(f"reproduced: {len(WRITTEN)} result files, the test run and every figure")
+    print(f"reproduced: {len(written)} result files, the test run and every figure")
 
 
 if __name__ == "__main__":
