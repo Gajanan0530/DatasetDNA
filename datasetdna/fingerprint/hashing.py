@@ -1,6 +1,6 @@
 """Salted, one-way hashing of canonical values.
 
-Contract: docs/contracts/hashing.md (v1.1).
+Contract: docs/contracts/hashing-contract.md (v1.1).
 
 Design choices:
 1. Every value is written as exact bytes first (``encode_value``), with a
@@ -31,6 +31,7 @@ from __future__ import annotations
 
 import hashlib
 import math
+import sys
 from typing import Any
 
 import numpy as np
@@ -52,7 +53,7 @@ def hash_bytes(data: bytes, salt: str) -> int:
     return value or 1
 
 
-def number_text(value: int | float) -> str:
+def number_text(value: int | float) -> str:  # noqa: PYI041
     """The one canonical text form of a number.
 
     ``int`` and ``float`` are kept distinct on purpose, unlike the usual
@@ -116,7 +117,20 @@ def round_to_step(x: float, step: float) -> float:
 
     scaled = x / step
     r = float(np.sign(scaled) * np.floor(np.abs(scaled) + 0.5))
-    result = float(np.round(r * step, step_decimals(step)))
+    product = r * step
+    decimals = step_decimals(step)
+    if decimals <= sys.float_info.max_10_exp:
+        result = float(np.round(product, decimals))
+    else:
+        # `step` is subnormal enough that `10 ** decimals` itself would
+        # overflow to infinity, and `np.round` then divides infinity by
+        # infinity, which is NaN. The snap to `decimals` places only exists
+        # to erase binary floating-point noise from the multiply above
+        # (3 * 0.1 == 0.30000000000000004). At this magnitude there is no
+        # finite decimal form left to snap to, and the unsnapped product is
+        # already as precise as a float64 can represent, so it is the
+        # answer.
+        result = product
     if result == 0.0:
         return 0.0
     return result
