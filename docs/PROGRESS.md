@@ -7,7 +7,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 **Plan approved (2026-12-23):** D-049. Loop 13 (`eval/metrics.py`), SimClone, the single guarded test run, figures, error analysis, `make eval`.
 
 **Module loop 13: `eval/metrics.py` (OWNER)**
-- Brief: `docs/briefs/metrics.md`. Waiting for the owner's design choices.
+- Brief: `docs/briefs/metrics.md`. The owner chose the base-level bootstrap, `None` when undefined, and skipping undefined redraws (D-050).
+- Contract v1.0: `docs/contracts/metrics.md`. Tests: `tests/unit/test_metrics.py` and `tests/property/test_metrics_props.py` (48 test cases).
+- The tests were checked against a throwaway implementation, then deleted (D-026). The first run missed 2 of 21 planted bugs: a missing shape check (a length-1 array broadcasts silently) and groups taken in first-seen order instead of sorted order (the test groups happened to be sorted). Tests for both were added; then 21 of 21 were caught.
+- Waiting for the owner's implementation.
 
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
