@@ -33,9 +33,10 @@ from benchmark.base_tables import (
     is_publishable,
     load_registry,
 )
-from benchmark.generate import normalize_frame
+from benchmark.generate import ROOT_MAX_ROWS, GenConfig, normalize_frame, root_ref
 from benchmark.openml_source import HttpClient
 from benchmark.openml_source import describe as openml_describe
+from benchmark.recipes import materialize_root
 from datasetdna.canonical.canonicalize import canonicalize
 from datasetdna.collectors import uci
 from datasetdna.config import Settings, load_settings
@@ -74,6 +75,7 @@ class TableInfo:
     sha256: str | None = None
     family: str | None = None
     base_split: str | None = None
+    source_rows: int | None = None  # rows of the source table (bases: before root sampling)
 
 
 # --------------------------------------------------------------------------- reading
@@ -113,6 +115,7 @@ def store_sketch(
         "n_rows": info.n_rows,
         "n_cols": info.n_cols,
         "sketch_seconds": round(secs, 3),
+        "root_sampled": info.n_rows < info.source_rows if info.source_rows else False,
     }
     store.put(info.id, sk, meta)
 
@@ -120,16 +123,29 @@ def store_sketch(
 def sketch_and_store(
     store: SketchStore, info: TableInfo, df: pd.DataFrame, settings: Settings
 ) -> None:
-    sk, secs = sketch_frame(df, settings)
+    info.source_rows = int(df.shape[0])  # members are always sketched whole
+    with pc.reuse_value_hashing():  # memoizes value hashes only; same sketch
+        sk, secs = sketch_frame(df, settings)
     store_sketch(store, info, sk, (int(df.shape[0]), int(df.shape[1])), secs)
 
 
-def _sketch_base(job: tuple[str, str]) -> tuple[str, TableSketch, tuple[int, int], float]:
-    """Worker: read one cached base table and sketch it."""
-    table_id, path = job
-    df = normalize_frame(pd.read_parquet(path))
-    sk, secs = sketch_frame(df, load_settings())
-    return table_id, sk, (int(df.shape[0]), int(df.shape[1])), secs
+def base_frame(table: BaseTable, path: Path, seed: int) -> pd.DataFrame:
+    """A base table as the benchmark used it: tables over ROOT_MAX_ROWS are the same
+    seeded sample that was the root of their synthetic family (benchmark/generate.py)."""
+    ref = root_ref(table, GenConfig(seed=seed))
+    return materialize_root(ref, lambda _id: normalize_frame(pd.read_parquet(path)))
+
+
+def _sketch_base(
+    job: tuple[BaseTable, str],
+) -> tuple[str, TableSketch, tuple[int, int], float]:
+    """Worker: read one cached base table (its root sample if large) and sketch it."""
+    table, path = job
+    settings = load_settings()
+    df = base_frame(table, Path(path), settings.seed)
+    with pc.reuse_value_hashing():  # memoizes value hashes only; same sketch
+        sk, secs = sketch_frame(df, settings)
+    return table.id, sk, (int(df.shape[0]), int(df.shape[1])), secs
 
 
 def fetch_sketch_delete(
@@ -168,6 +184,7 @@ def base_info(t: BaseTable, family: str | None, split: str | None) -> TableInfo:
         sha256=t.sha256,
         family=family,
         base_split=split,
+        source_rows=t.n_rows,
     )
 
 
@@ -260,8 +277,13 @@ def run(
             for tid, t in registry.items()
             if not has_parquet_footer(cache_path(t, settings.data_cache_dir))
         }
+        # A large base sketched whole by an earlier version of this script is redone.
+        for tid, t in registry.items():
+            if tid in have and t.n_rows > ROOT_MAX_ROWS and not store.meta(tid).get("root_sampled"):
+                store.delete(tid)
+                have.discard(tid)
         jobs = [
-            (tid, str(cache_path(t, settings.data_cache_dir)))
+            (t, str(cache_path(t, settings.data_cache_dir)))
             for tid, t in sorted(registry.items())
             if tid not in have and tid not in broken
         ]
