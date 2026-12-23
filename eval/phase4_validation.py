@@ -15,11 +15,13 @@ Writes `results/phase4_validation.json` (aggregates only, no names or values):
   (loop 9 note);
 - direction (PARENT_OF pairs): the chosen threshold, accuracy on decided pairs and
   abstain rate, also for shuffle-only exact copies, which are undecidable by design
-  (loop 10 note). The threshold is picked on the same out-of-fold chances, so this
-  accuracy is slightly optimistic (D-044);
+  (loop 10 note), and how well direction confidence matches being right. The
+  threshold is picked on the same out-of-fold chances, so this accuracy is slightly
+  optimistic (D-044);
 - false friends predicted related;
 - the D-038 targets, met or not;
-- trivial baselines on the same folds;
+- trivial baselines on the same folds, plus "always related" for scale: most pairs
+  are related, so F1 alone flatters every method;
 - feature-group ablations: the group's columns set to missing, full CV rerun.
 
 The summary is also logged to offline W&B (`eval/tracking.py`), unless `--no-wandb`.
@@ -106,6 +108,27 @@ def fold_spread(
 
 def direction_metrics(decisions: Sequence[str]) -> dict[str, Any]:
     return tb.direction_summary(decisions)
+
+
+def direction_confidence(p_a: np.ndarray) -> dict[str, Any]:
+    """Calibration of direction confidence, ``max(p, 1 - p)``, against being right.
+
+    In the benchmark table ``a`` is always the parent, so a pair is right when
+    ``p > 0.5``. Pairs at exactly 0.5 (no direction at all) are left out.
+    """
+    keep = p_a != 0.5
+    if not keep.any():
+        return {"n": 0, "ece": None, "brier": None, "reliability": []}
+    conf = np.maximum(p_a[keep], 1 - p_a[keep])
+    right = p_a[keep] > 0.5
+    return {
+        "n": int(keep.sum()),
+        "mean_confidence": _r(float(conf.mean())),
+        "share_right": _r(float(right.mean())),
+        "ece": _r(cal.expected_calibration_error(conf, right)),
+        "brier": _r(cal.brier_score(conf, right)),
+        "reliability": reliability(conf, right),
+    }
 
 
 def reliability(p: np.ndarray, y: np.ndarray) -> list[dict[str, Any]]:
@@ -195,9 +218,7 @@ def evaluate_oof(
         "excluding_shuffle_only_copies": direction_metrics(
             [d for d, s in zip(dec, shuf, strict=True) if not s]
         ),
-        "calibrated_ece_on_parent_pairs": _r(
-            cal.expected_calibration_error(oof.cal_direction[par], np.ones(int(par.sum())))
-        ),
+        "confidence_calibration": direction_confidence(oof.cal_direction[par]),
     }
     ff = np.array([k == "false_friend" for k in fs.kind])
     out["false_friends"] = {
@@ -244,6 +265,13 @@ def baselines(fs: f4.FeatureSet, fold: np.ndarray) -> dict[str, Any]:
             "f1": _r(f1),
             "auc": _r(roc_auc_score(y, s)),
         }
+    share = float(y.mean())
+    out["always_related"] = {
+        "precision": _r(share),
+        "recall": 1.0,
+        "f1": _r(2 * share / (1 + share)),
+        "auc": 0.5,
+    }
     par = edge == "PARENT_OF"
     out["direction_bigger_is_parent"] = tb.direction_summary(tb.bigger_is_parent(fs.x[par]))
     return out

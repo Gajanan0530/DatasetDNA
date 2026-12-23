@@ -72,3 +72,11 @@ def test_shuffle_only_copies() -> None:
         pair("p3", [("sample_rows", {"frac": 0.5})], ["ROW_SUBSET"]),
     ]
     assert pv.shuffle_only_copies(pairs).tolist() == [True, False, False]
+
+
+def test_direction_confidence_by_hand() -> None:
+    d = pv.direction_confidence(np.array([0.9, 0.2, 0.5, 0.7]))
+    # 0.5 is left out; confidences 0.9, 0.8, 0.7; right, wrong, right.
+    assert d["n"] == 3
+    assert d["mean_confidence"] == 0.8 and d["share_right"] == round(2 / 3, 4)
+    assert d["brier"] == round((0.01 + 0.64 + 0.09) / 3, 4)
