@@ -38,6 +38,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Model cards:** `docs/model_cards/relation.md` and `direction.md`.
 - **Weak results logged:** golden C; siblings mostly called PARENT_OF; TARGET_CHANGE recall 0.0122; F1 flattered by the class mix; direction leans on shape.
 - **Tests:** full suite 1,207 passed, 1 failed (golden C, expected); ruff, format check and mypy clean.
+- **Windows run by the owner (2026-12-23):** 1,201 passed, 7 skipped (Phase 4 golden, no bundle on that machine), in 11 min 27 s. The first attempt hung in `test_tracking.py`: on Windows, W&B reaches its local helper over `localhost`, which the test's network guard blocked. Fixed in 0b15794 (loopback allowed, everything else still blocked).
 - **Exit gate:** validation metrics reported and models frozen. **Human checkpoint pending:** the owner reviews the validation numbers. The test split was not touched.
 
 **Module loop 12: `models/train.py` (OWNER)**
