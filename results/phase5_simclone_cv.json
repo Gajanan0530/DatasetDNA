@@ -1,0 +1,63 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T09:36:13+00:00",
+    "git_dirty": false,
+    "git_sha": "819c94492e54465f4bdb5a628dd2035c355a3e41",
+    "seed": 20260101
+  },
+  "result": {
+    "caps": {
+      "chars": 1000,
+      "cols": 60,
+      "k": 10,
+      "rows": 200
+    },
+    "classifier": {
+      "model": "RandomForestClassifier",
+      "n_estimators": 300
+    },
+    "false_friends_predicted_related": 0.6115,
+    "features": [
+      "str_jaccard_row",
+      "str_simhash_row",
+      "str_levenshtein_row",
+      "str_textrank_row",
+      "str_jaccard_col",
+      "str_simhash_col",
+      "str_levenshtein_col",
+      "str_textrank_col",
+      "num_jaccard_row",
+      "num_mean_row",
+      "num_sd_row",
+      "num_jaccard_col",
+      "num_mean_col",
+      "num_sd_col"
+    ],
+    "method": "SimClone reimplementation, D-051 deviations",
+    "n_failed_features": 0,
+    "related": {
+      "auc": 0.9479,
+      "brier": 0.0558,
+      "ece": 0.0307,
+      "f1": 0.959,
+      "f1_over_folds": {
+        "mean": 0.959,
+        "n_folds": 5,
+        "std": 0.0052
+      },
+      "n": 2085,
+      "n_groups": 139,
+      "positives": 1668,
+      "precision": 0.9447,
+      "recall": 0.9736
+    },
+    "seconds_per_pair": {
+      "max": 10.5739,
+      "median": 0.1755
+    },
+    "splits": [
+      "train",
+      "val"
+    ]
+  }
+}
