@@ -17,6 +17,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Fix: 7e69451 (merged in 831e7e8). Both findings closed: text, complex and object arrays raise `ValueError`; `np.int64` is accepted for `n_boot` and `bool` is still refused. Strict tests 48 of 48 pass, also with warnings as errors; ruff check, format check and mypy clean.
 - Review round 2 (2026-12-23): 1 finding, small.
   1. Small risk: a NumPy `n_boot` is stored as given, so `BootstrapCI.n_boot` can be `np.int64`. The contract types the field as `int`, and `json.dumps` refuses `np.int64` ("Object of type int64 is not JSON serializable"), so writing a result file would fail. Suggest storing `int(n_boot)`.
+- Fix: 05f68b1. `n_boot` is stored as `int(n_boot)`; a result built with `np.int64(5)` serializes to JSON. Strict tests 48 of 48 pass, also with warnings as errors; ruff check, format check and mypy clean. Review closed after round 3 (0 findings).
+- Explain check: pending.
 
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
