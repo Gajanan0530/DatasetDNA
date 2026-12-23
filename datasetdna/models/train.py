@@ -352,9 +352,7 @@ def load(path: Path) -> Bundle:
         bundle = pickle.load(f)
 
     if not isinstance(bundle, Bundle):
-        raise ValueError(  # noqa: TRY004 - contract requires ValueError here
-            f"unpickled object is not a Bundle, got {type(bundle)!r}"
-        )
+        raise ValueError(f"unpickled object is not a Bundle, got {type(bundle)!r}")
     if list(bundle.feature_names) != sidecar["feature_names"]:
         raise ValueError("unpickled bundle's feature_names do not match the sidecar")
     return bundle
