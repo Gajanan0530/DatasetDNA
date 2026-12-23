@@ -55,3 +55,23 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-21, Phase 3: one very large base did not finish sketching
 - **Happened:** openml:42705 (400,000 rows by 101 columns) did not finish sketching in time for these results. The corpus saves once per base group, so a run that stops mid-group loses that group's work. Its pairs are skipped and counted in the results (15 recall pairs, 10 detection pairs).
 - **Learned:** save per table, not per group, and speed up the owner's per-value loops (the deferred speed findings for `hash_column_rounded`, `anchor_hashes` and `decimal_histogram`) before indexing the full hub.
+
+## 2026-12-23, Phase 4: the golden false friend C is predicted related
+- **Happened:** on the golden tables, the frozen bundle (`results/phase4_validation.json`, bundle `c8cf8b70…`) gives C against A a calibrated related chance of 0.8733 (`results/phase4_golden.json`, pair `A-C`); B, D and E behave as the spec asks. The evidence text names the reasons: a narrow table with all column names shared, and some estimated row overlap. `tests/golden/test_golden_phase4.py::test_false_friend_and_unrelated_score_low[C]` fails locally. It is left failing on purpose: not skipped, not tuned for. On the benchmark, 0.1223 of false-friend pairs are predicted related (`false_friends.share_predicted_related`), inside the D-038 aim of 0.20.
+- **Learned:** with only 4 columns, same names and the same value domain, the features have little left to separate a false friend from a child. The Phase 3 notes point the same way: value containment cannot reject false friends, and the features hold no distribution-shape or joint-pattern signal. The owner decides at the checkpoint (for example, distribution-shape features in a feature v2).
+
+## 2026-12-23, Phase 4: siblings are mostly called parent-child
+- **Happened:** of 278 sibling pairs, 178 are predicted PARENT_OF, 95 SIBLING and 5 UNRELATED (`edge_type.confusion_rows_truth_cols_predicted`). Relatedness is unaffected, because both count as related.
+- **Learned:** two children of one parent look much like a parent and child to these features. The graph builder (Phase 7) can help: a shared parent explains both links better than a direct one.
+
+## 2026-12-23, Phase 4: TARGET_CHANGE is almost never found
+- **Happened:** recall 0.0122 on 82 positives, AUC 0.7585 (`labels_on_parent_pairs.TARGET_CHANGE`). Other weak labels: RECODE recall 0.6556, NOISE recall 0.6894.
+- **Learned:** a changed target is one recoded or thresholded column, which no feature singles out: the features average over all columns. A per-column "most changed column" feature would be needed. The label is reported, not hidden.
+
+## 2026-12-23, Phase 4: F1 for related pairs flatters every method
+- **Happened:** 0.80 of train+val pairs are related, so always answering "related" already scores F1 0.8889, and the column-name baseline 0.9563 (`baselines`). The model's F1 is 0.9922. AUC separates them better: model 0.997, value overlap 0.8812, names 0.7782, shape 0.7017.
+- **Learned:** report AUC and the false-friend rate next to F1, and keep the class mix in mind when reading any related-vs-unrelated number.
+
+## 2026-12-23, Phase 4: direction relies on shape features; value features are redundant
+- **Happened:** in the ablations, removing the shape group drops direction accuracy from 0.886 to 0.7973; removing the value group changes related AUC from 0.997 to 0.9966 and leaves direction at 0.886 (`ablations`). The "bigger table is the parent" baseline reaches 0.7818 accuracy with 0.3108 abstain.
+- **Learned:** much of the direction signal is size: children are usually smaller. Tables where the child is as large as the parent (shuffles, noise, recodes) lean on the other groups. The value group's signal is mostly repeated in the alignment group.

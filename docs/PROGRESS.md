@@ -6,6 +6,40 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Assistant work (2026-12-23)**
+- **Feature harness** `eval/phase4_features.py`: the owner's 51 features for all 2,085 train+val pairs, from the Phase 3 store. It aligns each pair both ways, computes `pair_features`, keeps a resumable cache in gitignored `data/cache/`, and checks the feature-list hash. Summary: `results/phase4_features.json`.
+  - 139 groups;
+  - the rows group is missing for 0.6451 of values (no comparable rows; loop 8 v1.1);
+  - median 0.0188 s per pair, p95 10.2969 s.
+  - Grouping is by the base of table A (D-045).
+- **Baselines** `eval/baselines/trivial.py` (D-047): column-name match, shape match, value overlap and "bigger table is the parent". Each cut-off is tuned on the training folds only.
+- **Validation** `eval/phase4_validation.py`: `results/phase4_validation.json`, written from a clean tree (SHA c6ce2a5) and rerun with identical numbers.
+  - **All six D-038 aims are met:**
+    - related F1 0.9922, AUC 0.997, ECE 0.0061;
+    - direction accuracy 0.886 with abstain 0.1986 (threshold 0.63);
+    - false friends predicted related 0.1223.
+  - **Also reported:**
+    - per-label scores;
+    - edge-type confusion;
+    - direction confidence calibration (ECE 0.023);
+    - shuffle-only exact copies (55, all abstain);
+    - fold spreads;
+    - five feature-group ablations;
+    - the baselines, plus "always related" for scale.
+  - The frozen bundle sits in gitignored `data/cache/models/`; its SHA-256 is recorded in the result file.
+- **Offline W&B** `eval/tracking.py` (D-047). The validation run logs its summary to `data/cache/wandb/`. A test blocks every non-local socket.
+- **Evidence text** `datasetdna/models/evidence.py` (D-046): TreeSHAP from XGBoost, both orders combined, the top reasons in plain words with aggregate values only. A privacy test scans evidence built from the golden tables for row tuples and cell strings.
+- **Golden test** `tests/golden/test_golden_phase4.py`, plus `results/phase4_golden.json`:
+  - A→B and A→D: PARENT_OF with A as parent;
+  - E: low (0.004 related);
+  - swapping the order flips only the direction;
+  - no cell values in the evidence.
+  - **C (false friend) fails:** related 0.8733. It is left failing and logged in `docs/NEGATIVE_RESULTS.md`. The test skips on CI, where there is no bundle.
+- **Model cards:** `docs/model_cards/relation.md` and `direction.md`.
+- **Weak results logged:** golden C; siblings mostly called PARENT_OF; TARGET_CHANGE recall 0.0122; F1 flattered by the class mix; direction leans on shape.
+- **Tests:** full suite 1,207 passed, 1 failed (golden C, expected); ruff, format check and mypy clean.
+- **Exit gate:** validation metrics reported and models frozen. **Human checkpoint pending:** the owner reviews the validation numbers. The test split was not touched.
+
 **Module loop 12: `models/train.py` (OWNER)**
 - Brief: `docs/briefs/train.md`. The owner chose cross-fitted calibration, the highest threshold within the abstain budget, and a pickle plus JSON sidecar (D-044).
 - Contract v1.0: `docs/contracts/train.md`. Tests: `tests/unit/test_train.py` and `tests/property/test_train_props.py` (28 test cases), on synthetic rows with 12 groups.
