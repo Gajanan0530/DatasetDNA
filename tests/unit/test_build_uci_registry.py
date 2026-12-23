@@ -49,3 +49,12 @@ def test_real_family_uci_members_are_all_blocked() -> None:
         if m.startswith("uci:"):
             uid = int(m.split(":")[1])
             assert bu.overlap_reason(uid, "x", "", set(), set(), members)
+
+
+def test_containment_and_manual_overlaps() -> None:
+    keys, ids = bu.openml_side_keys([], ["steel-plates-fault", "Diabetes130US", "segment"])
+    assert bu.overlap_reason(198, "Steel Plates Faults", "", keys, ids, set())
+    assert bu.overlap_reason(296, "Diabetes 130-US Hospitals", "", keys, ids, set())
+    assert bu.overlap_reason(81, "Pen-Based Recognition", "", keys, ids, set())
+    # short names ("segment") are not matched by containment
+    assert bu.overlap_reason(229, "Skin Segmentation", "", keys, ids, set()) is None

@@ -46,6 +46,14 @@ UCI_REGISTRY_PATH = Path(__file__).with_name("uci_tables.yaml")
 LIST_URL = f"{uci.API}/datasets/list?filter=python"
 _UCI_OLD = re.compile(r"ics\.uci\.edu/ml/datasets/([^?#]+)", re.I)
 _UCI_NEW = re.compile(r"ics\.uci\.edu/dataset/(\d+)", re.I)
+MIN_CONTAIN = 8  # a name this long inside another counts as a match ("steelplatesfault")
+
+# Same data as an OpenML base, found by hand on 2026-12-23; the name rules miss them.
+MANUAL_OVERLAPS: dict[int, str] = {
+    81: "Pen-Based Recognition of Handwritten Digits is pendigits (openml:32)",
+    147: "Statlog (Image Segmentation) is segment (openml:40984)",
+    172: "Ozone Level Detection is ozone-level-8hr (openml:1487)",
+}
 
 
 def norm(text: str) -> str:
@@ -73,11 +81,17 @@ def overlap_reason(
     """Why this UCI dataset may not train the cross-hub model, or None if it may."""
     if f"uci:{uci_id}" in members:
         return "a real-family member"
+    if uci_id in MANUAL_OVERLAPS:
+        return MANUAL_OVERLAPS[uci_id]
     if uci_id in ids:
         return "an OpenML table links its UCI page"
     for k in (norm(name), norm(page_slug)):
         if k and k in keys:
             return f"matches an OpenML source page or name ({k})"
+    u = norm(name)
+    for k in sorted(keys):
+        if min(len(k), len(u)) >= MIN_CONTAIN and (k in u or u in k):
+            return f"name contains or is inside an OpenML name ({k}); excluded to be safe"
     return None
 
 
