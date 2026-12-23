@@ -21,7 +21,7 @@ budgets = st.integers(0, 20).map(lambda k: k / 20)
 
 
 def _abstain(p: np.ndarray, t: float) -> float:
-    return sum(d == "UNDETERMINED" for d in dm.decide(p, t)) / len(p)
+    return float(sum(d == "UNDETERMINED" for d in dm.decide(p, t)) / len(p))
 
 
 @settings(max_examples=150, deadline=None)

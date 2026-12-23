@@ -35,7 +35,7 @@ def data() -> tuple[np.ndarray, list[str], list[frozenset[str]], list[str]]:
 
 
 @pytest.fixture(scope="module")
-def trained(data: Any) -> tuple[Any, Any]:
+def trained(data: Any) -> Any:
     x, edge, labels, groups = data
     return tr.train_final(x, edge, labels, groups, code_sha="abc123", seed=SEED)
 
