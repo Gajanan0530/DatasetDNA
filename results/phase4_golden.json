@@ -1,0 +1,58 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T06:47:10+00:00",
+    "git_dirty": false,
+    "git_sha": "0a3e14b1d9b5d0ad824bc0ed026682dcedc24d53",
+    "seed": 20260101
+  },
+  "result": {
+    "bundle_sha256": "c8cf8b702927ad64123c90dfbdc614b9f917f193607d7665c2bec38fd71e5a02",
+    "pairs": {
+      "A-B": {
+        "direction": "A_IS_PARENT",
+        "p_a_is_parent": 0.9517,
+        "p_edge": {
+          "PARENT_OF": 0.6385,
+          "SIBLING": 0.3611,
+          "UNRELATED": 0.0004
+        },
+        "p_related": 0.9998,
+        "spec_expects": "PARENT_OF, A is parent"
+      },
+      "A-C": {
+        "direction": "UNDETERMINED",
+        "p_a_is_parent": 0.6168,
+        "p_edge": {
+          "PARENT_OF": 0.6394,
+          "SIBLING": 0.2319,
+          "UNRELATED": 0.1287
+        },
+        "p_related": 0.8733,
+        "spec_expects": "low (false friend)"
+      },
+      "A-D": {
+        "direction": "A_IS_PARENT",
+        "p_a_is_parent": 0.9961,
+        "p_edge": {
+          "PARENT_OF": 0.9438,
+          "SIBLING": 0.056,
+          "UNRELATED": 0.0002
+        },
+        "p_related": 0.9998,
+        "spec_expects": "PARENT_OF, A is parent"
+      },
+      "A-E": {
+        "direction": "A_IS_PARENT",
+        "p_a_is_parent": 0.7456,
+        "p_edge": {
+          "PARENT_OF": 0.0011,
+          "SIBLING": 0.0048,
+          "UNRELATED": 0.9941
+        },
+        "p_related": 0.004,
+        "spec_expects": "low (unrelated)"
+      }
+    },
+    "threshold": 0.63
+  }
+}
