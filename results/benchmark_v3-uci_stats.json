@@ -1,0 +1,101 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T15:35:59+00:00",
+    "git_dirty": false,
+    "git_sha": "ed64035f975decd4c29762316ce90dba9574317c",
+    "seed": 20260101
+  },
+  "result": {
+    "base_tables_by_split": {
+      "test": 19,
+      "train": 91,
+      "val": 20
+    },
+    "by_edge": {
+      "PARENT_OF": 1300,
+      "SIBLING": 260,
+      "UNRELATED": 390
+    },
+    "by_label": {
+      "COLUMN_SUBSET": 318,
+      "EXACT_COPY": 80,
+      "MERGE": 130,
+      "NOISE": 135,
+      "NUMERIC_TRANSFORM": 491,
+      "RECODE": 198,
+      "ROW_SUBSET": 467,
+      "TARGET_CHANGE": 65
+    },
+    "by_split": {
+      "test": 285,
+      "train": 1365,
+      "val": 300
+    },
+    "by_split_kind": {
+      "test": {
+        "false_friend": 19,
+        "grandparent": 19,
+        "merge": 19,
+        "parent_child": 152,
+        "sibling": 38,
+        "unrelated": 38
+      },
+      "train": {
+        "false_friend": 91,
+        "grandparent": 91,
+        "merge": 91,
+        "parent_child": 728,
+        "sibling": 182,
+        "unrelated": 182
+      },
+      "val": {
+        "false_friend": 20,
+        "grandparent": 20,
+        "merge": 20,
+        "parent_child": 160,
+        "sibling": 40,
+        "unrelated": 40
+      }
+    },
+    "chain_length": {
+      "0": 130,
+      "1": 497,
+      "2": 354,
+      "3": 239,
+      "4": 50,
+      "5": 30
+    },
+    "chain_sampling_failures": 0,
+    "families_by_split": {
+      "test": 19,
+      "train": 91,
+      "val": 20
+    },
+    "manifest_sha256": {
+      "test": "8af245ae9e548a9b6192559127a0c22ab743765d82b7eeb66739a8b741636751",
+      "train": "cbf9f16425848f461dccf57af96228007bd6a3e6625089a1617d93847f73dd49",
+      "val": "d47e57f285f47777a7c1dff59566370ea69220ff4e6f9b2b2976af84804c69d8"
+    },
+    "materialization": {
+      "cols": {
+        "max": 452,
+        "median": 16.0,
+        "min": 2
+      },
+      "failed_pairs": [],
+      "n_distinct_tables": 2112,
+      "n_failed_pairs": 0,
+      "rows": {
+        "max": 20000,
+        "median": 961.0,
+        "min": 30
+      }
+    },
+    "n_bases_in_registry": 130,
+    "n_bases_missing_from_cache": 0,
+    "n_bases_used": 130,
+    "n_pairs": 1950,
+    "skipped_bases": {},
+    "table_digests_sha256": "32b9fd7372501f28577ff4e7ce40af869c36ddcc929d6492b2dab3bf28b8a6f5"
+  }
+}
