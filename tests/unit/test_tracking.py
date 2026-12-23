@@ -13,6 +13,8 @@ import pytest
 
 from eval import tracking
 
+LOOPBACK = {"127.0.0.1", "::1", "localhost"}
+
 
 def test_flatten_keeps_scalars_only() -> None:
     d = {"a": 1, "b": {"c": 0.5, "d": None, "e": [1, 2]}, "f": "x", "g": True}
@@ -61,8 +63,12 @@ def test_real_wandb_writes_locally_without_network(
     real_connect = socket.socket.connect
 
     def no_network(self: socket.socket, address: Any) -> Any:
-        # W&B talks to its own local helper over a Unix socket; anything else is network.
-        if self.family != socket.AF_UNIX:
+        # W&B talks to its own local helper: over a Unix socket on Linux and macOS, over
+        # TCP to localhost on Windows. Anything else is network.
+        local = self.family == getattr(socket, "AF_UNIX", None) or (
+            isinstance(address, tuple) and str(address[0]) in LOOPBACK
+        )
+        if not local:
             raise AssertionError(f"network access attempted: {address!r}")
         return real_connect(self, address)
 
