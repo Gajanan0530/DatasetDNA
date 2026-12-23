@@ -94,6 +94,11 @@ class HttpClient:
         with self._open(url) as resp:
             return json.loads(resp.read().decode("utf-8"))
 
+    def get_text(self, url: str) -> str:
+        with self._open(url) as resp:
+            body: bytes = resp.read()
+        return body.decode("utf-8", errors="replace")
+
     def head_size(self, url: str) -> int | None:
         with self._open(url, method="HEAD") as resp:
             value = resp.getheader("Content-Length")

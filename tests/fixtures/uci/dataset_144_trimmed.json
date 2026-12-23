@@ -1,0 +1,17 @@
+{
+ "status": 200,
+ "statusText": "OK",
+ "data": {
+  "uci_id": 144,
+  "name": "Statlog (German Credit Data)",
+  "repository_url": "https://archive.ics.uci.edu/dataset/144/statlog+german+credit+data",
+  "data_url": "https://archive.ics.uci.edu/static/public/144/data.csv",
+  "num_instances": 1000,
+  "num_features": 20,
+  "target_col": [
+   "class"
+  ],
+  "has_missing_values": "no",
+  "dataset_doi": "10.24432/C5NC77"
+ }
+}
