@@ -137,12 +137,15 @@ def base_frame(table: BaseTable, path: Path, seed: int) -> pd.DataFrame:
 
 
 def _sketch_base(
-    job: tuple[BaseTable, str],
+    job: tuple[BaseTable, str, bool],
 ) -> tuple[str, TableSketch, tuple[int, int], float]:
-    """Worker: read one cached base table (its root sample if large) and sketch it."""
-    table, path = job
+    """Worker: read one cached base table (its root sample if large, unless ``whole``)."""
+    table, path, whole = job
     settings = load_settings()
-    df = base_frame(table, Path(path), settings.seed)
+    if whole:
+        df = normalize_frame(pd.read_parquet(path))
+    else:
+        df = base_frame(table, Path(path), settings.seed)
     with pc.reuse_value_hashing():  # memoizes value hashes only; same sketch
         sk, secs = sketch_frame(df, settings)
     return table.id, sk, (int(df.shape[0]), int(df.shape[1])), secs
@@ -277,13 +280,16 @@ def run(
             for tid, t in registry.items()
             if not has_parquet_footer(cache_path(t, settings.data_cache_dir))
         }
-        # A large base sketched whole by an earlier version of this script is redone.
+        # Family members are sketched whole; other bases over ROOT_MAX_ROWS as their root.
+        # An entry made the other way by an earlier version of this script is redone.
         for tid, t in registry.items():
-            if tid in have and t.n_rows > ROOT_MAX_ROWS and not store.meta(tid).get("root_sampled"):
-                store.delete(tid)
-                have.discard(tid)
+            if tid in have and t.n_rows > ROOT_MAX_ROWS:
+                sampled = bool(store.meta(tid).get("root_sampled"))
+                if sampled == (tid in family_of):
+                    store.delete(tid)
+                    have.discard(tid)
         jobs = [
-            (t, str(cache_path(t, settings.data_cache_dir)))
+            (t, str(cache_path(t, settings.data_cache_dir)), tid in family_of)
             for tid, t in sorted(registry.items())
             if tid not in have and tid not in broken
         ]
