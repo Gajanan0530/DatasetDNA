@@ -10,7 +10,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/direction.md`. The owner chose to train and average both ways, to train on all PARENT_OF pairs, and to pass the abstain threshold to `decide` (D-042).
 - Contract v1.0: `docs/contracts/direction.md`. Tests: `tests/unit/test_direction.py` and `tests/property/test_direction_props.py` (32 test cases), on the synthetic rows from `tests/relation_helpers.py`.
 - The tests were checked against a throwaway implementation, then deleted (D-026): 16 of 18 planted bugs caught. The two left behave the same from outside: averaging written as `(q(f) + 1 − q(swap)) / 2` (equal up to rounding; the contract's form guarantees exactly 0.5 for identical tables), and a missing length check (XGBoost raises the same `ValueError`).
-- Status: waiting for the owner's implementation.
+- Implementation: written by owner (76a4fb0). Strict owner tests 32 of 32 pass; full strict suite 1,088 passed; ruff check, format check and mypy clean; CI green.
+- Review round 1 (2026-12-22): 1 finding, documentation only. The formula follows the contract's exact form, it reuses loop 9's `XGB_PARAMS` and `swap_features`, it trains on the swapped copies with opposite targets, and the `decide` tie rule is right.
+  1. Docs: the module docstring, point 3, says the threshold lives in a standalone `decide` function "not in this module", but `decide` is in this module. What is meant is that the threshold *value* isn't stored here. Point 1 says the swap gives "exactly" `1 − p`; the contract promises it only up to rounding (1e-12). It was exact on every row tried at review, but rounding can differ in general.
+- Status: waiting for the owner's docstring fix.
 
 **Module loop 9: `models/relation.py` (OWNER)**
 - Brief: `docs/briefs/relation.md`. The owner chose one edge-type model plus label models on parent pairs, both orders averaged, and no class weights (D-041). New dependencies: `scikit-learn` and the CPU-only XGBoost build.
