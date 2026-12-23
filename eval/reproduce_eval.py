@@ -53,6 +53,37 @@ def differences(out: Path, committed: Path = RESULTS) -> list[str]:
     return bad
 
 
+def missing_caches() -> list[str]:
+    """The local caches the data steps need, if any are absent."""
+    from eval import phase4_features as f4
+    from eval import phase5_test_run as tr5
+
+    need = {
+        "train+val feature rows": f4.cache_dir() / "rows.jsonl",
+        "SimClone feature rows": REPO_ROOT / "data" / "cache" / "experiments" / "simclone",
+        "frozen bundle": tr5.bundle_path(),
+        "test-run predictions": tr5.predictions_path(),
+    }
+    return [name for name, path in need.items() if not path.exists()]
+
+
+def run_figures_only(out: Path) -> list[str]:
+    """Without data: redraw the figures from the committed JSON and compare them."""
+    env = {**os.environ, "DATASETDNA_RESULTS_DIR": str(out)}
+    for name in (*WRITTEN, *COPIED):
+        shutil.copy2(RESULTS / f"{name}.json", out / f"{name}.json")
+    print("==> eval.phase5_figures", flush=True)
+    subprocess.run(
+        [sys.executable, "-m", "eval.phase5_figures"], check=True, env=env, cwd=REPO_ROOT
+    )
+    bad = []
+    for fig in sorted((RESULTS / "figures").glob("*.png")):
+        new = out / "figures" / fig.name
+        if not new.exists() or new.read_bytes() != fig.read_bytes():
+            bad.append(f"figures/{fig.name}")
+    return bad
+
+
 def run_steps(out: Path) -> None:
     env = {**os.environ, "DATASETDNA_RESULTS_DIR": str(out)}
     for name in COPIED:
@@ -68,6 +99,16 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0] if __doc__ else None)
     parser.add_argument("--keep", type=Path, default=None, help="keep the outputs here")
     args = parser.parse_args(argv)
+    absent = missing_caches()
+    if absent:
+        print("local caches missing: " + ", ".join(absent))
+        print("checking only what needs no data: the figures, from the committed JSON")
+        with tempfile.TemporaryDirectory() as tmp:
+            bad = run_figures_only(args.keep or Path(tmp))
+        if bad:
+            raise SystemExit("not reproduced: " + ", ".join(bad))
+        print("reproduced: every figure (results not rechecked: they need the caches)")
+        return
     gallery_before = GALLERY.read_bytes()
     with tempfile.TemporaryDirectory() as tmp:
         out = args.keep or Path(tmp)

@@ -7,7 +7,8 @@ cache or model is needed, so the figures reproduce from a fresh clone.
 
 Style: static images on a white surface. Two series at most per chart, in the first
 two slots of the validated default palette (blue, orange), always with a legend.
-Sequential values use one blue ramp. One axis per panel; text in text greys.
+Sequential values use one blue ramp. One axis per panel; text in text greys. The font
+is DejaVu Sans, which ships with matplotlib, so the PNGs are the same on every OS.
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ DPI = 200
 
 plt.rcParams.update(
     {
+        "font.family": "DejaVu Sans",  # ships with matplotlib: same bytes on every OS
         "font.size": 9,
         "axes.edgecolor": MUTED,
         "axes.labelcolor": TEXT,
