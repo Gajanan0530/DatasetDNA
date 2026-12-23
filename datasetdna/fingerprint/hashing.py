@@ -1,6 +1,6 @@
 """Salted, one-way hashing of canonical values.
 
-Contract: docs/contracts/hashing-contract.md (v1.1).
+Contract: docs/contracts/hashing.md (v1.2).
 
 Design choices:
 1. Every value is written as exact bytes first (``encode_value``), with a
@@ -53,7 +53,7 @@ def hash_bytes(data: bytes, salt: str) -> int:
     return value or 1
 
 
-def number_text(value: int | float) -> str:  # noqa: PYI041
+def number_text(value: int | float) -> str:
     """The one canonical text form of a number.
 
     ``int`` and ``float`` are kept distinct on purpose, unlike the usual
