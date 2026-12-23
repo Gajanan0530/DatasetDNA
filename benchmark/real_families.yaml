@@ -1,0 +1,245 @@
+# Real dataset families for the Phase 6 validation (spec: <evaluation>, Phase 6). Metadata only.
+#
+# This is the ground truth of the real-family test, so every entry carries its evidence.
+# Drafted by the assistant from public metadata on 2026-12-23. To be reviewed by the owner.
+#
+# Rules (D-056):
+# - A family is a set of tables that come from one documented source. Every pair inside a
+#   family counts as related. Pairs across families are presumed unrelated, and the top
+#   predicted ones go to the owner's hand check.
+# - Evidence codes:
+#     issue167    listed together in https://github.com/EpistasisLab/pmlb/issues/167
+#     same_name   the same OpenML dataset name, a later version
+#     source_link an OpenML description or original_data_url names the other table
+#                 (an OpenML id, or the UCI page of that dataset)
+#     pmlb_upload an OpenML upload whose description says "<name>-pmlb"
+#     local       found by this project (D-019); weaker than a published source
+# - A direction is scored only for a `derivations` entry, and only where the quoted text
+#   says which table was made from which. `label` is one of the model's labels when the
+#   text names the change, else null (only the direction is scored).
+# - Member ids: openml:<data id> or uci:<UCI dataset id>.
+version: 1
+families:
+  - id: credit_g
+    evidence: [issue167, same_name, source_link]
+    members: [openml:31, openml:44096, openml:45058, openml:46378, openml:46918, uci:144]
+    derivations:
+      - parent: openml:31
+        child: openml:46378
+        label: null
+        source: "OpenML 46378 description: 'Dataset 31 with target column class'"
+
+  - id: diabetes_pima
+    evidence: [issue167, same_name]
+    # 43063 shares the name and shape (768 x 9) but its description links the UCI
+    # "Diabetes" page, a different dataset. Kept as same_name; flagged for review.
+    members: [openml:37, openml:42608, openml:43063, openml:43582, openml:46921]
+    derivations: []
+
+  - id: colic
+    evidence: [issue167, same_name, source_link]
+    members: [openml:25, openml:27, uci:47]
+    derivations: []
+
+  - id: heart_cleveland
+    evidence: [issue167, same_name, source_link, pmlb_upload]
+    # issue 167: heart_statlog "is a subset of cleve". The direction is not stated
+    # firmly, so it is not scored.
+    members: [openml:49, openml:194, openml:786, openml:982, openml:40710, openml:40711,
+              openml:53, uci:45, uci:145]
+    derivations:
+      - parent: openml:194
+        child: openml:786
+        label: TARGET_CHANGE
+        source: "OpenML 786 (cleveland v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:49
+        child: openml:982
+        label: TARGET_CHANGE
+        source: "OpenML 982 (heart-c v2) description: 'Binarized version of the original data set (see version 1)'"
+
+  - id: heart_hungarian
+    evidence: [issue167, same_name, source_link]
+    members: [openml:51, openml:231, openml:858, openml:963, openml:1565]
+    derivations:
+      - parent: openml:231
+        child: openml:858
+        label: TARGET_CHANGE
+        source: "OpenML 858 (hungarian v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:51
+        child: openml:963
+        label: TARGET_CHANGE
+        source: "OpenML 963 (heart-h v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:51
+        child: openml:1565
+        label: null
+        source: "OpenML 1565 (heart-h v3) description: 'Source: [original](http://www.openml.org/d/51)'"
+
+  - id: vote
+    evidence: [issue167, source_link]
+    members: [openml:56, uci:105]
+    derivations: []
+
+  - id: cmc
+    evidence: [issue167, same_name, source_link]
+    members: [openml:23, openml:983, openml:45052, openml:45053, openml:45054, openml:45055,
+              openml:45056, uci:30]
+    derivations:
+      - parent: openml:23
+        child: openml:983
+        label: TARGET_CHANGE
+        source: "OpenML 983 (cmc v2) description: 'Binarized version of the original data set (see version 1)'"
+
+  - id: wdbc
+    evidence: [issue167, source_link]
+    members: [openml:1510, uci:17]
+    derivations: []
+
+  - id: breast_w
+    evidence: [issue167, source_link]
+    members: [openml:15, uci:15]
+    derivations: []
+
+  - id: credit_approval
+    evidence: [issue167, same_name, source_link]
+    # issue 167 groups australian with crx / credit_a (Statlog Australian is a recoded crx).
+    members: [openml:29, openml:40981, openml:45063, openml:46377, uci:27, uci:143]
+    derivations:
+      - parent: openml:29
+        child: openml:46377
+        label: null
+        source: "OpenML 46377 description: 'Dataset 29 with target column class'"
+
+  - id: car
+    evidence: [issue167, same_name, source_link, pmlb_upload]
+    members: [openml:40975, openml:991, openml:40664, uci:19]
+    derivations: []
+
+  - id: kr_vs_kp
+    evidence: [issue167, source_link]
+    members: [openml:3, uci:22]
+    derivations: []
+
+  - id: satimage
+    evidence: [issue167, same_name, source_link]
+    members: [openml:182, openml:294, openml:42858, uci:146]
+    derivations:
+      - parent: uci:146
+        child: openml:42858
+        label: TARGET_CHANGE
+        source: "OpenML 42858 description: 'Partial label ranking version of the Statlog Landsat satellite classification dataset'; original_data_url is UCI dataset 146"
+
+  - id: glass
+    evidence: [issue167, same_name, source_link]
+    members: [openml:41, openml:1005, openml:952, openml:996, openml:42847, openml:42848, uci:42]
+    derivations:
+      - parent: openml:41
+        child: openml:1005
+        label: TARGET_CHANGE
+        source: "OpenML 1005 (glass v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:952
+        child: openml:996
+        label: TARGET_CHANGE
+        source: "OpenML 996 (prnn_fglass v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: uci:42
+        child: openml:42847
+        label: TARGET_CHANGE
+        source: "OpenML 42847 description: 'Label ranking version of the glass identification classification dataset'; original_data_url is UCI dataset 42"
+      - parent: uci:42
+        child: openml:42848
+        label: TARGET_CHANGE
+        source: "OpenML 42848 description: 'Partial label ranking version of the glass identification classification dataset'; original_data_url is UCI dataset 42"
+
+  - id: auto_price
+    evidence: [issue167, same_name]
+    members: [openml:195, openml:207, openml:745, openml:756, uci:10]
+    derivations:
+      - parent: openml:195
+        child: openml:745
+        label: TARGET_CHANGE
+        source: "OpenML 745 (auto_price v2) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:207
+        child: openml:756
+        label: TARGET_CHANGE
+        source: "OpenML 756 (autoPrice v2) description: 'Binarized version of the original data set (see version 1)'"
+
+  - id: solar_flare
+    evidence: [issue167, same_name, source_link, pmlb_upload]
+    # UCI ships two files (323 and 1066 rows); its CSV stacks them. Which came first is
+    # not stated, so no direction.
+    members: [openml:40686, openml:40687, openml:40702, openml:46174, uci:89]
+    derivations: []
+
+  - id: cpu_activity
+    evidence: [issue167, same_name, source_link]
+    # issue 167 groups cpu_act with cpu_small (the same machine logs, fewer columns).
+    members: [openml:197, openml:573, openml:761, openml:43981, openml:43982, openml:43990,
+              openml:44007, openml:44132, openml:45029, openml:227, openml:562, openml:735]
+    derivations:
+      - parent: openml:197
+        child: openml:761
+        label: TARGET_CHANGE
+        source: "OpenML 761 (cpu_act v3) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:227
+        child: openml:735
+        label: TARGET_CHANGE
+        source: "OpenML 735 (cpu_small v3) description: 'Binarized version of the original data set (see version 1)'"
+      - parent: openml:197
+        child: openml:45029
+        label: null
+        source: "OpenML 45029 description: 'Original link: https://openml.org/d/197'"
+
+  - id: poker
+    evidence: [issue167, same_name, source_link]
+    # OpenML 354 and 1595 have no Parquet file, so they are left out.
+    members: [openml:1567, openml:1569, openml:43955, uci:158]
+    derivations:
+      - parent: openml:1567
+        child: openml:1569
+        label: ROW_SUBSET
+        source: "OpenML 1569 description: 'Source: [original](http://www.openml.org/d/1567)' and '9-class version of poker-hand dataset, it was removed the minority class'"
+
+  - id: wine_quality
+    evidence: [local, source_link]
+    members: [openml:287, openml:40498, openml:44971, openml:44972, uci:186]
+    derivations: []
+
+  - id: mfeat
+    evidence: [same_name, source_link]
+    # Five feature sets of the same 2,000 digit images (UCI "Multiple Features").
+    members: [openml:12, openml:14, openml:16, openml:18, openml:22]
+    derivations: []
+
+  - id: space_ga
+    evidence: [same_name, source_link]
+    members: [openml:507, openml:45402]
+    derivations: []
+
+  - id: socmob
+    evidence: [same_name, source_link]
+    members: [openml:541, openml:44987]
+    derivations: []
+
+  - id: diamonds
+    evidence: [same_name]
+    members: [openml:42225, openml:44979]
+    derivations: []
+
+  - id: brazilian_houses
+    evidence: [same_name, source_link]
+    members: [openml:42688, openml:44990]
+    derivations: []
+
+  - id: abalone
+    evidence: [same_name, source_link]
+    members: [openml:42726, openml:44956, uci:1]
+    derivations: []
+
+# Grouped in the registry (D-019: "when unsure, merge") but left out here, because the only
+# link is a shared source URL and the tables may be different data.
+excluded:
+  - members: [openml:28, openml:32]
+    reason: "optdigits and pendigits: different datasets; OpenML 32's original_data_url points at the optdigits page"
+  - members: [openml:1063, openml:1067]
+    reason: "kc2 and kc1: different NASA projects; both original_data_url values point at the kc2 page"
+  - members: [openml:354, openml:1595]
+    reason: "poker (libSVM copies): no Parquet file on OpenML"

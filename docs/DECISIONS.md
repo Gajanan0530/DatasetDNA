@@ -280,3 +280,11 @@ The owner approved the Phase 6 plan and chose:
 - **leakage: every family is scored, reported in three groups:** a member in the OpenML train or val bases, a member in the test bases, or no member in the registry;
 - **a hand check of the top 30 edges** by the owner, for precision@30.
 
+
+## D-056 Real-family ground truth: evidence rules and leakage groups (Phase 6, assistant; owner to review the list)
+`benchmark/real_families.yaml` holds 25 families, 112 tables (93 OpenML, 19 UCI), with 273 within-family pairs and 19 documented parent-to-child steps. `benchmark/real_families.py` loads it and refuses ambiguous truth: a table in two families, a derivation outside its family, an unknown label or evidence code, an excluded table that is also a member.
+- **Evidence:** every family has at least one published link: PMLB issue 167, the same OpenML name at a later version, a description or `original_data_url` that names the other table, or a "-pmlb" upload. The wine family's link is this project's own finding (D-019) plus UCI's page, and is marked `local`.
+- **What is scored:** every pair inside a family counts as related. A direction (and a label, when the text names the change) is scored only for the 19 derivations, each with the quoted source sentence: mostly "Binarized version of the original data set (see version 1)", which is a TARGET_CHANGE from version 1.
+- **Left out on purpose:** optdigits with pendigits, and kc1 with kc2. The registry merged them only because they share a source URL (D-019, "when unsure, merge"). Here a false family would count as a missed link, so they stay out. Poker 354 and 1595 have no Parquet file.
+- **Leakage groups (D-055):** `train_val` if a member was a train or val base of the frozen model (13 families, 98 pairs), `test` if a member was a test base (3 families, 12 pairs), else `unseen` (9 families, 163 pairs). The headline uses `unseen`. Results are also given per family, because cpu_activity alone has 66 pairs.
+- **Weak spots, flagged for the owner's review:** openml:43063 (same name and shape as Pima, but its description links a different UCI page); heart_statlog in the Cleveland family (issue 167 says "subset", no firm direction).
