@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Module loop 12: `models/train.py` (OWNER)**
+- Brief: `docs/briefs/train.md`. The owner chose cross-fitted calibration, the highest threshold within the abstain budget, and a pickle plus JSON sidecar (D-044).
+- Contract v1.0: `docs/contracts/train.md`. Tests: `tests/unit/test_train.py` and `tests/property/test_train_props.py` (28 test cases), on synthetic rows with 12 groups.
+- The tests were checked against a throwaway implementation, then deleted (D-026): 18 of 20 planted bugs caught. The two left behave the same from outside: a missing "fewer groups than folds" check (GroupKFold raises the same `ValueError`) and a missing sidecar check (reading the file raises the same `FileNotFoundError`). Writing the tests also caught a mistake in one of my own hand-worked threshold examples (a floating-point edge at `1 − 0.8`), fixed before commit.
+- Status: waiting for the owner's implementation.
+
 **Module loop 11: `models/calibrate.py` (OWNER)**
 - Brief: `docs/briefs/calibrate.md`. The owner chose Platt scaling everywhere, ECE with 10 equal-width bins, and a symmetric option for direction (D-043).
 - Contract v1.0: `docs/contracts/calibrate.md`. Tests: `tests/unit/test_calibrate.py` and `tests/property/test_calibrate_props.py` (50 test cases).
