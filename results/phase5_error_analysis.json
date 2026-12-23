@@ -1,0 +1,613 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T12:36:19+00:00",
+    "git_dirty": false,
+    "git_sha": "22346ea7492045823ab3416b44a6373680b36992",
+    "seed": 20260101
+  },
+  "result": {
+    "by_kind": {
+      "false_friend": {
+        "direction_abstained": 0,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": null,
+        "edge_wrong": 2,
+        "edge_wrong_rate": 0.0833,
+        "n": 24,
+        "parent_pairs": 0,
+        "related_wrong": 2,
+        "related_wrong_rate": 0.0833
+      },
+      "grandparent": {
+        "direction_abstained": 0,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": 0.0,
+        "edge_wrong": 5,
+        "edge_wrong_rate": 0.2083,
+        "n": 24,
+        "parent_pairs": 24,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "merge": {
+        "direction_abstained": 2,
+        "direction_wrong": 2,
+        "direction_wrong_rate_on_decided": 0.0909,
+        "edge_wrong": 0,
+        "edge_wrong_rate": 0.0,
+        "n": 24,
+        "parent_pairs": 24,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "parent_child": {
+        "direction_abstained": 44,
+        "direction_wrong": 12,
+        "direction_wrong_rate_on_decided": 0.0811,
+        "edge_wrong": 2,
+        "edge_wrong_rate": 0.0104,
+        "n": 192,
+        "parent_pairs": 192,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "sibling": {
+        "direction_abstained": 0,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": null,
+        "edge_wrong": 29,
+        "edge_wrong_rate": 0.6042,
+        "n": 48,
+        "parent_pairs": 0,
+        "related_wrong": 1,
+        "related_wrong_rate": 0.0208
+      },
+      "unrelated": {
+        "direction_abstained": 0,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": null,
+        "edge_wrong": 0,
+        "edge_wrong_rate": 0.0,
+        "n": 48,
+        "parent_pairs": 0,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      }
+    },
+    "by_smaller_table_size": {
+      "1,000 to 10,000": {
+        "direction_abstained": 16,
+        "direction_wrong": 6,
+        "direction_wrong_rate_on_decided": 0.0759,
+        "edge_wrong": 22,
+        "edge_wrong_rate": 0.1375,
+        "n": 160,
+        "parent_pairs": 95,
+        "related_wrong": 2,
+        "related_wrong_rate": 0.0125
+      },
+      "over 10,000": {
+        "direction_abstained": 28,
+        "direction_wrong": 5,
+        "direction_wrong_rate_on_decided": 0.0526,
+        "edge_wrong": 10,
+        "edge_wrong_rate": 0.0602,
+        "n": 166,
+        "parent_pairs": 123,
+        "related_wrong": 1,
+        "related_wrong_rate": 0.006
+      },
+      "under 1,000 rows": {
+        "direction_abstained": 2,
+        "direction_wrong": 3,
+        "direction_wrong_rate_on_decided": 0.15,
+        "edge_wrong": 6,
+        "edge_wrong_rate": 0.1765,
+        "n": 34,
+        "parent_pairs": 22,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      }
+    },
+    "by_step_to_b": {
+      "add_gaussian_noise": {
+        "direction_abstained": 7,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": 0.0,
+        "edge_wrong": 8,
+        "edge_wrong_rate": 0.1633,
+        "n": 49,
+        "parent_pairs": 36,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "add_id_column": {
+        "direction_abstained": 4,
+        "direction_wrong": 2,
+        "direction_wrong_rate_on_decided": 0.1818,
+        "edge_wrong": 4,
+        "edge_wrong_rate": 0.1667,
+        "n": 24,
+        "parent_pairs": 15,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "bin_numeric": {
+        "direction_abstained": 1,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.0556,
+        "edge_wrong": 4,
+        "edge_wrong_rate": 0.1818,
+        "n": 22,
+        "parent_pairs": 19,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "change_target": {
+        "direction_abstained": 1,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": 0.0,
+        "edge_wrong": 4,
+        "edge_wrong_rate": 0.1667,
+        "n": 24,
+        "parent_pairs": 20,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "drop_columns": {
+        "direction_abstained": 4,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": 0.0,
+        "edge_wrong": 7,
+        "edge_wrong_rate": 0.0761,
+        "n": 92,
+        "parent_pairs": 70,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "filter_rows": {
+        "direction_abstained": 2,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.0333,
+        "edge_wrong": 6,
+        "edge_wrong_rate": 0.1111,
+        "n": 54,
+        "parent_pairs": 32,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "integer_encode": {
+        "direction_abstained": 2,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.25,
+        "edge_wrong": 1,
+        "edge_wrong_rate": 0.125,
+        "n": 8,
+        "parent_pairs": 6,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "merge": {
+        "direction_abstained": 2,
+        "direction_wrong": 2,
+        "direction_wrong_rate_on_decided": 0.0909,
+        "edge_wrong": 0,
+        "edge_wrong_rate": 0.0,
+        "n": 30,
+        "parent_pairs": 24,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "none": {
+        "direction_abstained": 0,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": null,
+        "edge_wrong": 2,
+        "edge_wrong_rate": 0.0571,
+        "n": 35,
+        "parent_pairs": 0,
+        "related_wrong": 2,
+        "related_wrong_rate": 0.0571
+      },
+      "one_hot": {
+        "direction_abstained": 4,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.125,
+        "edge_wrong": 2,
+        "edge_wrong_rate": 0.1667,
+        "n": 12,
+        "parent_pairs": 12,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "recode_categories": {
+        "direction_abstained": 4,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.05,
+        "edge_wrong": 3,
+        "edge_wrong_rate": 0.1,
+        "n": 30,
+        "parent_pairs": 24,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "round_numeric": {
+        "direction_abstained": 14,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": 0.0,
+        "edge_wrong": 12,
+        "edge_wrong_rate": 0.1333,
+        "n": 90,
+        "parent_pairs": 67,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "sample_rows": {
+        "direction_abstained": 0,
+        "direction_wrong": 4,
+        "direction_wrong_rate_on_decided": 0.0678,
+        "edge_wrong": 10,
+        "edge_wrong_rate": 0.1333,
+        "n": 75,
+        "parent_pairs": 59,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "scale_numeric": {
+        "direction_abstained": 6,
+        "direction_wrong": 2,
+        "direction_wrong_rate_on_decided": 0.0833,
+        "edge_wrong": 5,
+        "edge_wrong_rate": 0.1389,
+        "n": 36,
+        "parent_pairs": 30,
+        "related_wrong": 1,
+        "related_wrong_rate": 0.0278
+      },
+      "shuffle": {
+        "direction_abstained": 7,
+        "direction_wrong": 0,
+        "direction_wrong_rate_on_decided": null,
+        "edge_wrong": 0,
+        "edge_wrong_rate": 0.0,
+        "n": 8,
+        "parent_pairs": 7,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      },
+      "standardize": {
+        "direction_abstained": 1,
+        "direction_wrong": 1,
+        "direction_wrong_rate_on_decided": 0.0833,
+        "edge_wrong": 4,
+        "edge_wrong_rate": 0.2,
+        "n": 20,
+        "parent_pairs": 13,
+        "related_wrong": 0,
+        "related_wrong_rate": 0.0
+      }
+    },
+    "labels_missed_on_parent_pairs": {
+      "COLUMN_SUBSET": 7,
+      "EXACT_COPY": 4,
+      "MERGE": 3,
+      "NOISE": 5,
+      "NUMERIC_TRANSFORM": 18,
+      "RECODE": 20,
+      "ROW_SUBSET": 6,
+      "TARGET_CHANGE": 17
+    },
+    "most_confident_mistakes": {
+      "called related, but unrelated": [
+        {
+          "base": "openml:1468",
+          "direction": "A_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: 82% of column names are shared by the two tables; if B is the parent: 82% of A's columns (weighted) match B's columns exactly; if A is the parent: matched columns of B and A have a mean match score of 1.00. What argues against: if A is the parent: 3% of matched column pairs keep the same name from A to B; if B is the parent: 2% of matched column pairs keep the same name from B to A; if B is the parent: A has 1.00 times as many rows as B. A looks like the parent (99%). Why this direction: if B is the parent: A has 1.22 times as many columns as B; if A is the parent: B has 0.82 times as many columns as A; the value cover differs by +0.18 between reading A as parent and B as parent. Likely changes from parent to child: COLUMN_SUBSET 99%.",
+          "kind": "false_friend",
+          "mistake": "called related, but unrelated",
+          "p_a_is_parent": 0.9896,
+          "p_related": 0.9958,
+          "pair_id": "false_friend-379742222481",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "none"
+          ],
+          "true_edge": "UNRELATED",
+          "true_labels": []
+        },
+        {
+          "base": "openml:6",
+          "direction": "UNDETERMINED",
+          "evidence": "Related with calibrated confidence 96% (most likely PARENT_OF). Why it looks related: if A is the parent: 100% of matched column pairs keep the same name from A to B; if B is the parent: 100% of matched column pairs keep the same name from B to A; if A is the parent: matched columns of B and A have a mean match score of 1.00. What argues against: if A is the parent: B has 1.00 times as many rows as A; if B is the parent: A has 1.00 times as many rows as B; 100% of column names are shared by the two tables. Direction not decided: confidence 50% is below the threshold 63%. Likely changes from parent to child: EXACT_COPY 96%.",
+          "kind": "false_friend",
+          "mistake": "called related, but unrelated",
+          "p_a_is_parent": 0.5,
+          "p_related": 0.9591,
+          "pair_id": "false_friend-355328813595",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "none"
+          ],
+          "true_edge": "UNRELATED",
+          "true_labels": []
+        }
+      ],
+      "called unrelated, but related": [
+        {
+          "base": "openml:1462",
+          "direction": "UNDETERMINED",
+          "evidence": "Related with calibrated confidence 48% (most likely UNRELATED). Why it looks related: the narrower table has 5 columns; the wider table has 5 columns; if B is the parent: 100% of matched column pairs keep the same name from B to A. What argues against: if B is the parent: matched columns of A and B have a mean match score of 0.87; if A is the parent: matched columns of B and A have a mean match score of 0.85; if A is the parent: B has 1.00 times as many rows as A.",
+          "kind": "sibling",
+          "mistake": "called unrelated, but related",
+          "p_a_is_parent": 0.6108,
+          "p_related": 0.4761,
+          "pair_id": "sibling-876798930521",
+          "predicted_edge": "UNRELATED",
+          "steps_to_b": [
+            "scale_numeric",
+            "scale_numeric"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        }
+      ],
+      "sibling called parent and child": [
+        {
+          "base": "openml:1510",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: 81% of column names are shared by the two tables; if B is the parent: 98% of A's columns (weighted) match B's columns exactly; if A is the parent: 78% of B's columns (weighted) match A's columns exactly. What argues against: if B is the parent: A has 1.00 times as many rows as B; if A is the parent: B has 1.00 times as many rows as A; the larger table has about 569 rows. B looks like the parent (90%). Why this direction: if B is the parent: A has 0.81 times as many columns as B; the value cover differs by -0.22 between reading A as parent and B as parent; if A is the parent: B has 1.24 times as many columns as A. Likely changes from parent to child: COLUMN_SUBSET 93%, NUMERIC_TRANSFORM 58%.",
+          "kind": "sibling",
+          "mistake": "sibling called parent and child",
+          "p_a_is_parent": 0.0954,
+          "p_related": 1.0,
+          "pair_id": "sibling-889889397558",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "round_numeric"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        },
+        {
+          "base": "openml:44971",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if A is the parent: B has 1.96 times as many rows as A; if B is the parent: A has 0.51 times as many rows as B; if A is the parent: 86% of B's columns (weighted) match A's columns exactly. What argues against: if A is the parent: matched columns of B and A have a mean match score of 0.88; if A is the parent: B's matched columns have 1.17 times as many distinct values as A's; the wider table has 12 columns. B looks like the parent (68%). Why this direction: if B is the parent: 93% of A's columns (weighted) match B's columns exactly; if A is the parent: B's matched columns have 1.17 times as many distinct values as A's; if B is the parent: A's matched columns have 0.80 times as many distinct values as B's. Likely changes from parent to child: ROW_SUBSET 77%, NUMERIC_TRANSFORM 70%.",
+          "kind": "sibling",
+          "mistake": "sibling called parent and child",
+          "p_a_is_parent": 0.3164,
+          "p_related": 0.9999,
+          "pair_id": "sibling-604881030925",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "add_gaussian_noise"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        },
+        {
+          "base": "openml:4549",
+          "direction": "A_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: 92% of column names are shared by the two tables; if B is the parent: 91% of A's columns (weighted) match B's columns exactly; if A is the parent: 97% of B's columns (weighted) match A's columns exactly. What argues against: if A is the parent: B has 1.00 times as many rows as A; if B is the parent: A has 1.00 times as many rows as B; the row ratio differs by +0.00 between reading A as parent and B as parent. A looks like the parent (93%). Why this direction: the value cover differs by +0.06 between reading A as parent and B as parent; if A is the parent: B's matched columns have 0.99 times as many distinct values as A's; the share of dropped columns differs by +0.07 between reading A as parent and B as parent. Likely changes from parent to child: COLUMN_SUBSET 97%, NUMERIC_TRANSFORM 96%, NOISE 58%.",
+          "kind": "sibling",
+          "mistake": "sibling called parent and child",
+          "p_a_is_parent": 0.9268,
+          "p_related": 0.9999,
+          "pair_id": "sibling-170225687033",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "drop_columns",
+            "round_numeric"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        },
+        {
+          "base": "openml:41145",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: 79% of column names are shared by the two tables; if B is the parent: 100% of A's columns (weighted) match B's columns exactly; if A is the parent: 78% of B's columns (weighted) match A's columns exactly. What argues against: if B is the parent: A has 1.00 times as many rows as B; if A is the parent: B has 1.00 times as many rows as A; if B is the parent: 21% of B's columns (weighted) are missing from A. B looks like the parent (99%). Why this direction: if A is the parent: B has 1.27 times as many columns as A; if B is the parent: A has 0.79 times as many columns as B; the value cover differs by -0.21 between reading A as parent and B as parent. Likely changes from parent to child: COLUMN_SUBSET over 99%, NUMERIC_TRANSFORM 62%.",
+          "kind": "sibling",
+          "mistake": "sibling called parent and child",
+          "p_a_is_parent": 0.0062,
+          "p_related": 0.9999,
+          "pair_id": "sibling-861631857953",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "standardize"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        },
+        {
+          "base": "openml:1510",
+          "direction": "A_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if B is the parent: A has 1.64 times as many rows as B; if A is the parent: B has 0.61 times as many rows as A; if A is the parent: 92% of B's columns (weighted) match A's columns exactly. What argues against: if B is the parent: matched columns of A and B have a mean match score of 0.64; if B is the parent: A's matched columns have 1.61 times as many distinct values as B's; the value containment differs by +0.28 between reading A as parent and B as parent. A looks like the parent (96%). Why this direction: if A is the parent: 92% of B's columns (weighted) match A's columns exactly; if B is the parent: A's matched columns have 1.61 times as many distinct values as B's; if A is the parent: B's matched columns keep -0.3 fewer decimals than A's. Likely changes from parent to child: ROW_SUBSET 92%, NUMERIC_TRANSFORM 72%.",
+          "kind": "sibling",
+          "mistake": "sibling called parent and child",
+          "p_a_is_parent": 0.9637,
+          "p_related": 0.9998,
+          "pair_id": "sibling-816491661405",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "filter_rows",
+            "add_gaussian_noise",
+            "round_numeric"
+          ],
+          "true_edge": "SIBLING",
+          "true_labels": []
+        }
+      ],
+      "wrong direction": [
+        {
+          "base": "openml:1468",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: 80% of column names are shared by the two tables; if A is the parent: B has 1.57 times as many rows as A; if B is the parent: A has 0.64 times as many rows as B. What argues against: if B is the parent: 3% of matched column pairs keep the same name from B to A; if A is the parent: 2% of matched column pairs keep the same name from A to B; if B is the parent: the least-contained matched column of A is 100% inside B. B looks like the parent (99%). Why this direction: if A is the parent: B has 1.25 times as many columns as A; if B is the parent: A has 0.80 times as many columns as B; the value cover differs by -0.20 between reading A as parent and B as parent. Likely changes from parent to child: COLUMN_SUBSET 99%, ROW_SUBSET 93%.",
+          "kind": "merge",
+          "mistake": "wrong direction",
+          "p_a_is_parent": 0.014,
+          "p_related": 0.9993,
+          "pair_id": "merge-424538797200",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "merge"
+          ],
+          "true_edge": "PARENT_OF",
+          "true_labels": [
+            "MERGE"
+          ]
+        },
+        {
+          "base": "openml:44979",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if A is the parent: 87% of B's columns (weighted) match A's columns exactly; if B is the parent: 87% of A's columns (weighted) match B's columns exactly; if A is the parent: 100% of matched column pairs keep the same name from A to B. What argues against: if B is the parent: A has 1.00 times as many rows as B; if A is the parent: B has 1.00 times as many rows as A; 100% of column names are shared by the two tables. B looks like the parent (90%). Why this direction: the decimal loss differs by +0.59 between reading A as parent and B as parent; if A is the parent: B's matched columns keep 0.3 fewer decimals than A's; if B is the parent: A's matched columns keep -0.3 fewer decimals than B's. Likely changes from parent to child: NUMERIC_TRANSFORM 97%.",
+          "kind": "parent_child",
+          "mistake": "wrong direction",
+          "p_a_is_parent": 0.1011,
+          "p_related": 0.999,
+          "pair_id": "parent_child-399045102446",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "scale_numeric"
+          ],
+          "true_edge": "PARENT_OF",
+          "true_labels": [
+            "NUMERIC_TRANSFORM"
+          ]
+        },
+        {
+          "base": "openml:44972",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if B is the parent: A has 1.97 times as many rows as B; if A is the parent: B has 0.51 times as many rows as A; if B is the parent: an estimated 66% of A's rows also appear in B. What argues against: if B is the parent: matched columns of A and B have a mean match score of 0.87; if B is the parent: A's matched columns have 1.17 times as many distinct values as B's; the larger table has about 1,599 rows. B looks like the parent (88%). Why this direction: if B is the parent: A has 1.97 times as many rows as B; if A is the parent: B has 0.51 times as many rows as A; if A is the parent: 100% of B's columns (weighted) match A's columns exactly. Likely changes from parent to child: MERGE 88%.",
+          "kind": "parent_child",
+          "mistake": "wrong direction",
+          "p_a_is_parent": 0.1168,
+          "p_related": 0.9996,
+          "pair_id": "parent_child-551311760797",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "sample_rows"
+          ],
+          "true_edge": "PARENT_OF",
+          "true_labels": [
+            "ROW_SUBSET"
+          ]
+        },
+        {
+          "base": "openml:416",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if A is the parent: B has 1.79 times as many rows as A; if B is the parent: A has 0.56 times as many rows as B; if A is the parent: 90% of B's columns (weighted) match A's columns exactly. What argues against: if A is the parent: matched columns of B and A have a mean match score of 0.93; if A is the parent: B's matched columns have 1.06 times as many distinct values as A's; if A is the parent: 36% of matched column pairs keep the same name from A to B. B looks like the parent (88%). Why this direction: if B is the parent: 99% of A's columns (weighted) match B's columns exactly; if A is the parent: 36% of matched column pairs keep the same name from A to B; if B is the parent: A's matched columns have 0.91 times as many distinct values as B's. Likely changes from parent to child: ROW_SUBSET 84%, NOISE 72%.",
+          "kind": "merge",
+          "mistake": "wrong direction",
+          "p_a_is_parent": 0.1236,
+          "p_related": 0.9993,
+          "pair_id": "merge-094509602381",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "merge"
+          ],
+          "true_edge": "PARENT_OF",
+          "true_labels": [
+            "MERGE"
+          ]
+        },
+        {
+          "base": "openml:44993",
+          "direction": "B_IS_PARENT",
+          "evidence": "Related with calibrated confidence over 99% (most likely PARENT_OF). Why it looks related: if A is the parent: 97% of B's columns (weighted) match A's columns exactly; if B is the parent: 97% of A's columns (weighted) match B's columns exactly; if B is the parent: matched columns of A and B have a mean match score of 1.00. What argues against: if A is the parent: B has 1.00 times as many rows as A; if B is the parent: A has 1.00 times as many rows as B; 100% of column names are shared by the two tables. B looks like the parent (83%). Why this direction: the value containment differs by -0.03 between reading A as parent and B as parent; the row containment differs by -1.00 between reading A as parent and B as parent; if A is the parent: B's matched columns have 1.00 times as many distinct values as A's. Likely changes from parent to child: RECODE 90%.",
+          "kind": "parent_child",
+          "mistake": "wrong direction",
+          "p_a_is_parent": 0.1681,
+          "p_related": 0.9998,
+          "pair_id": "parent_child-939751277881",
+          "predicted_edge": "PARENT_OF",
+          "steps_to_b": [
+            "integer_encode"
+          ],
+          "true_edge": "PARENT_OF",
+          "true_labels": [
+            "RECODE"
+          ]
+        }
+      ]
+    },
+    "n_pairs": 360,
+    "reliability_related_test": [
+      {
+        "count": 67,
+        "frac_pos": 0.0,
+        "hi": 0.1,
+        "lo": 0.0,
+        "mean_p": 0.006
+      },
+      {
+        "count": 2,
+        "frac_pos": 0.0,
+        "hi": 0.2,
+        "lo": 0.1,
+        "mean_p": 0.1236
+      },
+      {
+        "count": 1,
+        "frac_pos": 0.0,
+        "hi": 0.3,
+        "lo": 0.2,
+        "mean_p": 0.2144
+      },
+      {
+        "count": 0,
+        "frac_pos": null,
+        "hi": 0.4,
+        "lo": 0.3,
+        "mean_p": null
+      },
+      {
+        "count": 1,
+        "frac_pos": 1.0,
+        "hi": 0.5,
+        "lo": 0.4,
+        "mean_p": 0.4761
+      },
+      {
+        "count": 0,
+        "frac_pos": null,
+        "hi": 0.6,
+        "lo": 0.5,
+        "mean_p": null
+      },
+      {
+        "count": 1,
+        "frac_pos": 1.0,
+        "hi": 0.7,
+        "lo": 0.6,
+        "mean_p": 0.6541
+      },
+      {
+        "count": 2,
+        "frac_pos": 1.0,
+        "hi": 0.8,
+        "lo": 0.7,
+        "mean_p": 0.7903
+      },
+      {
+        "count": 3,
+        "frac_pos": 1.0,
+        "hi": 0.9,
+        "lo": 0.8,
+        "mean_p": 0.8818
+      },
+      {
+        "count": 283,
+        "frac_pos": 0.9929,
+        "hi": 1.0,
+        "lo": 0.9,
+        "mean_p": 0.9965
+      }
+    ],
+    "source": "results/phase5_test.json predictions (no re-scoring)",
+    "totals": {
+      "direction_abstained": 46,
+      "direction_wrong": 14,
+      "edge_wrong": 38,
+      "related_wrong": 3
+    }
+  }
+}
