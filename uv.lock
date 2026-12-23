@@ -149,7 +149,7 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.7" },
     { name = "pydantic-settings", specifier = ">=2.3" },
     { name = "pyyaml", specifier = ">=6.0" },
-    { name = "scikit-learn", specifier = ">=1.5" },
+    { name = "scikit-learn", specifier = ">=1.10" },
     { name = "scipy", specifier = ">=1.14" },
     { name = "xgboost", marker = "sys_platform == 'darwin'", specifier = ">=2.1" },
     { name = "xgboost-cpu", marker = "sys_platform != 'darwin'", specifier = ">=2.1" },

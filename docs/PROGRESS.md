@@ -6,6 +6,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
+**Module loop 11: `models/calibrate.py` (OWNER)**
+- Brief: `docs/briefs/calibrate.md`. The owner chose Platt scaling everywhere, ECE with 10 equal-width bins, and a symmetric option for direction (D-043).
+- Contract v1.0: `docs/contracts/calibrate.md`. Tests: `tests/unit/test_calibrate.py` and `tests/property/test_calibrate_props.py` (50 test cases).
+- The tests were checked against a throwaway implementation, then deleted (D-026). The oracle showed a contract gap: scikit-learn refuses a single class, so the symmetric fit adds the mirrored copies (contract updated before commit). The first run missed 3 of 18 planted bugs; a test that the penalty stays light on separable data was added and catches the strong-penalty bug. The two left are equivalent from outside when applied alone: fitting an intercept on mirrored data gives about 0 and is then discarded, and keeping the intercept when none was fitted stores 0.0.
+- Status: waiting for the owner's implementation.
+
 **Module loop 10: `models/direction.py` (OWNER)**
 - Brief: `docs/briefs/direction.md`. The owner chose to train and average both ways, to train on all PARENT_OF pairs, and to pass the abstain threshold to `decide` (D-042).
 - Contract v1.0: `docs/contracts/direction.md`. Tests: `tests/unit/test_direction.py` and `tests/property/test_direction_props.py` (32 test cases), on the synthetic rows from `tests/relation_helpers.py`.
