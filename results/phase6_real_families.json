@@ -1,0 +1,592 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T15:47:00+00:00",
+    "git_dirty": true,
+    "git_sha": "2e7ed4f88ce45fbbc19dd0526202e33c33c44f9e",
+    "seed": 20260101
+  },
+  "result": {
+    "derivations": {
+      "abstain_rate": 0.5,
+      "accuracy": 0.9,
+      "decided": 10,
+      "items": [
+        {
+          "child": "openml:46378",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "credit_g",
+          "group": "train_val",
+          "label": null,
+          "p_label": null,
+          "p_related": 0.9879,
+          "parent": "openml:31"
+        },
+        {
+          "child": "openml:786",
+          "direction": "A_IS_PARENT",
+          "edge": "PARENT_OF",
+          "family": "heart_cleveland",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0494,
+          "p_related": 1.0,
+          "parent": "openml:194"
+        },
+        {
+          "child": "openml:982",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "heart_cleveland",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0317,
+          "p_related": 1.0,
+          "parent": "openml:49"
+        },
+        {
+          "child": "openml:858",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "heart_hungarian",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0318,
+          "p_related": 0.9999,
+          "parent": "openml:231"
+        },
+        {
+          "child": "openml:963",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "heart_hungarian",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0339,
+          "p_related": 1.0,
+          "parent": "openml:51"
+        },
+        {
+          "child": "openml:1565",
+          "direction": "B_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "heart_hungarian",
+          "group": "unseen",
+          "label": null,
+          "p_label": null,
+          "p_related": 0.0326,
+          "parent": "openml:51"
+        },
+        {
+          "child": "openml:983",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "cmc",
+          "group": "train_val",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.1178,
+          "p_related": 0.9994,
+          "parent": "openml:23"
+        },
+        {
+          "child": "openml:46377",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "credit_approval",
+          "group": "train_val",
+          "label": null,
+          "p_label": null,
+          "p_related": 0.7397,
+          "parent": "openml:29"
+        },
+        {
+          "child": "openml:42858",
+          "direction": "A_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "satimage",
+          "group": "train_val",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.1022,
+          "p_related": 0.0001,
+          "parent": "uci:146"
+        },
+        {
+          "child": "openml:40900",
+          "direction": "A_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "satimage",
+          "group": "train_val",
+          "label": null,
+          "p_label": null,
+          "p_related": 0.2816,
+          "parent": "uci:146"
+        },
+        {
+          "child": "openml:1005",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "glass",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0728,
+          "p_related": 1.0,
+          "parent": "openml:41"
+        },
+        {
+          "child": "openml:996",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "glass",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0728,
+          "p_related": 1.0,
+          "parent": "openml:952"
+        },
+        {
+          "child": "openml:42847",
+          "direction": "A_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "glass",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0399,
+          "p_related": 0.0002,
+          "parent": "uci:42"
+        },
+        {
+          "child": "openml:42848",
+          "direction": "A_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "glass",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0393,
+          "p_related": 0.0002,
+          "parent": "uci:42"
+        },
+        {
+          "child": "openml:745",
+          "direction": "A_IS_PARENT",
+          "edge": "PARENT_OF",
+          "family": "auto_price",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0728,
+          "p_related": 1.0,
+          "parent": "openml:195"
+        },
+        {
+          "child": "openml:756",
+          "direction": "A_IS_PARENT",
+          "edge": "PARENT_OF",
+          "family": "auto_price",
+          "group": "unseen",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0728,
+          "p_related": 1.0,
+          "parent": "openml:207"
+        },
+        {
+          "child": "openml:761",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "cpu_activity",
+          "group": "train_val",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0528,
+          "p_related": 0.9999,
+          "parent": "openml:197"
+        },
+        {
+          "child": "openml:735",
+          "direction": "A_IS_PARENT",
+          "edge": "PARENT_OF",
+          "family": "cpu_activity",
+          "group": "train_val",
+          "label": "TARGET_CHANGE",
+          "p_label": 0.0516,
+          "p_related": 1.0,
+          "parent": "openml:227"
+        },
+        {
+          "child": "openml:45029",
+          "direction": "UNDETERMINED",
+          "edge": "PARENT_OF",
+          "family": "cpu_activity",
+          "group": "train_val",
+          "label": null,
+          "p_label": null,
+          "p_related": 0.9646,
+          "parent": "openml:197"
+        },
+        {
+          "child": "openml:1569",
+          "direction": "A_IS_PARENT",
+          "edge": "UNRELATED",
+          "family": "poker",
+          "group": "unseen",
+          "label": "ROW_SUBSET",
+          "p_label": 0.8328,
+          "p_related": 0.0744,
+          "parent": "openml:1567"
+        }
+      ],
+      "label_hits": 1,
+      "n": 20,
+      "n_labelled": 15
+    },
+    "families": {
+      "all": {
+        "edge_types": {
+          "PARENT_OF": 158,
+          "SIBLING": 42,
+          "UNRELATED": 99
+        },
+        "family_macro_found": 0.4451,
+        "found": {
+          "ci95": [
+            0.254,
+            0.7416
+          ],
+          "n_valid": 1000,
+          "value": 0.5251
+        },
+        "n_families": 25,
+        "n_pairs": 299,
+        "predicted_related": {
+          "ci95": [
+            0.4484,
+            0.8306
+          ],
+          "n_valid": 1000,
+          "value": 0.6689
+        },
+        "retrieved_at_k": {
+          "ci95": [
+            0.3756,
+            0.8328
+          ],
+          "n_valid": 1000,
+          "value": 0.6421
+        }
+      },
+      "by_group": {
+        "test": {
+          "edge_types": {
+            "PARENT_OF": 7,
+            "SIBLING": 1,
+            "UNRELATED": 4
+          },
+          "family_macro_found": 0.8667,
+          "found": {
+            "ci95": [
+              0.6186,
+              1.0
+            ],
+            "n_valid": 1000,
+            "value": 0.6667
+          },
+          "n_families": 3,
+          "n_pairs": 12,
+          "predicted_related": {
+            "ci95": [
+              0.6186,
+              1.0
+            ],
+            "n_valid": 1000,
+            "value": 0.6667
+          },
+          "retrieved_at_k": {
+            "ci95": [
+              1.0,
+              1.0
+            ],
+            "n_valid": 1000,
+            "value": 1.0
+          }
+        },
+        "train_val": {
+          "edge_types": {
+            "PARENT_OF": 123,
+            "SIBLING": 14,
+            "UNRELATED": 63
+          },
+          "family_macro_found": 0.3263,
+          "found": {
+            "ci95": [
+              0.08,
+              0.7741
+            ],
+            "n_valid": 1000,
+            "value": 0.5
+          },
+          "n_families": 15,
+          "n_pairs": 200,
+          "predicted_related": {
+            "ci95": [
+              0.3243,
+              0.8728
+            ],
+            "n_valid": 1000,
+            "value": 0.685
+          },
+          "retrieved_at_k": {
+            "ci95": [
+              0.1751,
+              0.8513
+            ],
+            "n_valid": 1000,
+            "value": 0.595
+          }
+        },
+        "unseen": {
+          "edge_types": {
+            "PARENT_OF": 28,
+            "SIBLING": 27,
+            "UNRELATED": 32
+          },
+          "family_macro_found": 0.5188,
+          "found": {
+            "ci95": [
+              0.3972,
+              0.7466
+            ],
+            "n_valid": 1000,
+            "value": 0.5632
+          },
+          "n_families": 7,
+          "n_pairs": 87,
+          "predicted_related": {
+            "ci95": [
+              0.4426,
+              0.8
+            ],
+            "n_valid": 1000,
+            "value": 0.6322
+          },
+          "retrieved_at_k": {
+            "ci95": [
+              0.4519,
+              0.9024
+            ],
+            "n_valid": 1000,
+            "value": 0.7011
+          }
+        }
+      },
+      "per_family": {
+        "abalone": {
+          "found": 1,
+          "group": "train_val",
+          "n_pairs": 3,
+          "related": 1,
+          "retrieved": 3
+        },
+        "auto_price": {
+          "found": 10,
+          "group": "unseen",
+          "n_pairs": 10,
+          "related": 10,
+          "retrieved": 10
+        },
+        "brazilian_houses": {
+          "found": 1,
+          "group": "train_val",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 1
+        },
+        "breast_w": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 0
+        },
+        "car": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 6,
+          "related": 2,
+          "retrieved": 0
+        },
+        "cmc": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 28,
+          "related": 21,
+          "retrieved": 0
+        },
+        "colic": {
+          "found": 3,
+          "group": "unseen",
+          "n_pairs": 3,
+          "related": 3,
+          "retrieved": 3
+        },
+        "cpu_activity": {
+          "found": 75,
+          "group": "train_val",
+          "n_pairs": 78,
+          "related": 78,
+          "retrieved": 75
+        },
+        "credit_approval": {
+          "found": 8,
+          "group": "train_val",
+          "n_pairs": 15,
+          "related": 8,
+          "retrieved": 10
+        },
+        "credit_g": {
+          "found": 10,
+          "group": "train_val",
+          "n_pairs": 15,
+          "related": 10,
+          "retrieved": 15
+        },
+        "diabetes_pima": {
+          "found": 4,
+          "group": "train_val",
+          "n_pairs": 10,
+          "related": 4,
+          "retrieved": 10
+        },
+        "diamonds": {
+          "found": 1,
+          "group": "test",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 1
+        },
+        "glass": {
+          "found": 10,
+          "group": "unseen",
+          "n_pairs": 21,
+          "related": 10,
+          "retrieved": 10
+        },
+        "heart_cleveland": {
+          "found": 20,
+          "group": "unseen",
+          "n_pairs": 36,
+          "related": 25,
+          "retrieved": 28
+        },
+        "heart_hungarian": {
+          "found": 6,
+          "group": "unseen",
+          "n_pairs": 10,
+          "related": 6,
+          "retrieved": 10
+        },
+        "kr_vs_kp": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 0
+        },
+        "mfeat": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 15,
+          "related": 0,
+          "retrieved": 0
+        },
+        "poker": {
+          "found": 0,
+          "group": "unseen",
+          "n_pairs": 6,
+          "related": 0,
+          "retrieved": 0
+        },
+        "satimage": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 10,
+          "related": 0,
+          "retrieved": 3
+        },
+        "socmob": {
+          "found": 1,
+          "group": "train_val",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 1
+        },
+        "solar_flare": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 15,
+          "related": 9,
+          "retrieved": 0
+        },
+        "space_ga": {
+          "found": 0,
+          "group": "train_val",
+          "n_pairs": 1,
+          "related": 0,
+          "retrieved": 1
+        },
+        "vote": {
+          "found": 0,
+          "group": "unseen",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 0
+        },
+        "wdbc": {
+          "found": 1,
+          "group": "test",
+          "n_pairs": 1,
+          "related": 1,
+          "retrieved": 1
+        },
+        "wine_quality": {
+          "found": 6,
+          "group": "test",
+          "n_pairs": 10,
+          "related": 6,
+          "retrieved": 10
+        }
+      },
+      "unsketched_pairs": 0
+    },
+    "index": {
+      "family_tables_listed": 116,
+      "family_tables_sketched": 116,
+      "k": 10,
+      "pairs_scored": 1644,
+      "tables": 246,
+      "tables_recorded_ok": 246
+    },
+    "model": {
+      "bundle_sha256": "c8cf8b702927ad64123c90dfbdc614b9f917f193607d7665c2bec38fd71e5a02",
+      "threshold": 0.63
+    },
+    "name_reliance": {
+      "min_value_containment": 0.9,
+      "names_0.2_to_0.8": {
+        "called_related": 60,
+        "n": 65
+      },
+      "names_ge_0.8": {
+        "called_related": 106,
+        "n": 109
+      },
+      "names_lt_0.2": {
+        "called_related": 12,
+        "n": 55
+      }
+    },
+    "open_edges": {
+      "hand_check_predicted_related": 24,
+      "hand_check_size": 30,
+      "n_candidate_pairs": 1344,
+      "predicted_related": 24,
+      "share_predicted_related": 0.0179
+    }
+  }
+}

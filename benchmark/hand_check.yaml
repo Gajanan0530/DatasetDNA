@@ -1,0 +1,153 @@
+# Owner's verdicts on the Phase 6 hand check (docs/HAND_CHECK.md). Data only.
+# related: yes | no | unsure    parent: <id> or null    note: why
+edges:
+  - a: openml:49
+    b: openml:963
+    related: null
+    parent: null
+    note: ""
+  - a: openml:194
+    b: openml:858
+    related: null
+    parent: null
+    note: ""
+  - a: openml:194
+    b: openml:231
+    related: null
+    parent: null
+    note: ""
+  - a: openml:49
+    b: openml:51
+    related: null
+    parent: null
+    note: ""
+  - a: openml:49
+    b: openml:858
+    related: null
+    parent: null
+    note: ""
+  - a: openml:231
+    b: openml:49
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1053
+    b: openml:1063
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1485
+    b: openml:41144
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1053
+    b: openml:1068
+    related: null
+    parent: null
+    note: ""
+  - a: openml:194
+    b: openml:51
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1067
+    b: openml:1068
+    related: null
+    parent: null
+    note: ""
+  - a: openml:194
+    b: openml:963
+    related: null
+    parent: null
+    note: ""
+  - a: openml:42731
+    b: openml:44989
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1049
+    b: openml:1050
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1480
+    b: openml:40498
+    related: null
+    parent: null
+    note: ""
+  - a: openml:41146
+    b: openml:41167
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1485
+    b: openml:41142
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1063
+    b: openml:1068
+    related: null
+    parent: null
+    note: ""
+  - a: openml:40996
+    b: openml:554
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1053
+    b: openml:1067
+    related: null
+    parent: null
+    note: ""
+  - a: openml:41142
+    b: openml:41144
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1462
+    b: openml:1510
+    related: null
+    parent: null
+    note: ""
+  - a: openml:37
+    b: openml:40701
+    related: null
+    parent: null
+    note: ""
+  - a: openml:40701
+    b: openml:43063
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1590
+    b: openml:37
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1590
+    b: openml:43063
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1480
+    b: openml:1487
+    related: null
+    parent: null
+    note: ""
+  - a: openml:40996
+    b: openml:41158
+    related: null
+    parent: null
+    note: ""
+  - a: openml:1596
+    b: openml:41156
+    related: null
+    parent: null
+    note: ""
+  - a: openml:40978
+    b: openml:41156
+    related: null
+    parent: null
+    note: ""

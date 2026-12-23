@@ -6,6 +6,14 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Plan approved (2026-12-23):** D-055. A real-family list from issue 167 and OpenML and UCI sources; a pipeline run with the frozen model; a UCI-trained model for the cross-hub test; 30 edges hand-checked by the owner.
 
+**Done so far (2026-12-23):**
+- Real-family list (D-056): 25 families, 116 tables, 299 pairs, 20 documented steps. Four missed members found by a check and added; a test guards against more.
+- Index (D-057): 246 tables sketched (165 bases less the 2 truncated ones, plus the non-base members). Raw member files deleted after sketching.
+- Real-family run with the frozen model: `results/phase6_real_families.json`. Family recall ("found": retrieved in the top 10 and called related) is 0.5632 on the 7 unseen families (87 pairs), 0.5 on the 15 train/val families, 0.6667 on the 3 test families. Direction right on 9 of 10 decided documented steps (abstain 0.5). 24 of 1,344 open candidate pairs are called related.
+- Three negative results logged: low-cardinality tables are not searchable, the model leans on column names, documented changes are rarely named.
+- Hand-check sheet ready: `docs/HAND_CHECK.md`, verdicts go in `benchmark/hand_check.yaml` (owner).
+- Cross-hub: UCI registry of 130 tables (`results/phase6_uci_registry.json`), benchmark v3-uci with 1,950 pairs (`results/benchmark_v3-uci_stats.json`); corpus sketching in progress.
+
 ## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
 
 **Plan approved (2026-12-23):** D-049. Loop 13 (`eval/metrics.py`), SimClone, the single guarded test run, figures, error analysis, `make eval`.

@@ -104,7 +104,12 @@ def test_open_edges_skip_documented_and_excluded_pairs() -> None:
                                p6.excluded_pairs(fams), n=5)  # fmt: skip
     assert block["n_candidate_pairs"] == 3
     assert block["predicted_related"] == 2
-    assert [(s.a, s.b) for s in top] == [("openml:2", "openml:6"), ("openml:1", "openml:5")]
+    assert block["hand_check_predicted_related"] == 2
+    assert [(s.a, s.b) for s in top] == [
+        ("openml:2", "openml:6"),
+        ("openml:1", "openml:5"),
+        ("openml:5", "uci:3"),  # below 0.5 but still in the top n of the ranking
+    ]
 
 
 def test_hand_check_files_round_trip(tmp_path: Path) -> None:
@@ -181,3 +186,52 @@ def test_tables_file_round_trip(tmp_path: Path) -> None:
 def test_score_pairs_empty() -> None:
     assert p6.score_pairs(None, {}) == {}  # type: ignore[arg-type]
     assert np.isnan(p6.read_features(Path("/nonexistent")).get(("a", "b"), [np.nan])[0])
+
+
+def test_committed_hand_check_sheet_has_only_allowed_lines() -> None:
+    """docs/HAND_CHECK.md holds names, counts, links, scores and aggregate evidence only."""
+    import re
+
+    md = p6.HAND_CHECK_MD.read_text(encoding="utf-8").splitlines()
+    allowed = [
+        r"^$",
+        r"^#+ ",
+        r"^[A-Za-z`*].*$",  # the fixed header paragraph (checked below)
+    ]
+    edge_lines = [
+        r"^- \*\*(openml|uci):\d+\*\* .+: \d+ rows x \d+ columns\. Source: https://\S+$",
+        r"^- Model: related (over 99%|under 1%|\d+%), most likely (PARENT_OF|SIBLING|UNRELATED), "
+        r"direction (A_IS_PARENT|B_IS_PARENT|UNDETERMINED) \(A = (openml|uci):\d+\)\.$",
+        r"^- Evidence: .+$",
+    ]
+    header_end = next(i for i, line in enumerate(md) if line.startswith("## 1."))
+    for line in md[header_end:]:
+        assert any(re.match(p, line) for p in allowed[:2] + edge_lines), line
+    # Evidence sentences come from evidence.describe(): fixed templates around numbers.
+    for line in md:
+        if line.startswith("- Evidence: ") and line != "- Evidence: none listed":
+            for part in line.removeprefix("- Evidence: ").split("; "):
+                assert re.search(r"\d", part), part
+                assert len(part) < 140, part
+
+
+def test_name_reliance_bins() -> None:
+    from datasetdna.features.pair_features import FEATURE_NAMES
+
+    def row(cont: float, names: float) -> list[float]:
+        x = [0.0] * len(FEATURE_NAMES)
+        x[FEATURE_NAMES.index("ab_containment_wmean")] = cont
+        x[FEATURE_NAMES.index("ba_containment_wmean")] = float("nan")
+        x[FEATURE_NAMES.index("name_jaccard")] = names
+        return x
+
+    rows = {
+        ("a:1", "a:2"): row(1.0, 0.0),
+        ("a:1", "a:3"): row(0.95, 0.9),
+        ("a:2", "a:3"): row(0.5, 1.0),
+    }
+    scored = {k: _s(k[0], k[1], p) for k, p in zip(rows, (0.2, 0.9, 0.9), strict=True)}
+    out = p6.name_reliance(rows, scored, set(rows))
+    assert out["names_lt_0.2"] == {"n": 1, "called_related": 0}
+    assert out["names_ge_0.8"] == {"n": 1, "called_related": 1}
+    assert out["names_0.2_to_0.8"] == {"n": 0, "called_related": 0}

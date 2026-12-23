@@ -92,3 +92,15 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 - **Happened:** SimClone's related F1 is 0.9612 on test, but it predicts 0.75 of false friends as related (model: 0.0833).
 - **Learned:** value-overlap methods cannot tell look-alike tables from real copies; this is the case DatasetDNA's name, shape and alignment features exist for.
 
+
+## 2026-12-23, Phase 6 real families: tables of low-cardinality columns cannot be found
+- **Happened:** candidate search retrieved none of the documented pairs of cmc (28 pairs), car, solar_flare, poker, kr_vs_kp, vote and breast_w (`results/phase6_real_families.json`, `per_family`). Each of these tables has only columns with at most 50 distinct values. Those columns are marked sensitive (canonical contract, spec non-negotiable 3), and the LSH index skips sensitive columns, so such a table has nothing to search with. When the pair is scored directly, the model still calls many of them related (cmc: 21 of 28).
+- **Learned:** the privacy rule and candidate search pull against each other on small categorical tables, which are common among classic UCI datasets. A fix would need a privacy-safe way to index low-cardinality columns (for example, hashing the whole column's value distribution rather than its values). It is a design change for the owner, not a Phase 6 patch.
+
+## 2026-12-23, Phase 6 real families: the model leans on column names
+- **Happened:** among documented pairs whose values largely match (value containment at least 0.9), the model calls related 106 of 109 when the column names mostly match, but only 12 of 55 when the names mostly differ (`name_reliance` in `results/phase6_real_families.json`). Real re-uploads often rename columns (UCI "Attribute1" vs OpenML "A1"). Examples: satimage 294 vs UCI 146 (value containment 1.0, p = 0.215), poker-hand 1567 vs UCI 158 (containment 0.99, unrelated).
+- **Learned:** the synthetic benchmark renames columns too rarely to teach the model that values can outweigh names. Row containment is also missing (NaN) for 56% of documented pairs. The hidden-name ablation in Phase 4 pointed the same way.
+
+## 2026-12-23, Phase 6 real families: documented changes are rarely named
+- **Happened:** on the 20 documented parent-to-child steps, the direction was decided for 10 and right for 9, but the documented label was found for only 1 of 15 (`derivations`). Most are binarized targets (TARGET_CHANGE), which the model also never found on the synthetic test (Phase 5). Label-ranking versions (glass 42847, 42848; satimage 42858) were called unrelated: their target became many new columns.
+- **Learned:** TARGET_CHANGE needs its own signal; this is the same gap as Phase 5, now seen on real data.
