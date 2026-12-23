@@ -253,3 +253,16 @@ The owner approved the Phase 5 plan. The owner writes `eval/metrics.py` (loop 13
 - **an undefined score (0/0) is `None`**, never 0 or NaN;
 - **a redraw whose score is undefined is skipped**, and the count of valid redraws is reported.
 F1 is `2·tp / (2·tp + fp + fn)`, so it is 0, not undefined, when positives exist but none is found. Fold spread is the population standard deviation, as in the Phase 4 report. The bootstrap's steps (sorted group order, one seeded generator, `integers(0, k, size=k)` per redraw) are fixed in the contract so results reproduce exactly. Rejected: pair-level redraws (too narrow), redraws stratified by edge type (splits a base's pairs), NaN (slips into averages), raising (normal case), counting undefined as 0 (biased), redrawing until defined (can loop).
+
+## D-051 SimClone reimplemented from the paper, with six logged deviations (Phase 5, assistant, under D-049)
+SimClone (Yang et al., arXiv 2407.12802) is the published baseline. It is rebuilt from the paper in `eval/baselines/simclone.py`; the replication package (CC BY 4.0) is cited, not copied, and its data pickle is never loaded. As in the paper: string and numeric parts, row-to-row and column-to-column matrices, 7 metrics, Mean Top-K pooling (K = 10), the first 60 columns, a random forest. Deviations, where the paper leaves a gap or the cost is too high:
+1. at most 200 rows per table (paper: 4,000), chosen by a salted hash of row content so shared rows are chosen in both tables;
+2. Simhash (64-bit) and Levenshtein as `1 − normalized distance`; Levenshtein strings cut at 1,000 characters;
+3. TextRank's keyword step is unspecified, so distinct cell values are used, and the overlap is divided by `log(1 + |S|)` terms (the paper's `log|S|` is 0 for one value);
+4. mean and SD similarity `1 − |a − b| / |a + b|`, 1 when both are 0 and equal, else 0;
+5. numeric Jaccard on exact floats; missing cells left out;
+6. Mean Top-K takes `min(K, shorter side)` entries, since two identical 2-column tables otherwise score 0.5.
+It answers related or not only, so it is compared on related metrics, with the same grouped folds as `models/train.py`. New dev dependency: `rapidfuzz` (Levenshtein). Only the 14 pooled numbers are stored.
+
+## D-052 Hashing contract v1.2: `round_to_step` stays finite for subnormal values (Phase 5, owner fixed 2026-12-23)
+Sketching the test split failed on 21 of 360 pairs: a subnormal value made `anchor_value` ask `round_to_step` for a step near `1e-310`, and `np.round(..., 310)` overflowed to NaN. The owner chose to fix the module rather than score the pairs as unsketched. v1.2 requires a finite result for every finite input, and a result identical, bit for bit, to v1.1 wherever v1.1 was finite. So every train+val sketch, and the frozen bundle (D-048), is unchanged. Owner's fix: skip the decimal snap when `10 ** decimals` would overflow. Rejected: counting the 21 pairs as cautious "unrelated" answers (it would have left a crash in Phase 9 uploads).

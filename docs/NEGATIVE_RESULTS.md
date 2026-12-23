@@ -75,3 +75,7 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-23, Phase 4: direction relies on shape features; value features are redundant
 - **Happened:** in the ablations, removing the shape group drops direction accuracy from 0.886 to 0.7973; removing the value group changes related AUC from 0.997 to 0.9966 and leaves direction at 0.886 (`ablations`). The "bigger table is the parent" baseline reaches 0.7818 accuracy with 0.3108 abstain.
 - **Learned:** much of the direction signal is size: children are usually smaller. Tables where the child is as large as the parent (shuffles, noise, recodes) lean on the other groups. The value group's signal is mostly repeated in the alignment group.
+
+## 2026-12-23, Phase 5: Phase 2 tests missed subnormal numbers
+- **Happened:** 21 of 360 test pairs could not be sketched: a subnormal value (non-zero, below about 2.2e-308) made `round_to_step` return NaN. The Phase 2 property tests drew floats in ordinary ranges, and no train+val table held such a value.
+- **Learned:** property tests for numeric code should include the float extremes (subnormals, the largest finite values, signed zero). Fixed in hashing v1.2 (D-052); the tests now cover subnormal steps and values.
