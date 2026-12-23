@@ -43,6 +43,8 @@ def _check_binary_1d(values: np.ndarray, *, name: str) -> np.ndarray:
         raise ValueError(f"{name} must be 1-D, got shape {arr.shape!r}")
     if arr.dtype == np.bool_:
         return arr
+    if arr.dtype.kind not in "iuf":
+        raise ValueError(f"{name} must hold only 0/1 or True/False, got dtype {arr.dtype!r}")
     f = arr.astype(np.float64)
     if not np.all((f == 0.0) | (f == 1.0)):
         raise ValueError(f"{name} must hold only 0/1 or True/False")
@@ -221,7 +223,7 @@ def group_bootstrap(
     groups_list = list(groups)
     if not groups_list:
         raise ValueError("groups must not be empty")
-    if isinstance(n_boot, bool) or not isinstance(n_boot, int) or n_boot < 1:
+    if isinstance(n_boot, bool) or not isinstance(n_boot, (int, np.integer)) or n_boot < 1:
         raise ValueError(f"n_boot must be an int >= 1, got {n_boot!r}")
     if isinstance(level, bool) or not isinstance(level, float) or not (0.0 < level < 1.0):
         raise ValueError(f"level must be a float strictly between 0 and 1, got {level!r}")
