@@ -1,4 +1,4 @@
-# Contract: `datasetdna/fingerprint/hashing.py` (v1.1)
+# Contract: `datasetdna/fingerprint/hashing.py` (v1.2)
 
 Owner writes the file. Tests: `tests/unit/test_hashing.py` and `tests/property/test_hashing_props.py` (skipped until the file exists; `make test-owner` runs them strictly). Brief: `docs/briefs/hashing.md`.
 
@@ -82,6 +82,10 @@ Round to the nearest multiple of `step`, half away from zero. This is the **same
 
 Raises `ValueError` if `step` is not a finite number above 0, or if `x` is NaN or infinite.
 
+**Tiny steps (v1.2).** For any finite `x` and any finite `step > 0`, the result is a finite number, never NaN or infinite. This includes "subnormal" numbers (non-zero but below about `2.2e-308`). Why: step 3 is `np.round(..., decimals)`, and for a step near `1e-310`, `decimals` is about 310. numpy then multiplies by `10**310`, which overflows to infinity, and infinity divided by infinity is NaN.
+- Whenever the v1.1 arithmetic gives a finite result, v1.2 gives exactly the same result, bit for bit. So invariant 9 and every known-answer value stay true, and every sketch the old code could build is unchanged.
+- When it would not, the result is within `step / 2` of `x` (up to float precision) and still obeys invariant 8 (idempotent).
+
 ### `resolution_ladder(decimals: int, max_abs: float, max_levels: int = DEFAULT_MAX_LEVELS) -> tuple[float, ...]`
 The rounding steps a numeric column is also hashed at.
 - **Candidates:** every `s = float(f"{m}e{k}")`, for `m` in `STEP_MULTIPLIERS` and integer `k`, with `10**(-decimals) < s <= max_abs`. That means steps strictly coarser than the column's own precision, and not larger than its largest absolute value.
@@ -124,9 +128,11 @@ For dtype `"Int64"` or `"float64"` only; any other dtype raises `TypeError`. It'
     - every hash of D's `income` (rounded to 500) is in `hash_column_rounded(A.income, 500.0)`;
     - both steps appear in A's ladder.
 11. **Integers stay distinct (v1.1):** distinct integers, of any size, always have distinct encodings.
+12. **Finite for tiny steps (v1.2):** `round_to_step` returns a finite number for every finite `x` and finite `step > 0`, subnormal values included, and matches v1.1 wherever v1.1 was finite.
 
 ## 5. Known-answer values
 With salt `"datasetdna-test-salt"`, `hash_value` must return the values listed in `tests/unit/test_hashing.py::KNOWN_ANSWERS`. They were computed once with Python's `hashlib`, following section 3. If any of them changes, every stored fingerprint is invalid.
 
 ## Revisions
+- **v1.2 (2026-12-23, owner agreed):** a Phase 5 finding. Four test-split pairs could not be sketched: a column held a subnormal value, `anchor_value` asked `round_to_step` for a step near `1e-310`, and the result was NaN, which `number_text` refuses. `round_to_step` must now be finite for every finite input, and unchanged wherever v1.1 was finite. Train+val never hit this (Phase 3: 0 failures), so the frozen bundle is unaffected.
 - **v1.1 (2026-12-20, owner agreed):** from review round 1, finding 2. `number_text` writes Python and numpy integers with `str(int(value))`, never through a float. Before this, integers at or above `2**53` lost digits, so distinct large IDs could share a hash. All known-answer values are unchanged.

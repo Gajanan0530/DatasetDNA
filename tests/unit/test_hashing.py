@@ -6,6 +6,7 @@ Skipped until the owner creates the module (`make test-owner` runs them strictly
 from __future__ import annotations
 
 import hashlib
+import math
 
 import numpy as np
 import pandas as pd
@@ -392,3 +393,23 @@ def test_golden_rounded_children_match_parent() -> None:
     exact_a = set(h.hash_column(a_income, SALT).tolist())
     b_exact = set(h.hash_column(b_income, SALT).tolist())
     assert len(b_exact & exact_a) < 0.2 * len(b_exact)
+
+
+# ----- v1.2: tiny (subnormal) values must not give NaN -----------------------------
+
+TINY = [1e-308, -1e-308, 2e-310, 5e-320, -3.3e-315, 2.2250738585072014e-308]
+
+
+@pytest.mark.parametrize("x", TINY)
+@pytest.mark.parametrize("step", [1e-310, 1e-312, 1e-320, 5e-324, 2e-309])
+def test_round_to_step_tiny_is_finite_close_and_idempotent(x: float, step: float) -> None:
+    out = h.round_to_step(x, step)
+    assert math.isfinite(out)
+    assert abs(out - x) <= step / 2 + abs(x) * 1e-12 + 5e-324
+    assert h.round_to_step(out, step) == out
+
+
+def test_round_to_step_tiny_value_normal_step_unchanged() -> None:
+    # Normal steps were never broken: a tiny value just rounds to zero.
+    assert h.round_to_step(1e-310, 0.01) == 0.0
+    assert h.round_to_step(1e-305, 1e-307) == pytest.approx(1e-305)

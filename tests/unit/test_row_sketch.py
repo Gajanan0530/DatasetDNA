@@ -318,3 +318,27 @@ def test_golden_rows() -> None:
     c_in_a = rs.estimate_row_containment(sk["C"], sk["A"], shared, coarse=["income"])
     assert b_in_a >= 0.9
     assert c_in_a < 0.2
+
+
+# ----- hashing v1.2: tiny (subnormal) values -----------------------------------------
+
+
+@pytest.mark.parametrize("x", [1e-308, -2e-310, 5e-320, 2.2250738585072014e-308])
+def test_anchor_value_of_a_tiny_number_is_finite(x: float) -> None:
+    out = rs.anchor_value(x)
+    assert np.isfinite(out)
+    assert out == pytest.approx(x, rel=0.05, abs=5e-324)  # 2 significant figures
+
+
+def test_anchor_hashes_accept_tiny_numbers() -> None:
+    values = pd.Series([1e-308, 2e-310, 0.5, np.nan, 5e-320])
+    out = rs.anchor_hashes(values, ct.ColumnKind.NUMERIC, SALT)
+    assert out.shape == (5,)
+    assert out[3] == 0 and (np.delete(out, 3) != 0).all()
+
+
+def test_a_table_with_a_tiny_number_can_be_sketched() -> None:
+    import datasetdna.fingerprint.table_sketch as ts
+
+    df = pd.DataFrame({"id": np.arange(50), "v": [1e-309 * (i + 1) for i in range(50)]})
+    ts.sketch_table(canon.canonicalize(df), salt=SALT)
