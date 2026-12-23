@@ -14,7 +14,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Review round 1 (2026-12-22): 1 finding. The rest follows the contract step by step: seeded GroupKFold, the seed passed to every model, cross-fitted calibration with the raw fallback, the final calibrators on all out-of-fold chances, the threshold on cross-fitted chances, and the sidecar checked before unpickling.
   1. Blocker (CI): `# noqa: TRY004` on the `ValueError` in `load` names a rule this project doesn't turn on, so ruff reports an unused `noqa` (RUF100) and `make lint` fails. Fix: delete the comment; raising `ValueError` there is already fine.
   Noted, no change needed: `if np.any(train_par):` in `cross_validate` can't be false, because `RelationModel` already refuses training rows without PARENT_OF; if it ever were, direction chances would stay NaN and `choose_threshold` would refuse them later.
-- Status: waiting for the owner's fix.
+- Fix: aa1e262 (comment removed). Ruff check, format check and mypy clean; strict tests 28 of 28 pass. Review closed after round 2 (0 findings).
+- Explain check: questions asked, waiting for answers.
 
 **Module loop 11: `models/calibrate.py` (OWNER)**
 - Brief: `docs/briefs/calibrate.md`. The owner chose Platt scaling everywhere, ECE with 10 equal-width bins, and a symmetric option for direction (D-043).
