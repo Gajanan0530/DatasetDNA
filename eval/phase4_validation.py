@@ -50,6 +50,7 @@ from datasetdna.models import train as tr
 from datasetdna.models.direction import decide
 from datasetdna.models.relation import EDGE_TYPES, LABELS
 from datasetdna.results import stamp, write_result
+from eval import metrics as mt
 from eval import phase3_corpus as pc
 from eval import phase4_features as f4
 from eval.baselines import trivial as tb
@@ -75,15 +76,9 @@ def _r(x: float | None) -> float | None:
 def binary_metrics(y: np.ndarray, p: np.ndarray, cut: float = 0.5) -> dict[str, Any]:
     """Precision, recall, F1 at ``cut``; AUC, ECE, Brier. Undefined values are None."""
     y = y.astype(bool)
-    pred = p >= cut
-    out: dict[str, Any] = {"n": int(y.size), "positives": int(y.sum())}
-    if y.any():
-        prec, rec, f1, _ = precision_recall_fscore_support(
-            y, pred, average="binary", zero_division=0
-        )
-        out |= {"precision": _r(prec), "recall": _r(rec), "f1": _r(f1)}
-    else:
-        out |= {"precision": None, "recall": None, "f1": None}
+    s = mt.binary_scores(y, p >= cut)  # the owner's eval/metrics.py (loop 13)
+    out: dict[str, Any] = {"n": s.n, "positives": s.positives}
+    out |= {"precision": _r(s.precision), "recall": _r(s.recall), "f1": _r(s.f1)}
     out["auc"] = _r(roc_auc_score(y, p)) if 0 < y.sum() < y.size else None
     out["ece"] = _r(cal.expected_calibration_error(p, y)) if y.size else None
     out["brier"] = _r(cal.brier_score(p, y)) if y.size else None
@@ -97,12 +92,8 @@ def fold_spread(
     per = [binary_metrics(y[fold == k], p[fold == k]) for k in np.unique(fold)]
     out: dict[str, Any] = {}
     for key in keys:
-        vals = [m[key] for m in per if m[key] is not None]
-        out[key] = {
-            "mean": _r(float(np.mean(vals))) if vals else None,
-            "std": _r(float(np.std(vals))) if vals else None,
-            "n_folds": len(vals),
-        }
+        f = mt.fold_summary([m[key] for m in per])
+        out[key] = {"mean": _r(f.mean), "std": _r(f.std), "n_folds": f.n_folds}
     return out
 
 
@@ -311,7 +302,20 @@ def run(*, with_ablations: bool = True) -> dict[str, Any]:
     model_dir = load_settings().data_cache_dir / "models"
     model_dir.mkdir(parents=True, exist_ok=True)
     path = model_dir / "phase4_bundle.pkl"
-    tr.save(bundle, path)
+    if path.exists():
+        # The bundle is frozen (D-048): a rerun never replaces it. The retrained model
+        # must predict exactly what the frozen one predicts. (The files can differ in
+        # bytes: the bundle records the git commit it was trained at.)
+        frozen = tr.load(path)
+        a, b = tr.predict(frozen, fs.x), tr.predict(bundle, fs.x)
+        same = frozen.threshold == bundle.threshold and all(
+            np.array_equal(getattr(a, k), getattr(b, k))
+            for k in ("p_related", "p_edge", "p_labels", "p_direction")
+        )
+        if not same:
+            raise RuntimeError("the retrained model differs from the frozen bundle (D-048)")
+    else:
+        tr.save(bundle, path)
     result: dict[str, Any] = {
         "splits": list(pc.SPLITS_USED),
         "n_pairs": len(pairs),

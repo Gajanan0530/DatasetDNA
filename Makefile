@@ -1,4 +1,4 @@
-.PHONY: install test test-owner lint format-check eval reproduce demo clean-data golden
+.PHONY: install test test-owner lint format-check eval eval-write reproduce demo clean-data golden
 
 install:
 	uv sync
@@ -18,8 +18,18 @@ lint:
 golden:
 	uv run python -m tests.golden.generate --check
 
+# Reruns the evaluation into a scratch folder and checks every committed result and
+# figure is reproduced. Writes nothing. The single test run is only re-checked (D-049).
 eval:
-	@echo "make eval: not yet implemented (Phase 5)"; exit 1
+	uv run python -m eval.reproduce_eval
+
+# Rewrites the result files and figures (commit first: the stamp records the commit).
+eval-write:
+	uv run python -m eval.phase4_validation --no-wandb
+	uv run python -m eval.phase5_simclone
+	uv run python -m eval.phase5_test_run --rerun-identical
+	uv run python -m eval.phase5_errors
+	uv run python -m eval.phase5_figures
 
 reproduce:
 	@echo "make reproduce: not yet implemented (Phase 11)"; exit 1
