@@ -121,12 +121,16 @@ families:
 
   - id: satimage
     evidence: [issue167, same_name, source_link]
-    members: [openml:182, openml:294, openml:42858, uci:146]
+    members: [openml:182, openml:294, openml:42858, openml:40900, uci:146]
     derivations:
       - parent: uci:146
         child: openml:42858
         label: TARGET_CHANGE
         source: "OpenML 42858 description: 'Partial label ranking version of the Statlog Landsat satellite classification dataset'; original_data_url is UCI dataset 146"
+      - parent: uci:146
+        child: openml:40900
+        label: null
+        source: "OpenML 40900 (Satellite) description: 'After merging the original training and test set into a single dataset, the resulting dataset contains 5,025 normal instances as well as 75 randomly sampled anomalies' and 'This dataset is not the original dataset. The target variable Target is relabeled'"
 
   - id: glass
     evidence: [issue167, same_name, source_link]
@@ -166,14 +170,15 @@ families:
     evidence: [issue167, same_name, source_link, pmlb_upload]
     # UCI ships two files (323 and 1066 rows); its CSV stacks them. Which came first is
     # not stated, so no direction.
-    members: [openml:40686, openml:40687, openml:40702, openml:46174, uci:89]
+    members: [openml:40686, openml:40687, openml:40702, openml:46174, openml:44966, uci:89]
     derivations: []
 
   - id: cpu_activity
     evidence: [issue167, same_name, source_link]
     # issue 167 groups cpu_act with cpu_small (the same machine logs, fewer columns).
     members: [openml:197, openml:573, openml:761, openml:43981, openml:43982, openml:43990,
-              openml:44007, openml:44132, openml:45029, openml:227, openml:562, openml:735]
+              openml:44007, openml:44132, openml:45029, openml:227, openml:562, openml:735,
+              openml:44978]
     derivations:
       - parent: openml:197
         child: openml:761
@@ -205,8 +210,8 @@ families:
 
   - id: mfeat
     evidence: [same_name, source_link]
-    # Five feature sets of the same 2,000 digit images (UCI "Multiple Features").
-    members: [openml:12, openml:14, openml:16, openml:18, openml:22]
+    # Six feature sets of the same 2,000 digit images (UCI "Multiple Features").
+    members: [openml:12, openml:14, openml:16, openml:18, openml:22, openml:40979]
     derivations: []
 
   - id: space_ga

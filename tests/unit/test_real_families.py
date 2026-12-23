@@ -100,3 +100,27 @@ def test_committed_groups_match_the_benchmark_split() -> None:
     assert rf.leakage_group(fams["credit_g"].members, split) == "train_val"
     assert rf.leakage_group(fams["wine_quality"].members, split) == "test"
     assert rf.leakage_group(fams["glass"].members, split) == "unseen"
+
+
+def test_registry_bases_sharing_a_source_page_are_listed() -> None:
+    """A benchmark base whose source page matches a family member's is in that family
+    (or is explicitly excluded). This caught four missed members on 2026-12-23."""
+    from benchmark.base_tables import is_specific_source_url, load_registry, normalize_url
+
+    fams = rf.load_families()
+    family_of = fams.family_of()
+    excluded = {m for ex in fams.excluded for m in ex.members}
+    url_family: dict[str, str] = {}
+    tables = load_registry().tables
+    for t in tables:
+        u = normalize_url(t.original_data_url)
+        if u and is_specific_source_url(u) and t.id in family_of:
+            url_family.setdefault(u, family_of[t.id])
+    missing = [
+        (t.id, url_family[u])
+        for t in tables
+        if (u := normalize_url(t.original_data_url)) in url_family
+        and t.id not in family_of
+        and t.id not in excluded
+    ]
+    assert missing == []
