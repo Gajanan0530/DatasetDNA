@@ -260,6 +260,6 @@ def group_bootstrap(
         low=low,
         high=high,
         level=level,
-        n_boot=n_boot,
+        n_boot=int(n_boot),
         n_valid=n_valid,
     )
