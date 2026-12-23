@@ -2,6 +2,13 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
+
+**Plan approved (2026-12-23):** D-049. Loop 13 (`eval/metrics.py`), SimClone, the single guarded test run, figures, error analysis, `make eval`.
+
+**Module loop 13: `eval/metrics.py` (OWNER)**
+- Brief: `docs/briefs/metrics.md`. Waiting for the owner's design choices.
+
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
