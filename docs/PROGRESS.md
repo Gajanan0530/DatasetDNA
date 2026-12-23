@@ -49,6 +49,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Checks (Linux, 2026-12-23):** full suite 1,320 passed, 1 failed (golden false friend C, the known limit in D-048); ruff check, format check and mypy clean (141 source files); `make eval` reproduced every result and figure. The owner's Windows run is still to do.
 
+**Owner's Windows run (2026-12-23):** full suite 1,314 passed, 7 skipped (the golden Phase 4 tests skip there, since that machine has no frozen bundle). `eval.reproduce_eval` stopped on Windows with "2085 pairs have no cached features": the data steps need the local caches, which only this machine has. Fixes:
+- `make eval` now lists the missing caches and then checks what needs no data: it redraws the figures from the committed JSON and compares them byte for byte;
+- the figures were drawn in a font only this machine had (Inter), so the bytes would differ by OS. They now use DejaVu Sans, which ships with matplotlib, and were redrawn. Both modes pass here ("reproduced: every figure" with an empty cache; "reproduced: 3 result files, the test run and every figure" with the caches).
+
+**Phase 5 approved by the owner on 2026-12-23** (D-054).
+
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
