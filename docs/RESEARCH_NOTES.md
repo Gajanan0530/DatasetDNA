@@ -99,3 +99,12 @@ Plan: download Parquet only. The licence field there reads "Public".
 - https://archive.ics.uci.edu/dataset/45/heart+disease is licensed CC BY 4.0, DOI 10.24432/C52P4X.
 - **Not verified:** a site-wide default license. The license will be recorded per dataset.
 - `ucimlrepo` 0.0.7 (source read, not run): `ucimlrepo/fetch.py` calls https://archive.ics.uci.edu/api/dataset and https://archive.ics.uci.edu/api/datasets/list. Files come from https://archive.ics.uci.edu/static/public/... All of these are on one allowed host.
+
+**Checked in Phase 6 (2026-12-23), by direct requests from this environment:**
+- `https://archive.ics.uci.edu/api/dataset?id=<id>` returns JSON with `uci_id`, `name`, `repository_url`, `data_url`, `num_instances`, `num_features`, `target_col` and more. It has **no licence field**.
+- The licence is on the dataset page (`https://archive.ics.uci.edu/dataset/<id>`, which redirects to a page with a slug) as a Creative Commons link, for example `creativecommons.org/licenses/by/4.0/legalcode`. All 19 UCI tables used in the real-family list show CC BY 4.0.
+- `https://archive.ics.uci.edu/api/datasets/list?filter=python` lists the 210 datasets that UCI serves as one CSV (`/static/public/<id>/data.csv`, with a header row).
+- UCI's heart disease entry (45) serves only the processed Cleveland file as its CSV. Solar flare (89) stacks its two original files (323 + 1,066 rows). Poker hand (158) stacks train and test (1,025,010 rows).
+
+## PMLB in Phase 6
+- `github.com/EpistasisLab/pmlb` files and the PMLB data host were refused by this environment's network (HTTP 403 or 404) on 2026-12-23. PMLB issue 167 is still used as documentation (read in Phase 1). Four PMLB uploads exist on OpenML ("<name>-pmlb" in the description: 40664 car-evaluation, 40702 flare, 40710 cleve, 40711 cleveland-nominal), and those are used.
