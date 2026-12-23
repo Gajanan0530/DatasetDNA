@@ -1,8 +1,8 @@
 {
   "provenance": {
-    "created_utc": "2026-12-23T16:10:53+00:00",
-    "git_dirty": false,
-    "git_sha": "a39b8dcd8891704fcf40ca30815d2c17c0c34d59",
+    "created_utc": "2026-12-23T16:25:20+00:00",
+    "git_dirty": true,
+    "git_sha": "c61ee7b6ca51a615443b98bbae2efb79c3f543a9",
     "seed": 20260101
   },
   "result": {
@@ -556,7 +556,12 @@
           },
           "unsketched_pairs": 0
         },
-        "hand_check": null,
+        "hand_check": {
+          "n": 30,
+          "no_called_related": 14,
+          "unsure_called_related": 0,
+          "yes_called_related": 10
+        },
         "name_reliance": {
           "min_value_containment": 0.9,
           "names_0.2_to_0.8": {
@@ -1129,7 +1134,12 @@
           },
           "unsketched_pairs": 0
         },
-        "hand_check": null,
+        "hand_check": {
+          "n": 30,
+          "no_called_related": 11,
+          "unsure_called_related": 0,
+          "yes_called_related": 10
+        },
         "name_reliance": {
           "min_value_containment": 0.9,
           "names_0.2_to_0.8": {

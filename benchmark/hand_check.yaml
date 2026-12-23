@@ -1,153 +1,153 @@
 # Owner's verdicts on the Phase 6 hand check (docs/HAND_CHECK.md). Data only.
-# related: yes | no | unsure    parent: <id> or null    note: why
+# related: "yes" | no | unsure    parent: <id> or null    note: why
 edges:
   - a: openml:49
     b: openml:963
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "Siblings, not parent/child. OpenML 49's own source page names the original UCI heart-disease donation (Aha, July 1988) as one package covering four sites: Cleveland Clinic, Hungarian Institute of Cardiology, Univ. Hospital Zurich, and Univ. Hospital Basel/Long Beach VA. 963 is Hungarian data (binarized v2 of 51), from the same documented donation, just a different hospital's cohort."
   - a: openml:194
     b: openml:858
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "Same as above: cleveland (194) and hungarian (858, binarized v2 of 231) both trace to the single 1988 four-site UCI heart-disease donation. Different hospitals, same documented source package."
   - a: openml:194
     b: openml:231
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "cleveland (194) and hungarian v1 (231): both explicitly named together on the original UCI donation page (cleveland.data, hungarian.data, long-beach-va.data, switzerland.data, one directory, Aha 1988)."
   - a: openml:49
     b: openml:51
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "heart-c (49) and heart-h v1 (51): same four-site 1988 UCI donation, confirmed on both pages."
   - a: openml:49
     b: openml:858
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "heart-c (49) and hungarian v2/binarized (858, derived from 231): same documented source package."
   - a: openml:231
     b: openml:49
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "Same pair as #3/#4, reversed order. Same documented source package."
   - a: openml:1053
     b: openml:1063
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "jm1 and kc2 are both NASA MDP defect sets curated by Mike Chapman, but from different software projects (jm1: real-time predictive ground system; kc2: science data processing). Shared McCabe/Halstead column schema explains the high score; no documented common source. Same reasoning already used to exclude the kc1/kc2 pair in real_families.yaml."
   - a: openml:1485
     b: openml:41144
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "madelon and madeline are both from the ChaLearn/AutoML challenge umbrella (automl.chalearn.org), but neither page names the other or says one derives from the other — they're two of ~30 independent challenge tasks, not the same underlying data."
   - a: openml:1053
     b: openml:1068
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "jm1 (ground system) and pc1 (satellite flight software) are different NASA MDP projects; shared metric-schema false positive, same as #7."
   - a: openml:194
     b: openml:51
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "cleveland (194) and heart-h v1 (51): same four-site 1988 UCI donation."
   - a: openml:1067
     b: openml:1068
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "kc1 (storage management / ground data processing) and pc1 (satellite flight software) are different NASA MDP projects. kc1's own metadata oddly links to the kc2 page as its original_data_url, but that's the known hygiene issue already excluded for the kc1/kc2 pair — it doesn't connect kc1 to pc1."
   - a: openml:194
     b: openml:963
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "cleveland (194) and hungarian v2/binarized (963, derived from 51): same four-site 1988 UCI donation."
   - a: openml:42731
     b: openml:44989
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "house_sales and kings_county both cite the identical external source: Kaggle user harlfoxem, dataset 'housesalesprediction'. No page says which was uploaded from the other, so no parent is scored — likely two independent re-uploads of the same Kaggle file."
   - a: openml:1049
     b: openml:1050
-    related: null
+    related: "yes"
     parent: null
-    note: ""
+    note: "pc4 and pc3 both describe themselves, verbatim, as 'flight software for earth orbiting satellite', and pc4's metadata source-link points at the pc1 page (same family). This matches the well-known Shepperd et al. (2013) finding, cited on both pages, that PC1-PC5 are releases of the same NASA flight-software product. No source states which release came first, so no parent."
   - a: openml:1480
     b: openml:40498
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "ilpd (Indian Liver Patient Dataset) and wine-quality-white are unrelated domains (liver diagnostics vs. wine chemistry); the match is a coincidental row/column-count pairing."
   - a: openml:41146
     b: openml:41167
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "sylvine and dionis are both independent ChaLearn AutoML challenge datasets (same umbrella as madelon/madeline), neither page names the other or claims derivation."
   - a: openml:1485
     b: openml:41142
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "madelon (NIPS 2003 feature-selection challenge) and christine (ChaLearn AutoML challenge) are from different challenges entirely; no documented link between them."
   - a: openml:1063
     b: openml:1068
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "kc2 (science data processing) and pc1 (satellite flight software): different NASA MDP projects, same false-positive pattern as #7/#9/#11."
   - a: openml:40996
     b: openml:554
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Fashion-MNIST was deliberately built as a drop-in format replacement for MNIST (same 28x28/785-column shape, same 10 classes) but the image content (clothing vs. handwritten digits) is unrelated. No lineage, just matching format."
   - a: openml:1053
     b: openml:1067
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "jm1 (ground system) and kc1 (storage management/ground data processing): different NASA MDP projects, same pattern as the other cross-project NASA pairs."
   - a: openml:41142
     b: openml:41144
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "christine and madeline are both independent ChaLearn AutoML challenge datasets; no documented link."
   - a: openml:1462
     b: openml:1510
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "banknote-authentication (forged currency image features) and wdbc (breast cancer diagnostics) are unrelated domains; coincidental numeric similarity only."
   - a: openml:37
     b: openml:40701
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Pima diabetes and telecom churn are unrelated domains."
   - a: openml:40701
     b: openml:43063
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Telecom churn and 'Diabetes' (43063) are unrelated domains regardless of what 43063 itself actually is (see the real_families.yaml note below)."
   - a: openml:1590
     b: openml:37
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Adult (census income) and Pima diabetes are unrelated domains; matched only by openml:1590 being a large table paired against several smaller ones."
   - a: openml:1590
     b: openml:43063
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Adult (census income) and 'Diabetes' (43063) are unrelated domains."
   - a: openml:1480
     b: openml:1487
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "ilpd (liver diagnostics) and ozone-level-8hr (air-quality readings) are unrelated domains."
   - a: openml:40996
     b: openml:41158
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Fashion-MNIST (clothing images) and gina (a digit-recognition task historically built from real MNIST digits) are unrelated to each other even though gina may itself trace back to real MNIST — that lineage, if any, is to openml:554, not to Fashion-MNIST."
   - a: openml:1596
     b: openml:41156
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Covertype (forest cartographic classification) and ada (a census/income-style challenge dataset) are unrelated domains."
   - a: openml:40978
     b: openml:41156
-    related: null
+    related: "no"
     parent: null
-    note: ""
+    note: "Internet-Advertisements (web ad image/URL features) and ada are unrelated domains."

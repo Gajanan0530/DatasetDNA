@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T16:25:02+00:00",
+    "git_dirty": true,
+    "git_sha": "c61ee7b6ca51a615443b98bbae2efb79c3f543a9",
+    "seed": 20260101
+  },
+  "result": {
+    "k": 30,
+    "no": 20,
+    "precision_judged": 0.3333,
+    "precision_judged_ci95": [
+      0.1923,
+      0.5122
+    ],
+    "precision_strict": 0.3333,
+    "precision_strict_ci95": [
+      0.1923,
+      0.5122
+    ],
+    "unsure": 0,
+    "with_parent": 0,
+    "yes": 10
+  }
+}

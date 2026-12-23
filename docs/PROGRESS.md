@@ -13,7 +13,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Three negative results logged: low-cardinality tables are not searchable, the model leans on column names, documented changes are rarely named.
 - Hand-check sheet ready: `docs/HAND_CHECK.md`, verdicts go in `benchmark/hand_check.yaml` (owner).
 - Cross-hub: UCI registry of 130 tables (`results/phase6_uci_registry.json`), benchmark v3-uci with 1,950 pairs (`results/benchmark_v3-uci_stats.json`). UCI model trained on train+val (1,665 pairs, 111 bases) with the owner's `train.py` unchanged; its own CV related F1 is 0.9884. On the real OpenML families it finds 0.5747 of unseen-family pairs (frozen model: 0.5632); direction 0.625 on 8 decided steps (frozen: 0.9 on 10). `results/phase6_cross_hub.json`.
-- Waiting on: the owner's hand-check verdicts, then precision@30 for both models.
+- Hand check done by the owner (D-059): precision@30 is 0.3333 (95% interval 0.1923 to 0.5122), 10 related of 30. Of the 10 related edges, both models call all 10 related; of the 20 not related, the frozen model calls 14 related and the UCI model 11.
 
 ## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
 
