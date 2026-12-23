@@ -10,7 +10,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/metrics.md`. The owner chose the base-level bootstrap, `None` when undefined, and skipping undefined redraws (D-050).
 - Contract v1.0: `docs/contracts/metrics.md`. Tests: `tests/unit/test_metrics.py` and `tests/property/test_metrics_props.py` (48 test cases).
 - The tests were checked against a throwaway implementation, then deleted (D-026). The first run missed 2 of 21 planted bugs: a missing shape check (a length-1 array broadcasts silently) and groups taken in first-seen order instead of sorted order (the test groups happened to be sorted). Tests for both were added; then 21 of 21 were caught.
-- Waiting for the owner's implementation.
+- Implementation: written by owner (85dc950). Strict owner tests 48 of 48 pass, also with warnings turned into errors; full strict suite 1,255 passed (golden C deselected, D-048); ruff check, format check and mypy clean; CI green.
+- Review round 1 (2026-12-23): 2 findings, both small; no correctness bugs. The bootstrap follows section 7 step by step (sorted groups, one generator, whole groups concatenated in pick order), F1 uses the `2·tp` form, and undefined scores are `None` everywhere.
+  1. Small risk: `_check_binary_1d` casts any array to float before checking. So text such as `["1", "0"]` is accepted, and complex values are accepted with the imaginary part dropped (`1j` is read as 0, with only a warning). The contract allows only 0/1 or `True`/`False`. Suggest checking the array's kind (bool, integer or float) before the cast.
+  2. Small risk: `n_boot` given as a NumPy integer (`np.int64(1000)`, for example from a config or an array) is refused. This is the same situation as loop 11's bin count (214b0ef). Suggest accepting NumPy integers too, still refusing `bool`.
 
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
