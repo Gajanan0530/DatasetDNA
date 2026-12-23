@@ -8,15 +8,16 @@ Design choices (D-042):
    trained on every row as given (target: "a is parent") and swapped
    (target: "b is parent"), and the predicted chance is
    ``p = 0.5 + (q(f) - q(swap(f))) / 2``. Swapping the two tables then
-   turns ``p`` into exactly ``1 - p`` by construction, and a pair whose
-   features don't change under the swap (identical tables) scores exactly
-   0.5, because ``q(f) - q(f)`` is exactly zero: content alone can't say
-   which copy came first, so the model says so.
+   turns ``p`` into ``1 - p`` by construction (up to floating-point
+   rounding), and a pair whose features don't change under the swap
+   (identical tables) scores *exactly* 0.5, because ``q(f) - q(f)`` is
+   exactly zero: content alone can't say which copy came first, so the
+   model says so.
 2. All PARENT_OF pairs (parent_child, grandparent, merge) train the model;
    the caller decides which rows that includes.
-3. The abstain threshold lives in a standalone ``decide`` function, not in
-   this module: it is meant to be chosen later, on calibrated chances
-   (loop 11/12), not baked in here.
+3. The abstain threshold is not stored in this module: ``decide`` takes it
+   as an argument, so it can be chosen later, on calibrated chances
+   (loop 11/12), rather than baked in here.
 
 ``XGB_PARAMS`` and ``swap_features`` are reused from ``relation.py`` (loop
 9), not copied, so there is one source of truth for both.
