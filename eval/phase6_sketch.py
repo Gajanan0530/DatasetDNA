@@ -26,7 +26,13 @@ import pandas as pd
 import yaml
 
 from benchmark import real_families as rf
-from benchmark.base_tables import BaseTable, cache_path, is_publishable, load_registry
+from benchmark.base_tables import (
+    BaseTable,
+    cache_path,
+    has_parquet_footer,
+    is_publishable,
+    load_registry,
+)
 from benchmark.generate import normalize_frame
 from benchmark.openml_source import HttpClient
 from benchmark.openml_source import describe as openml_describe
@@ -247,16 +253,27 @@ def run(
         bases = {
             tid: base_info(t, family_of.get(tid), split.get(tid)) for tid, t in registry.items()
         }
+        # OpenML's own copies of two bases are truncated (docs/NEGATIVE_RESULTS.md); the
+        # benchmark skipped them, and so does this index.
+        broken = {
+            tid
+            for tid, t in registry.items()
+            if not has_parquet_footer(cache_path(t, settings.data_cache_dir))
+        }
         jobs = [
             (tid, str(cache_path(t, settings.data_cache_dir)))
             for tid, t in sorted(registry.items())
-            if tid not in have
+            if tid not in have and tid not in broken
         ]
         with get_context("spawn").Pool(workers) as pool:
             for tid, sk, shape, secs in pool.imap_unordered(_sketch_base, jobs):
                 store_sketch(store, bases[tid], sk, shape, secs)
                 log.info("base_sketched", extra={"id": tid, "seconds": round(secs, 1)})
         for tid, info in sorted(bases.items()):
+            if tid in broken:
+                info.status, info.reason = "skipped", "truncated Parquet file on OpenML"
+                infos.append(info)
+                continue
             meta = store.meta(tid)
             info.n_rows, info.n_cols = int(str(meta["n_rows"])), int(str(meta["n_cols"]))
             info.status = "ok"
