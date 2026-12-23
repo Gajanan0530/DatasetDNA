@@ -65,7 +65,8 @@ def _check_metric_input(p: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.nd
 
 
 def _check_n_bins(n_bins: int) -> None:
-    if not isinstance(n_bins, int) or n_bins < 1:
+    is_int = isinstance(n_bins, (int, np.integer)) and not isinstance(n_bins, bool)
+    if not is_int or n_bins < 1:
         raise ValueError(f"n_bins must be an integer >= 1, got {n_bins!r}")
 
 
