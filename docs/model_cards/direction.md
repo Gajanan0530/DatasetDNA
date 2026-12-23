@@ -1,6 +1,6 @@
 # Model card: direction model (Phase 4)
 
-Every number below comes from `results/phase4_validation.json` (git SHA `c6ce2a5`, seed 20260101, clean tree). Where no committed file has a number, the card says "not yet measured".
+Cross-validation numbers come from `results/phase4_validation.json` (git SHA `c6ce2a5`, seed 20260101, clean tree). Test numbers come from `results/phase5_test.json` (written at `f8fdf5e`, clean tree), the single frozen test run (D-049). Where no committed file has a number, the card says "not yet measured".
 
 ## What it does
 For a parent-child pair, the model estimates which table is the parent, or abstains. It reads sketches only.
@@ -35,6 +35,19 @@ The same 1,390 PARENT_OF pairs of benchmark v2 train+val as the relation model (
 **Baseline: "the bigger table is the parent".** Accuracy 0.7818 with abstain 0.3108.
 
 **Ablations.** Without the shape features, accuracy drops to 0.7973. Without any other single group it stays between 0.8814 and 0.8860. Much of the signal is size.
+
+## Test split (the single frozen run)
+240 parent pairs from 24 unseen bases, threshold 0.63 frozen. 95% intervals redraw whole bases (D-050).
+
+| Metric | Value | D-038 aim |
+|---|---|---|
+| Accuracy on decided pairs (194) | 0.9278 [0.8872, 0.9637] | ≥ 0.80 |
+| Abstain rate | 0.1917 [0.1417, 0.2375] | ≤ 0.20 |
+| Shuffle-only exact copies (7) | abstain 1.0 | undecidable by design |
+| Excluding those copies | accuracy 0.9278, abstain 0.1674 | none set |
+| Confidence calibration | ECE 0.0487 | none set |
+
+The abstain rate meets the aim, but its interval reaches past 0.20. The baseline "bigger table is the parent" gets 0.7716 with abstain 0.325. Figure: `results/figures/reliability.png` (right panel).
 
 ## Known limits
 - **Exact copies.** Content-identical copies (shuffles) can never get a direction from content. Upload dates could help on real hubs, but dates are left out of training because benchmark tables have none (D-039).

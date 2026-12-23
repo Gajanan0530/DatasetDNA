@@ -1,6 +1,6 @@
 # Model card: relation model (Phase 4)
 
-Every number below comes from `results/phase4_validation.json` (git SHA `c6ce2a5`, seed 20260101, clean tree). Where no committed file has a number, the card says "not yet measured".
+Cross-validation numbers come from `results/phase4_validation.json` (git SHA `c6ce2a5`, seed 20260101, clean tree). Test numbers come from `results/phase5_test.json` (written at `f8fdf5e`, clean tree), the single frozen test run (D-049). Where no committed file has a number, the card says "not yet measured".
 
 ## What it does
 Given two tables A and B, the model estimates:
@@ -69,11 +69,31 @@ It reads sketches only, never raw rows.
 
 **Feature-group ablations.** Each group was set to missing and the whole cross-validation rerun. Related AUC stays between 0.9898 (without shape) and 0.9974 (without alignment).
 
+## Test split (the single frozen run)
+360 pairs from 24 bases never seen in training, scored once with the frozen bundle (D-048). Each value has a 95% interval from a bootstrap that redraws whole bases (D-050).
+
+| Metric | Model | D-038 aim |
+|---|---|---|
+| F1 | 0.9948 [0.9896, 0.9983] | ≥ 0.85 |
+| AUC | 0.9974 [0.9905, 1.0] | ≥ 0.90 |
+| ECE (10 bins) | 0.0098 [0.0042, 0.0198] | ≤ 0.05 |
+| Brier | 0.0071 [0.001, 0.0154] | none set |
+| False friends predicted related | 0.0833 [0.0, 0.2083] (of 24) | ≤ 0.20 |
+
+**Baselines on test (F1 / AUC):** SimClone (reimplemented, D-051) 0.9612 / 0.9585, and it calls 0.75 of false friends related; value overlap 0.9628 / 0.928; column names 0.9568 / 0.7843; shape 0.9379 / 0.6932; always related F1 0.8889. Cut-offs and SimClone's forest were fitted on train+val only.
+
+**Edge type on test.** Accuracy 0.8944 [0.8639, 0.9222]. 28 of 48 siblings were called PARENT_OF.
+
+**Labels on test (F1).** ROW_SUBSET 0.9455, NUMERIC_TRANSFORM 0.8691, COLUMN_SUBSET 0.8571, NOISE 0.8438, MERGE 0.8235, RECODE 0.5862, EXACT_COPY 0.5833 (11 positives), TARGET_CHANGE 0.0. Macro F1 0.6886 [0.6366, 0.734].
+
+Figures: `results/figures/reliability.png`, `edge_confusion.png`, `label_f1.png`, `baselines_auc.png`. Mistakes: `docs/FAILURE_GALLERY.md`.
+
 ## Known limits
 - **Golden false friend.** The golden false friend C is predicted related (`docs/NEGATIVE_RESULTS.md`). Same names, same value domain and few columns leave the features little to separate it.
 - **TARGET_CHANGE.** It is almost never found.
 - **Grouping.** Unrelated pairs borrow table B from another base, so that base can appear in training folds (D-045). This makes unrelated pairs slightly easier.
-- **Real hub tables.** Performance on real hub tables is not yet measured. Phase 5 runs the frozen test split, and Phase 8 runs real hubs.
+- **Siblings.** On both cross-validation and test, most sibling pairs are called parent-child.
+- **Real hub tables.** Performance on real hub tables is not yet measured (Phase 8).
 
 ## Evidence
 `datasetdna/models/evidence.py` explains each prediction with TreeSHAP values (D-046):

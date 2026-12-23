@@ -39,6 +39,16 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - baselines (related F1, AUC): SimClone 0.9612, 0.9585 (false friends related 0.75); value overlap 0.9628, 0.928; column names 0.9568, 0.7843; always related F1 0.8889; bigger-is-parent direction accuracy 0.7716 with abstain 0.325.
 - Guard checked: a second plain run is refused; `--rerun-identical` reproduces the file exactly.
 
+**Error analysis (assistant):** `eval/phase5_errors.py` reads the test run's saved predictions (no re-scoring; it first checks they give the committed F1) and writes `results/phase5_error_analysis.json` and `docs/FAILURE_GALLERY.md` (22346ea code, 08924df result). Totals: 3 related-or-not mistakes, 38 edge-type mistakes, 14 wrong directions, 46 undecided parent pairs. The 2 most confident false positives are false friends; most sibling mistakes are siblings called parent-child. Tests: `tests/unit/test_phase5_errors.py` (4).
+
+**Figures (assistant):** `eval/phase5_figures.py`, drawn from committed JSON only: `results/figures/reliability.png`, `edge_confusion.png`, `label_f1.png`, `baselines_auc.png`, `ablations.png` (deb7b8e). Byte-identical on a second run. New dev dependency: `matplotlib`. Tests: `tests/unit/test_phase5_figures.py` (2).
+
+**Phase 4 validation on the owner's metrics:** `eval/phase4_validation.py` now uses `eval/metrics.py` for precision, recall, F1 and fold spread. Rerun: the result equals the committed `results/phase4_validation.json` in every field (provenance aside), and the frozen bundle's SHA-256 is unchanged. A rerun no longer overwrites the bundle; it checks that the retrained model predicts exactly what the frozen one does (D-053).
+
+**`make eval` (assistant):** `eval/reproduce_eval.py` reruns Phase 4 validation, the SimClone CV, the test-run re-check, the error analysis and the figures into a scratch folder, and compares each with the committed file. Result on this machine: "reproduced: 3 result files, the test run and every figure". `make eval-write` rewrites them. Needs the local caches; rebuilding from nothing is `make reproduce` (Phase 11).
+
+**Checks (Linux, 2026-12-23):** full suite 1,320 passed, 1 failed (golden false friend C, the known limit in D-048); ruff check, format check and mypy clean (141 source files); `make eval` reproduced every result and figure. The owner's Windows run is still to do.
+
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.

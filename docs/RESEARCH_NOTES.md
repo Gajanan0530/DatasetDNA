@@ -41,6 +41,7 @@ Source: https://arxiv.org/abs/2407.01619
 - Tasks: finding unionable, joinable and subset table pairs, and table search.
 - Code: https://github.com/ibm/tabsketchfm. LakeBench is cited as https://arxiv.org/abs/2307.04217.
 - **Not verified:** the code license. The GitHub API refused that repository from this session, and the paper states no license. It is a stretch baseline (Phase 5).
+- **Phase 5 decision:** left out. The license is still not verified, and it answers a different question (discovery: unionable, joinable, subset), not lineage with direction. SimClone is the published baseline instead (D-051).
 
 ## PMLB duplicate datasets: issue 167
 Source: https://github.com/EpistasisLab/pmlb/issues/167
