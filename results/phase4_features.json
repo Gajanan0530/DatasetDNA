@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-23T06:34:27+00:00",
+    "git_dirty": false,
+    "git_sha": "60b785f30b5b43ec1acf554731fcdf6373b38d66",
+    "seed": 20260101
+  },
+  "result": {
+    "by_edge": {
+      "PARENT_OF": 1390,
+      "SIBLING": 278,
+      "UNRELATED": 417
+    },
+    "corpus": {
+      "failed_pairs": [],
+      "n_hidden_name_copies": 1251,
+      "n_tables": 2255,
+      "sketch_seconds_max": 383.294,
+      "sketch_seconds_median": 0.732
+    },
+    "n_features": 51,
+    "n_groups": 139,
+    "n_pairs": 2085,
+    "names_hash": "e47381d491076e12",
+    "nan_share_by_group": {
+      "alignment": 0.0015,
+      "names": 0.009,
+      "rows": 0.6451,
+      "shape": 0.0142,
+      "value": 0.0105
+    },
+    "splits": [
+      "train",
+      "val"
+    ],
+    "timing_seconds_per_pair": {
+      "max": 58.8315,
+      "median": 0.0188,
+      "p95": 10.2969,
+      "total": 3234.5
+    }
+  }
+}
