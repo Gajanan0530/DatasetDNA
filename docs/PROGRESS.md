@@ -2,7 +2,7 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
-## Phase 4: features and models (started 2026-12-22), branch `Caesar/phase-4-models`
+## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 
 **Plan approved (2026-12-22):** D-039. XGBoost, ECE and Brier in `calibrate.py`, W&B offline.
 
@@ -39,7 +39,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Weak results logged:** golden C; siblings mostly called PARENT_OF; TARGET_CHANGE recall 0.0122; F1 flattered by the class mix; direction leans on shape.
 - **Tests:** full suite 1,207 passed, 1 failed (golden C, expected); ruff, format check and mypy clean.
 - **Windows run by the owner (2026-12-23):** 1,201 passed, 7 skipped (Phase 4 golden, no bundle on that machine), in 11 min 27 s. The first attempt hung in `test_tracking.py`: on Windows, W&B reaches its local helper over `localhost`, which the test's network guard blocked. Fixed in 0b15794 (loopback allowed, everything else still blocked).
-- **Exit gate:** validation metrics reported and models frozen. **Human checkpoint pending:** the owner reviews the validation numbers. The test split was not touched.
+- **Exit gate:** validation metrics reported and models frozen. **Human checkpoint passed:** the owner reviewed the validation numbers and approved Phase 4 on 2026-12-23, keeping golden C as a known limit (D-048). The test split was not touched.
 
 **Module loop 12: `models/train.py` (OWNER)**
 - Brief: `docs/briefs/train.md`. The owner chose cross-fitted calibration, the highest threshold within the abstain budget, and a pickle plus JSON sidecar (D-044).
