@@ -27,7 +27,17 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **SimClone baseline (assistant):** `eval/baselines/simclone.py` reimplements SimClone (arXiv 2407.12802) from the paper: 14 pooled similarity features and a random forest. Six deviations, in D-051. `eval/phase5_simclone.py` scores it with the same grouped folds as `models/train.py` (checked identical). Result: `results/phase5_simclone_cv.json` (written clean at 819c944): related F1 0.959, AUC 0.9479, ECE 0.0307, false friends predicted related 0.6115, 0 feature failures on 2,085 pairs. Tests: `tests/unit/test_simclone.py` (13).
 
-**Test run script (assistant):** `eval/phase5_test_run.py` with 9 guard tests (`tests/unit/test_phase5_test_run.py`). Not run yet; it runs once, after the owner says "go".
+**Test run script (assistant):** `eval/phase5_test_run.py` with 9 guard tests (`tests/unit/test_phase5_test_run.py`).
+
+**Single frozen test run (2026-12-23, after the owner said "go"):** `results/phase5_test.json` (2830704, written clean at f8fdf5e). 360 pairs, 24 bases, 0 unsketched. Values with base-level 95% intervals:
+- related: F1 0.9948 [0.9896, 0.9983], AUC 0.9974 [0.9905, 1.0], ECE 0.0098 [0.0042, 0.0198];
+- direction: accuracy 0.9278 [0.8872, 0.9637] on 194 decided pairs, abstain 0.1917 [0.1417, 0.2375]; all 7 shuffle-only copies abstained;
+- false friends predicted related: 0.0833 [0.0, 0.2083] (24 pairs);
+- all six D-038 aims met;
+- edge type accuracy 0.8944; 28 of 48 SIBLING pairs were called PARENT_OF;
+- labels macro F1 0.6886; TARGET_CHANGE recall 0.0, RECODE recall 0.4595;
+- baselines (related F1, AUC): SimClone 0.9612, 0.9585 (false friends related 0.75); value overlap 0.9628, 0.928; column names 0.9568, 0.7843; always related F1 0.8889; bigger-is-parent direction accuracy 0.7716 with abstain 0.325.
+- Guard checked: a second plain run is refused; `--rerun-identical` reproduces the file exactly.
 
 ## Phase 4: features and models (started 2026-12-22, approved 2026-12-23), branch `Caesar/phase-4-models`
 

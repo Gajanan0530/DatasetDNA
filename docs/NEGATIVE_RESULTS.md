@@ -79,3 +79,16 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-23, Phase 5: Phase 2 tests missed subnormal numbers
 - **Happened:** 21 of 360 test pairs could not be sketched: a subnormal value (non-zero, below about 2.2e-308) made `round_to_step` return NaN. The Phase 2 property tests drew floats in ordinary ranges, and no train+val table held such a value.
 - **Learned:** property tests for numeric code should include the float extremes (subnormals, the largest finite values, signed zero). Fixed in hashing v1.2 (D-052); the tests now cover subnormal steps and values.
+
+## 2026-12-23, Phase 5 test run: siblings are mostly called parent and child
+- **Happened:** on the test split, 28 of 48 SIBLING pairs were predicted PARENT_OF; only 19 were right (`model.edge_type` in `results/phase5_test.json`). Edge-type accuracy is 0.8944 overall.
+- **Learned:** two children of one base look like a parent and child to the features, since one often holds a subset of the other's values. The related-vs-unrelated answer is unaffected, but the edge type for sibling pairs should be read with care. A feature comparing both tables against a shared, missing parent would be needed.
+
+## 2026-12-23, Phase 5 test run: TARGET_CHANGE still never found, RECODE half missed
+- **Happened:** TARGET_CHANGE recall 0.0 on 17 positives (AUC 0.7932); RECODE recall 0.4595 on 37 (`model.labels_on_parent_pairs`). Labels macro F1 0.6886.
+- **Learned:** the same weakness as in cross-validation (Phase 4 entry above) holds on unseen bases, so it is not overfitting; it needs a per-column feature.
+
+## 2026-12-23, Phase 5 test run: SimClone calls most false friends related
+- **Happened:** SimClone's related F1 is 0.9612 on test, but it predicts 0.75 of false friends as related (model: 0.0833).
+- **Learned:** value-overlap methods cannot tell look-alike tables from real copies; this is the case DatasetDNA's name, shape and alignment features exist for.
+
