@@ -22,6 +22,8 @@ Writes `results/phase4_validation.json` (aggregates only, no names or values):
 - trivial baselines on the same folds;
 - feature-group ablations: the group's columns set to missing, full CV rerun.
 
+The summary is also logged to offline W&B (`eval/tracking.py`), unless `--no-wandb`.
+
 The final bundle is saved under the gitignored `data/cache/models/`; its SHA-256 is
 recorded so the frozen model can be matched to this result.
 """
@@ -310,6 +312,7 @@ def main(argv: Sequence[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__.split("\n")[0] if __doc__ else None)
     parser.add_argument("--no-write", action="store_true")
     parser.add_argument("--no-ablations", action="store_true")
+    parser.add_argument("--no-wandb", action="store_true", help="skip the offline W&B log")
     args = parser.parse_args(argv)
     configure_logging()
     provenance = stamp()
@@ -318,6 +321,13 @@ def main(argv: Sequence[str] | None = None) -> None:
         print(json.dumps(result, indent=2, sort_keys=True))
     else:
         print(write_result(RESULT_NAME, result, provenance=provenance))
+    if not args.no_wandb:
+        from eval.tracking import log_run
+
+        summary = {k: result[k] for k in ("related", "direction", "targets_d038", "baselines")}
+        summary["related"] = {k: v for k, v in summary["related"].items() if "reliability" not in k}
+        config = {"seed": provenance["seed"], "git_sha": provenance["git_sha"], **result["cv"]}
+        log_run(RESULT_NAME, config, summary)
 
 
 if __name__ == "__main__":

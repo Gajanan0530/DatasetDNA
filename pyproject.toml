@@ -31,6 +31,7 @@ dev = [
     "pandas-stubs>=2.2",
     "types-pyyaml>=6.0",
     "scipy-stubs>=1.18.1.1",
+    "wandb>=0.19",
 ]
 
 [build-system]
