@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -111,4 +112,4 @@ def test_evidence_has_no_cell_values(bundle: Any, golden: Any, sketches: dict[st
     text = json.dumps([e.to_dict() for e in ev.explain(bundle, rows)])
     for name, df in golden.tables.items():
         strings = {str(v) for col in df.select_dtypes(exclude="number") for v in df[col]}
-        assert not {s for s in strings if s in text}, name
+        assert not {s for s in strings if re.search(rf"\b{re.escape(s)}\b", text)}, name

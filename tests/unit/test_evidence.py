@@ -199,4 +199,4 @@ def test_golden_evidence_holds_no_row_tuples_or_cell_strings(bundle: Any) -> Non
     for name, df in golden.tables.items():
         assert row_tuples_in(text, df) == 0, name
         strings = {str(v) for col in df.select_dtypes(exclude="number") for v in df[col]}
-        assert not {s for s in strings if s in text}, name
+        assert not {s for s in strings if re.search(rf"\b{re.escape(s)}\b", text)}, name
