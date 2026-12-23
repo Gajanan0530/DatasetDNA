@@ -10,7 +10,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/calibrate.md`. The owner chose Platt scaling everywhere, ECE with 10 equal-width bins, and a symmetric option for direction (D-043).
 - Contract v1.0: `docs/contracts/calibrate.md`. Tests: `tests/unit/test_calibrate.py` and `tests/property/test_calibrate_props.py` (50 test cases).
 - The tests were checked against a throwaway implementation, then deleted (D-026). The oracle showed a contract gap: scikit-learn refuses a single class, so the symmetric fit adds the mirrored copies (contract updated before commit). The first run missed 3 of 18 planted bugs; a test that the penalty stays light on separable data was added and catches the strong-penalty bug. The two left are equivalent from outside when applied alone: fitting an intercept on mirrored data gives about 0 and is then discarded, and keeping the intercept when none was fitted stores 0.0.
-- Status: waiting for the owner's implementation.
+- Implementation: written by owner (a480f96, 5f440f1). Strict owner tests 50 of 50 pass, also with warnings turned into errors; full strict suite 1,138 passed; ruff check, format check and mypy clean; CI green.
+- Review round 1 (2026-12-22): 1 finding, small. The Platt fit follows the contract (`alpha = 1e-4`, mirrored copies and no intercept when symmetric, the identifiability checks only when not symmetric), and the binning puts 1.0 in the top bin.
+  1. Small risk: `_check_n_bins` accepts only Python `int`. A NumPy integer such as `np.int64(10)` is rejected with "must be an integer", while `True` is accepted as 1. Loop 12 may pass bin counts that come from NumPy. Suggest accepting NumPy integers too and rejecting `bool`.
+- Status: waiting for the owner's fix.
 
 **Module loop 10: `models/direction.py` (OWNER)**
 - Brief: `docs/briefs/direction.md`. The owner chose to train and average both ways, to train on all PARENT_OF pairs, and to pass the abstain threshold to `decide` (D-042).
