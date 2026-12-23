@@ -104,3 +104,7 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-23, Phase 6 real families: documented changes are rarely named
 - **Happened:** on the 20 documented parent-to-child steps, the direction was decided for 10 and right for 9, but the documented label was found for only 1 of 15 (`derivations`). Most are binarized targets (TARGET_CHANGE), which the model also never found on the synthetic test (Phase 5). Label-ranking versions (glass 42847, 42848; satimage 42858) were called unrelated: their target became many new columns.
 - **Learned:** TARGET_CHANGE needs its own signal; this is the same gap as Phase 5, now seen on real data.
+
+## 2026-12-23, Phase 6 cross-hub: training on UCI changes little
+- **Happened:** a model trained only on UCI-built pairs (`results/phase6_cross_hub.json`) scores the real OpenML families almost like the frozen OpenML model: found 0.5747 vs 0.5632 on the unseen families, 0.5284 vs 0.5251 overall. Its direction is worse on the documented steps (0.625 of 8 decided vs 0.9 of 10). It still leans on column names (17 of 55 called related when names mostly differ, vs 12 of 55).
+- **Learned:** the limit on real families is not which hub the training tables came from. It is the candidate search (the same index for both models, so the same pairs are retrieved) and what the synthetic recipes teach. The cross-hub test shows no sign of OpenML-specific overfitting, but with 25 families the intervals overlap widely.

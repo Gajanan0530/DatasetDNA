@@ -12,7 +12,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Real-family run with the frozen model: `results/phase6_real_families.json`. Family recall ("found": retrieved in the top 10 and called related) is 0.5632 on the 7 unseen families (87 pairs), 0.5 on the 15 train/val families, 0.6667 on the 3 test families. Direction right on 9 of 10 decided documented steps (abstain 0.5). 24 of 1,344 open candidate pairs are called related.
 - Three negative results logged: low-cardinality tables are not searchable, the model leans on column names, documented changes are rarely named.
 - Hand-check sheet ready: `docs/HAND_CHECK.md`, verdicts go in `benchmark/hand_check.yaml` (owner).
-- Cross-hub: UCI registry of 130 tables (`results/phase6_uci_registry.json`), benchmark v3-uci with 1,950 pairs (`results/benchmark_v3-uci_stats.json`); corpus sketching in progress.
+- Cross-hub: UCI registry of 130 tables (`results/phase6_uci_registry.json`), benchmark v3-uci with 1,950 pairs (`results/benchmark_v3-uci_stats.json`). UCI model trained on train+val (1,665 pairs, 111 bases) with the owner's `train.py` unchanged; its own CV related F1 is 0.9884. On the real OpenML families it finds 0.5747 of unseen-family pairs (frozen model: 0.5632); direction 0.625 on 8 decided steps (frozen: 0.9 on 10). `results/phase6_cross_hub.json`.
+- Waiting on: the owner's hand-check verdicts, then precision@30 for both models.
 
 ## Phase 5: evaluation harness and baselines (started 2026-12-23), branch `Caesar/phase-5-eval`
 
