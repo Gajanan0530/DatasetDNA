@@ -10,7 +10,11 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Brief: `docs/briefs/train.md`. The owner chose cross-fitted calibration, the highest threshold within the abstain budget, and a pickle plus JSON sidecar (D-044).
 - Contract v1.0: `docs/contracts/train.md`. Tests: `tests/unit/test_train.py` and `tests/property/test_train_props.py` (28 test cases), on synthetic rows with 12 groups.
 - The tests were checked against a throwaway implementation, then deleted (D-026): 18 of 20 planted bugs caught. The two left behave the same from outside: a missing "fewer groups than folds" check (GroupKFold raises the same `ValueError`) and a missing sidecar check (reading the file raises the same `FileNotFoundError`). Writing the tests also caught a mistake in one of my own hand-worked threshold examples (a floating-point edge at `1 − 0.8`), fixed before commit.
-- Status: waiting for the owner's implementation.
+- Implementation: written by owner (0fc323a). Strict owner tests 28 of 28 pass, also with warnings turned into errors; full strict suite 1,166 passed; format check and mypy clean. CI failed on ruff only.
+- Review round 1 (2026-12-22): 1 finding. The rest follows the contract step by step: seeded GroupKFold, the seed passed to every model, cross-fitted calibration with the raw fallback, the final calibrators on all out-of-fold chances, the threshold on cross-fitted chances, and the sidecar checked before unpickling.
+  1. Blocker (CI): `# noqa: TRY004` on the `ValueError` in `load` names a rule this project doesn't turn on, so ruff reports an unused `noqa` (RUF100) and `make lint` fails. Fix: delete the comment; raising `ValueError` there is already fine.
+  Noted, no change needed: `if np.any(train_par):` in `cross_validate` can't be false, because `RelationModel` already refuses training rows without PARENT_OF; if it ever were, direction chances would stay NaN and `choose_threshold` would refuse them later.
+- Status: waiting for the owner's fix.
 
 **Module loop 11: `models/calibrate.py` (OWNER)**
 - Brief: `docs/briefs/calibrate.md`. The owner chose Platt scaling everywhere, ECE with 10 equal-width bins, and a symmetric option for direction (D-043).
