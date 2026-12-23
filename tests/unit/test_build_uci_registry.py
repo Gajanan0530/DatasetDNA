@@ -58,3 +58,21 @@ def test_containment_and_manual_overlaps() -> None:
     assert bu.overlap_reason(81, "Pen-Based Recognition", "", keys, ids, set())
     # short names ("segment") are not matched by containment
     assert bu.overlap_reason(229, "Skin Segmentation", "", keys, ids, set()) is None
+
+
+def test_committed_uci_registry_has_no_overlap() -> None:
+    """No table in benchmark/uci_tables.yaml overlaps the OpenML side (committed files only)."""
+    from pathlib import Path
+
+    from benchmark import real_families as rf
+    from benchmark.base_tables import load_registry
+    from eval import phase6_sketch as s6
+
+    reg = load_registry().tables
+    names = [t.name for t in reg] + [i.name for i in s6.load_tables().values() if i.name]
+    keys, ids = bu.openml_side_keys([t.original_data_url for t in reg], names)
+    members = set(rf.load_families().members())
+    uci_tables = load_registry(Path(bu.UCI_REGISTRY_PATH)).tables
+    assert len(uci_tables) >= 100
+    bad = [t.id for t in uci_tables if bu.overlap_reason(t.hub_id, t.name, "", keys, ids, members)]
+    assert bad == []
