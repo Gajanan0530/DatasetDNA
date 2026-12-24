@@ -1,17 +1,17 @@
 {
   "provenance": {
-    "created_utc": "2026-12-24T16:33:45+00:00",
-    "git_dirty": false,
-    "git_sha": "9fc2b7282c4a1f411a0e8e9b11181edbc94408d3",
+    "created_utc": "2026-12-24T16:41:39+00:00",
+    "git_dirty": true,
+    "git_sha": "bafb4371c013ca8000f41420e9c51e3c54c703ad",
     "seed": 20260101
   },
   "result": {
     "bytes_downloaded": 99996822,
     "files_scanned": 5,
-    "files_with_hits": 1,
+    "files_with_hits": 0,
     "hub": "openml",
     "leftover_data_files": 0,
-    "pass": false,
+    "pass": true,
     "tables": [
       {
         "bytes": 5583330,
@@ -113,6 +113,7 @@
     "tables_indexed": 96,
     "tables_rechecked": 16,
     "tables_with_text_values": 12,
-    "values_checked": 430
+    "values_checked": 427,
+    "values_explained_by_names": 3
   }
 }
