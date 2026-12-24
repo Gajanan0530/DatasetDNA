@@ -8,6 +8,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 
 **Done so far:**
 - Loop 16 (`crawl/checkpoint.py`): OWNERSHIP row and deny rule, brief `docs/briefs/checkpoint.md`, contract `docs/contracts/checkpoint.md` (v1.0), 22 unit tests and 1 property test (skipped until the file exists). Checked against a throwaway reference outside the repo (all 23 pass) and four broken versions (cursor saved outside the transaction, skipped datasets refetched, bytes summed from records, no resume): each caught. The reference was deleted.
+- Crawler (assistant): `crawl/adapters.py` (protocol and shared types), `crawl/hubs.py` (OpenML, UCI, PMLB), `crawl/filters.py` (size and file-size rules with reason codes), `crawl/crawler.py` (the loop: dry run, limit, byte budget, resume, one lap per run, delete-raw in `finally`, graph rebuild), `crawl/audit.py` (cell-value scan of every written file, leftover raw files, metadata keys), `datasetdna crawl` and `datasetdna stats` in `cli.py`. UCI metadata now keeps the creation year and last-updated text. D-069: OpenML is indexed whatever its licence field (flagged `publishable`, as in D-018); one lap per run.
+- Tests: 20 adapter and filter tests on recorded hub responses (`tests/fixtures/crawl/`), 11 crawl tests on a fake hub with an in-memory test ledger (index and graph, privacy scan, dry run, budget, limit and resume, failure by class name, size skips, crash and resume, changed versions), 5 CLI tests, and 1 crawl test on the owner's real ledger (skipped until it exists). Full suite: 1,498 passed, 3 skipped (owner ledger tests), 1 failed (golden C in Phase 4, D-048), 1 xfailed.
 
 ## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 

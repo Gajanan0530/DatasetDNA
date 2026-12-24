@@ -1,0 +1,63 @@
+{
+ "data": {
+  "dataset": [
+   {
+    "did": 3,
+    "name": "kr-vs-kp",
+    "version": 1,
+    "status": "active",
+    "format": "ARFF",
+    "md5_checksum": "",
+    "file_id": 3,
+    "quality": [
+     {
+      "name": "NumberOfFeatures",
+      "value": "37.0"
+     },
+     {
+      "name": "NumberOfInstances",
+      "value": "3196.0"
+     }
+    ]
+   },
+   {
+    "did": 4,
+    "name": "labor",
+    "version": 1,
+    "status": "active",
+    "format": "ARFF",
+    "md5_checksum": "",
+    "file_id": 4,
+    "quality": [
+     {
+      "name": "NumberOfFeatures",
+      "value": "17.0"
+     },
+     {
+      "name": "NumberOfInstances",
+      "value": "57.0"
+     }
+    ]
+   },
+   {
+    "did": 5,
+    "name": "arrhythmia",
+    "version": 1,
+    "status": "active",
+    "format": "ARFF",
+    "md5_checksum": "",
+    "file_id": 5,
+    "quality": [
+     {
+      "name": "NumberOfFeatures",
+      "value": "280.0"
+     },
+     {
+      "name": "NumberOfInstances",
+      "value": "452.0"
+     }
+    ]
+   }
+  ]
+ }
+}

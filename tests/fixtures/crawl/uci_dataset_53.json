@@ -1,0 +1,16 @@
+{
+ "status": 200,
+ "data": {
+  "uci_id": 53,
+  "name": "Iris",
+  "repository_url": "https://archive.ics.uci.edu/dataset/53/iris",
+  "data_url": "https://archive.ics.uci.edu/static/public/53/data.csv",
+  "num_instances": 150,
+  "num_features": 4,
+  "target_col": [
+   "class"
+  ],
+  "year_of_dataset_creation": 1936,
+  "last_updated": "Tue Sep 12 2023"
+ }
+}

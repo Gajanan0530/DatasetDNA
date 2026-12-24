@@ -1,0 +1,13 @@
+{
+ "data_set_description": {
+  "id": "3",
+  "name": "kr-vs-kp",
+  "version": "1",
+  "upload_date": "2014-04-06T23:19:28",
+  "licence": "Public",
+  "parquet_url": "https://data.openml.org/datasets/0000/0003/dataset_3.pq",
+  "status": "active",
+  "format": "ARFF",
+  "md5_checksum": "ad6eb32b7492524d4382a40e23cdbb8e"
+ }
+}

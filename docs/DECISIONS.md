@@ -357,3 +357,8 @@ The owner approved the Phase 6 plan and chose:
 - **PMLB licence:** a PMLB table is indexed only when its metadata links an OpenML or UCI source whose licence passes `is_publishable`; otherwise it is skipped with a reason.
 - **UCI dates:** `year_of_dataset_creation` stored as 1 January of that year and marked year-only. Two tables of the same year tie, so the edge stays undirected.
 - **Separate index:** the crawl writes to `data/cache/crawl/`, never to the benchmark or Phase 6 stores. Nothing measured there is used for tuning.
+
+### D-069: Crawl licence rule and one lap per run (assistant, 2026-12-24; owner may object)
+- **OpenML licences:** the crawler indexes an OpenML table whatever its licence field says, and stores a `publishable` flag beside its sketch, as Phases 1 and 6 did (D-018). OpenML's generic "Public" is the upload's visibility, not a licence; requiring a publishable licence would skip most of OpenML (129 of 165 benchmark bases say "Public"). Only a public release is limited to publishable tables. UCI keeps its open-licence rule (CC BY 4.0, CC0), and PMLB keeps D-068 (a publishable OpenML source).
+- **One lap per run:** a run lists from the ledger's saved cursor to the end, then from the start back to that cursor. A crash or a limit resumes where it stopped, and failed datasets and changed versions earlier in the listing are still found. The ledger's `should_fetch` skips everything already done, so a lap costs listing requests, plus one metadata request per UCI or PMLB dataset (their versions are known only after `resolve`).
+- **Failures:** recorded with the error's class name only, never its message, which can quote a cell value.

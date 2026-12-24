@@ -1,23 +1,181 @@
-"""Command-line entry point. Subcommands are added phase by phase."""
+"""Command-line entry point. Subcommands are added phase by phase.
+
+    datasetdna crawl --hub openml --limit 200 --max-mb 500 [--dry-run] [--from-start]
+    datasetdna stats
+
+The crawl keeps everything in one work folder (default ``data/cache/crawl``, gitignored):
+``sketches.sqlite``, ``graph.sqlite``, ``ledger.sqlite``, ``crawl.log`` and
+``last_crawl.json``. See ``docs/CRAWL.md``.
+"""
 
 from __future__ import annotations
 
 import argparse
+import importlib
+import json
+import logging
 import sys
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+from typing import Any
 
 from datasetdna import __version__
+from datasetdna.config import load_settings
+from datasetdna.logging import JsonFormatter, configure_logging
+
+HUBS = ("openml", "uci", "pmlb")
+LEDGER_MODULE = "datasetdna.crawl.checkpoint"  # the owner's ledger (loop 16)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="datasetdna", description=__doc__)
+    parser = argparse.ArgumentParser(prog="datasetdna", description=__doc__.split("\n")[0])
     parser.add_argument("--version", action="version", version=f"datasetdna {__version__}")
+    sub = parser.add_subparsers(dest="command")
+
+    crawl = sub.add_parser("crawl", help="index tables from a hub and update the graph")
+    crawl.add_argument("--hub", choices=HUBS, required=True)
+    crawl.add_argument("--limit", type=int, required=True, help="tables to download at most")
+    crawl.add_argument("--max-mb", type=float, default=500.0, help="download budget (MB)")
+    crawl.add_argument("--max-file-mb", type=float, default=200.0, help="largest single file")
+    crawl.add_argument("--dry-run", action="store_true", help="list and filter only")
+    crawl.add_argument("--from-start", action="store_true", help="ignore the saved cursor")
+    crawl.add_argument("--work-dir", type=Path, default=None)
+    crawl.add_argument("--result", default=None, help="also write results/<name>.json")
+
+    stats = sub.add_parser("stats", help="what the crawl index holds")
+    stats.add_argument("--work-dir", type=Path, default=None)
     return parser
+
+
+def work_dir(arg: Path | None) -> Path:
+    return arg or load_settings().data_cache_dir / "crawl"
+
+
+def _log_to_file(path: Path) -> None:
+    handler = logging.FileHandler(path, encoding="utf-8")
+    handler.setFormatter(JsonFormatter())
+    logging.getLogger("datasetdna").addHandler(handler)
+
+
+def frozen_scorer() -> Any:
+    """Scores pairs with the frozen Phase 4 bundle (checked by hash, D-048)."""
+    from datasetdna.graph import pipeline
+    from datasetdna.models import train as tr
+    from eval import phase5_test_run as tr5
+
+    tr5.check_bundle(tr5.bundle_path())
+    bundle = tr.load(tr5.bundle_path())
+
+    def score(sketches: Mapping[str, Any], pairs: Sequence[tuple[str, str]]) -> Any:
+        return pipeline.score_edges(bundle, sketches, pairs)
+
+    return score
+
+
+def run_crawl(args: argparse.Namespace) -> dict[str, Any]:
+    from benchmark.openml_source import HttpClient
+    from datasetdna.crawl import audit
+    from datasetdna.crawl.crawler import CrawlConfig, Crawler
+    from datasetdna.crawl.filters import Filters
+    from datasetdna.crawl.hubs import make_adapter
+    from datasetdna.graph.storage import GraphStore
+    from datasetdna.index.store import SketchStore
+
+    settings = load_settings()
+    folder = work_dir(args.work_dir)
+    caps = settings.size_caps
+    adapter = make_adapter(args.hub, HttpClient(), max_rows=caps.max_rows, max_cols=caps.max_cols)
+    filters = Filters(caps, max_file_bytes=int(args.max_file_mb * 1_000_000))
+    cfg = CrawlConfig(
+        hub=args.hub,
+        limit=args.limit,
+        max_bytes=int(args.max_mb * 1_000_000),
+        dry_run=args.dry_run,
+        from_start=args.from_start,
+    )
+    ledger_path = folder / "ledger.sqlite"
+    if args.dry_run:
+        # Read-only: open the ledger only if it exists (opening creates it).
+        ledger = None
+        if ledger_path.exists():
+            ledger = importlib.import_module(LEDGER_MODULE).Ledger(ledger_path)
+        crawler = Crawler(adapter, ledger, None, None, filters, settings, None)
+        try:
+            return crawler.run(cfg).to_json()
+        finally:
+            if ledger is not None:
+                ledger.close()
+
+    folder.mkdir(parents=True, exist_ok=True)
+    _log_to_file(folder / "crawl.log")
+    tmp_root = folder / "tmp"
+    tmp_root.mkdir(exist_ok=True)
+    ledger = importlib.import_module(LEDGER_MODULE).Ledger(ledger_path)
+    store = SketchStore(folder / "sketches.sqlite")
+    graphs = GraphStore(folder / "graph.sqlite")
+    try:
+        crawler = Crawler(
+            adapter, ledger, store, graphs, filters, settings, frozen_scorer(), tmp_root=tmp_root
+        )
+        out = crawler.run(cfg).to_json()
+        out["privacy"] = {
+            "needles_checked": len(crawler.needles),
+            "files_scanned": len(audit.written_files([folder])),
+            "files_with_hits": audit.scan_files(audit.written_files([folder]), crawler.needles),
+            "leftover_data_files": audit.leftover_data_files(folder),
+            "unexpected_meta_keys": audit.unexpected_meta_keys(store),
+        }
+        out["index_tables"] = len(store.ids())
+    finally:
+        graphs.close()
+        store.close()
+        ledger.close()
+    (folder / "last_crawl.json").write_text(json.dumps(out, indent=1) + "\n", encoding="utf-8")
+    return out
+
+
+def run_stats(args: argparse.Namespace) -> dict[str, Any]:
+    from datasetdna.crawl.crawler import graph_shape
+    from datasetdna.graph.storage import GraphStore
+    from datasetdna.index.store import SketchStore
+
+    folder = work_dir(args.work_dir)
+    out: dict[str, Any] = {"work_dir": str(folder)}
+    if (folder / "ledger.sqlite").exists():
+        led = importlib.import_module(LEDGER_MODULE).Ledger(folder / "ledger.sqlite")
+        try:
+            out["datasets"] = {hub: led.counts(hub) for hub in HUBS}
+        finally:
+            led.close()
+    if (folder / "sketches.sqlite").exists():
+        with SketchStore(folder / "sketches.sqlite") as store:
+            out["index_tables"] = len(store.ids())
+    if (folder / "graph.sqlite").exists():
+        with GraphStore(folder / "graph.sqlite") as graphs:
+            g = graphs.latest_graph()
+            out["edges"] = len(graphs.edges())
+            out["graph"] = graph_shape(g) if g is not None else None
+    return out
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
-    parser.parse_args(argv)
-    parser.print_help(sys.stdout)
+    args = parser.parse_args(argv)
+    if args.command is None:
+        parser.print_help(sys.stdout)
+        return 0
+    configure_logging(load_settings().log_level)
+    if args.command == "crawl":
+        if args.limit < 1 or args.max_mb <= 0:
+            parser.error("--limit must be at least 1 and --max-mb above 0")
+        out = run_crawl(args)
+        if args.result:
+            from datasetdna.results import stamp, write_result
+
+            write_result(args.result, out, provenance=stamp())
+    else:
+        out = run_stats(args)
+    print(json.dumps(out, indent=1, default=str))
     return 0
 
 
