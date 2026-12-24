@@ -19,6 +19,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   3. Nit: `assert cur.lastrowid is not None` disappears under `python -O`; `GraphStore.save_graph` raises `RuntimeError` instead.
   4. Note, no change needed: every check runs before the transaction, and the three writes share one `with self._con:` block, so the atomic test holds by construction. `should_fetch` reads exactly like the rule.
 - **Loop 16 review, round 2:** all three findings fixed by the owner (ac06fd7): `datetime.UTC`, naive clocks raise `ValueError`, `RuntimeError` replaces the assert. Strict tests 24 of 24, ruff, format and mypy clean, CI green. Contract v1.1 records the naive-clock rule; test `test_a_naive_clock_is_refused` added. Explain check sent.
+- **Loop 16 explain check: passed (3 of 3).** One transaction keeps the cursor from getting ahead of an unrecorded dataset; `skipped` is a decision, so retrying repeats it, while `failed` may not recur; events keep every attempt's bytes, while the datasets row keeps only the latest. Loop 16 closed.
 
 ## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 
