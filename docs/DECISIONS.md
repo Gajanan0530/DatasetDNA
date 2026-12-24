@@ -365,3 +365,6 @@ The owner approved the Phase 6 plan and chose:
 
 ### D-070: First crawl keeps the 500 MB cap (owner, 2026-12-24)
 - The dry run (`--hub openml --limit 200 --max-mb 500`, metadata only) planned 100 tables for 494,042,716 bytes before the budget stopped it. The owner keeps the 500 MB cap and the per-file default of 200 MB, so the first real crawl is expected to stop at the budget, with about 100 tables. `--limit 200` stays as the upper bound.
+
+### D-071: Phase 8 approved, with a privacy recheck (owner, 2026-12-24)
+- The owner approved Phase 8 on condition of a recheck that closes the incomplete cell-value scan: re-download a seeded sample of about 20 indexed OpenML tables, about 100 MB in total (beyond the first crawl's 500 MB; approved), rebuild their text cell values in memory, search every crawl file, and delete the downloads at once. Script `eval/privacy_recheck.py`, result `results/phase8_privacy_recheck.json`.
