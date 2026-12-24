@@ -85,3 +85,12 @@ def test_a_leaked_value_is_found(tmp_path: Path) -> None:
 @pytest.mark.parametrize("bad", ["", "a b", "x" * 70])
 def test_reason_pattern(bad: str) -> None:
     assert pa.REASON.match("too_few_rows") and not pa.REASON.match(bad)
+
+
+def test_a_category_inside_a_column_name_is_not_a_leak(tmp_path: Path) -> None:
+    folder = tmp_path / "c"
+    crawl_folder(folder, [])
+    with SketchStore(folder / "sketches.sqlite") as store:
+        col = store.get("fake:a").columns[0].name
+        rep = audit.privacy_report(folder, {col[1:]}, store)  # a value that is part of a name
+    assert rep["files_with_hits"] == {} and rep["needles_explained_by_names"] == 1

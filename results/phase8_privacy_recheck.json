@@ -1,0 +1,118 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T16:33:45+00:00",
+    "git_dirty": false,
+    "git_sha": "9fc2b7282c4a1f411a0e8e9b11181edbc94408d3",
+    "seed": 20260101
+  },
+  "result": {
+    "bytes_downloaded": 99996822,
+    "files_scanned": 5,
+    "files_with_hits": 1,
+    "hub": "openml",
+    "leftover_data_files": 0,
+    "pass": false,
+    "tables": [
+      {
+        "bytes": 5583330,
+        "same_file": true,
+        "table": "openml:122",
+        "text_values": 32
+      },
+      {
+        "bytes": 2898116,
+        "same_file": true,
+        "table": "openml:124",
+        "text_values": 3
+      },
+      {
+        "bytes": 4448222,
+        "same_file": true,
+        "table": "openml:127",
+        "text_values": 3
+      },
+      {
+        "bytes": 82854565,
+        "same_file": true,
+        "table": "openml:156",
+        "text_values": 5
+      },
+      {
+        "bytes": 64373,
+        "same_file": true,
+        "table": "openml:24",
+        "text_values": 0
+      },
+      {
+        "bytes": 9236,
+        "same_file": true,
+        "table": "openml:26",
+        "text_values": 23
+      },
+      {
+        "bytes": 24416,
+        "same_file": true,
+        "table": "openml:27",
+        "text_values": 29
+      },
+      {
+        "bytes": 21999,
+        "same_file": true,
+        "table": "openml:29",
+        "text_values": 0
+      },
+      {
+        "bytes": 58558,
+        "same_file": true,
+        "table": "openml:38",
+        "text_values": 1
+      },
+      {
+        "bytes": 243843,
+        "same_file": true,
+        "table": "openml:44",
+        "text_values": 0
+      },
+      {
+        "bytes": 145912,
+        "same_file": true,
+        "table": "openml:46",
+        "text_values": 300
+      },
+      {
+        "bytes": 6316,
+        "same_file": true,
+        "table": "openml:48",
+        "text_values": 0
+      },
+      {
+        "bytes": 16448,
+        "same_file": true,
+        "table": "openml:56",
+        "text_values": 2
+      },
+      {
+        "bytes": 5549,
+        "same_file": true,
+        "table": "openml:61",
+        "text_values": 3
+      },
+      {
+        "bytes": 13823,
+        "same_file": true,
+        "table": "openml:62",
+        "text_values": 59
+      },
+      {
+        "bytes": 3602116,
+        "same_file": true,
+        "table": "openml:73",
+        "text_values": 8
+      }
+    ],
+    "tables_indexed": 96,
+    "tables_rechecked": 16,
+    "tables_with_text_values": 12,
+    "values_checked": 430
+  }
+}

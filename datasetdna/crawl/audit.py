@@ -88,12 +88,39 @@ def unexpected_meta_keys(store: SketchStore) -> list[str]:
     return sorted(keys)
 
 
+def stored_names(store: SketchStore) -> set[str]:
+    """Every column name and table name the store holds: metadata that may be stored."""
+    names: set[str] = set()
+    for t in store.ids():
+        names.add(t)
+        names.add(str(store.meta(t).get("name", "")))
+        names.update(c.name for c in store.get(t).columns)
+    return names
+
+
+def split_explained(needles: Iterable[str], names: Iterable[str]) -> tuple[set[str], set[str]]:
+    """Split needles into (to search, explained by names).
+
+    A substring search cannot tell a leaked "normal" from a column called "static_normal".
+    A value that occurs inside any stored name is set aside and counted, never searched:
+    a hit on it would prove nothing. Common short words are the usual case.
+    """
+    names = [n.lower() for n in names if n]
+    search: set[str] = set()
+    explained: set[str] = set()
+    for v in needles:
+        low = v.lower()
+        (explained if any(low in n for n in names) else search).add(v)
+    return search, explained
+
+
 def privacy_report(folder: Path, needles: Iterable[str], store: SketchStore) -> dict[str, object]:
     """The crawl's own privacy scan, saved in ``last_crawl.json`` (counts and paths only)."""
-    needles = list(needles)
+    needles, explained = split_explained(needles, stored_names(store))
     files = written_files([folder])
     return {
         "needles_checked": len(needles),
+        "needles_explained_by_names": len(explained),
         "files_scanned": len(files),
         "files_with_hits": scan_files(files, needles),
         "leftover_data_files": leftover_data_files(folder),

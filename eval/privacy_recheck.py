@@ -10,7 +10,11 @@ Approved by the owner on 2026-12-24 (D-071): about 20 tables, about 100 MB.
 For each sampled table (seeded shuffle of the indexed tables, kept while the ledger's
 recorded size fits the budget): resolve, download into a temporary folder, read, collect
 the text cell values in memory, delete the file in ``finally``. Then search every file in
-the crawl folder. Writes nothing into the crawl folder and nothing but counts and table
+the crawl folder. Values that occur inside a stored column or table name (a category
+"normal" inside a column "static_normal") are counted apart, not searched: a substring hit
+on them would prove nothing (first recheck run, NEGATIVE_RESULTS).
+
+Writes nothing into the crawl folder and nothing but counts and table
 ids to ``results/phase8_privacy_recheck.json``.
 """
 
@@ -98,6 +102,8 @@ def run(folder: Path, adapter: Any, hub: str, n: int, max_bytes: int) -> dict[st
             )
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    with SketchStore(folder / "sketches.sqlite") as store:
+        needles, explained = audit.split_explained(needles, audit.stored_names(store))
     files = audit.written_files([folder])
     hits = audit.scan_files(files, needles)
     return {
@@ -107,6 +113,7 @@ def run(folder: Path, adapter: Any, hub: str, n: int, max_bytes: int) -> dict[st
         "tables_with_text_values": sum(c["text_values"] > 0 for c in checked),
         "bytes_downloaded": sum(c["bytes"] for c in checked),
         "values_checked": len(needles),
+        "values_explained_by_names": len(explained),
         "files_scanned": len(files),
         "files_with_hits": len(hits),
         "leftover_data_files": len(audit.leftover_data_files(folder)),

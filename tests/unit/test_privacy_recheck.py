@@ -7,6 +7,7 @@ import sqlite3
 from pathlib import Path
 
 from datasetdna.config import Settings, SizeCaps
+from datasetdna.crawl import audit
 from datasetdna.crawl.crawler import CrawlConfig, Crawler
 from datasetdna.crawl.filters import Filters
 from datasetdna.graph.storage import GraphStore
@@ -63,3 +64,10 @@ def test_a_planted_leak_is_found(tmp_path: Path) -> None:
     (tmp_path / "c" / "crawl.log").write_text(f"oops {SENTINEL}-2\n", encoding="utf-8")
     out = pr.run(tmp_path / "c", hub, "fake", 20, 10**9)
     assert not out["pass"] and out["files_with_hits"] == 1
+
+
+def test_a_value_inside_a_stored_name_is_explained_not_a_hit() -> None:
+    search, explained = audit.split_explained(
+        {"normal", "Normal", "SENTINEL-x"}, {"static_normal", "openml:7"}
+    )
+    assert explained == {"normal", "Normal"} and search == {"SENTINEL-x"}

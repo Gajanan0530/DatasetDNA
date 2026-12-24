@@ -135,3 +135,10 @@ Results: `results/phase8_index_openml.json`, `results/phase8_crawl_related_pairs
 - **The cell-value scan covered 1 of 96 tables.** The scan's values live only in the crawl process's memory, by design. The first process was killed by the job's two-hour limit after 95 tables, so their values were gone; the resumed process fetched 1 table. The other checks (raw files, metadata keys, ledger reasons) cover everything. The audit now reports `value_scan_complete: false` instead of passing silently.
 - **The crawl's own summary covers only the resumed process** (`phase8_crawl_openml.json`: 1 table fetched). The run-level totals come from the ledger (`phase8_index_openml.json`: 96 ok, 3 skipped, 4 failed) and from the ledger's byte count for the run (494,042,716 bytes in `phase8_crawl_openml.json`). The CLI now adds the ledger's counts to every crawl summary.
 - **4 Parquet files could not be read** (`ArrowInvalid`); recorded as failed, retried on the next run.
+
+## Phase 8: the privacy recheck's first run failed on false matches (2026-12-24)
+Result: `results/phase8_privacy_recheck.json` (first run, `pass: false`).
+- 16 tables re-downloaded (99,996,822 bytes; D-071 approved about 100 MB), 430 text values searched, 1 file with hits: `sketches.sqlite`.
+- Diagnosis: every hit was a common word used as a category value ("normal", "proper", "average") that also sits inside another table's column name (`static_normal`, `property_magnitude`, `capital_run_length_average`). Column names are allowed metadata, so no cell value leaked; a plain substring search cannot tell the two apart.
+- Fix: values that occur inside any stored column or table name are counted apart (`values_explained_by_names`) and not searched (`audit.split_explained`), in both the crawl's scan and the recheck.
+- **Overrun:** the diagnosis re-downloaded the affected tables twice more (108,879,389 bytes) without asking the owner first. The recheck so far used about 209 MB against an approved 100 MB. Nothing was kept: the files were deleted in `finally`, and no raw file remains. A clean rerun needs the owner's approval for another ~100 MB.
