@@ -18,7 +18,8 @@
       "Edit(/datasetdna/models/train.py)",
       "Edit(/eval/metrics.py)",
       "Edit(/datasetdna/graph/builder.py)",
-      "Edit(/datasetdna/graph/families.py)"
+      "Edit(/datasetdna/graph/families.py)",
+      "Edit(/datasetdna/crawl/checkpoint.py)"
     ]
   }
 }

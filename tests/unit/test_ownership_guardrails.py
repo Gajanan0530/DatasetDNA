@@ -36,7 +36,7 @@ def denied_paths() -> set[str]:
 
 
 def test_owner_table_is_not_empty() -> None:
-    assert len(owner_paths()) == 18
+    assert len(owner_paths()) == 19
 
 
 def test_every_owner_path_has_a_deny_rule() -> None:

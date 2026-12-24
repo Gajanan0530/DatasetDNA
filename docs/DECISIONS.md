@@ -350,3 +350,10 @@ The owner approved the Phase 6 plan and chose:
 - **Phase 7 approved** by the owner.
 - **Heart families (the recommended choice):** the real-family list stays as it is, with Cleveland and Hungarian as separate families. The graph merging them is logged as a known merge in `docs/NEGATIVE_RESULTS.md`. Reason: changing the list after seeing the graph would fit the evaluation to the results (D-059). A later list version may join them only on new documentary evidence, not on this result.
 - **UCI dates:** Phase 8 fetches UCI donation dates as metadata only (no data files), cached locally like the OpenML upload dates, so the date tiebreak can apply to UCI tables. The Phase 7 result stays as committed; a later rerun with UCI dates is labelled as such.
+
+### D-068: Phase 8 plan, owner's choices (owner, 2026-12-24)
+- **Owner module:** the owner hand-writes `datasetdna/crawl/checkpoint.py` (loop 16), the SQLite crawl ledger: runs, per-dataset records, an append-only event log, and per-hub cursors. OWNERSHIP row and deny rule added at the owner's request.
+- **First real crawl:** OpenML, `--limit 200`, stopping at 500 MB downloaded in total; raw files deleted right after fingerprinting. Any UCI or PMLB crawl needs its own volume approval.
+- **PMLB licence:** a PMLB table is indexed only when its metadata links an OpenML or UCI source whose licence passes `is_publishable`; otherwise it is skipped with a reason.
+- **UCI dates:** `year_of_dataset_creation` stored as 1 January of that year and marked year-only. Two tables of the same year tie, so the edge stays undirected.
+- **Separate index:** the crawl writes to `data/cache/crawl/`, never to the benchmark or Phase 6 stores. Nothing measured there is used for tuning.

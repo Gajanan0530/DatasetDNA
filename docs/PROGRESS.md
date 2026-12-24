@@ -2,6 +2,13 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 8: crawler (started 2026-12-24), branch `Caesar/phase-8-crawler`
+
+**Plan approved (2026-12-24):** D-068. OpenML, UCI and PMLB adapters; size and licence filters; a resumable, incremental crawl with a dry run, a byte budget and stats; graph updates; a privacy audit. One owner loop: `crawl/checkpoint.py` (16). First real crawl: OpenML, 200 tables, 500 MB cap.
+
+**Done so far:**
+- Loop 16 (`crawl/checkpoint.py`): OWNERSHIP row and deny rule, brief `docs/briefs/checkpoint.md`, contract `docs/contracts/checkpoint.md` (v1.0), 22 unit tests and 1 property test (skipped until the file exists). Checked against a throwaway reference outside the repo (all 23 pass) and four broken versions (cursor saved outside the transaction, skipped datasets refetched, bytes summed from records, no resume): each caught. The reference was deleted.
+
 ## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 
 **Plan approved (2026-12-24):** D-062. The golden gate runs on A, B, D and E; upload dates break direction ties; the graph is a DAG. Two owner loops: `graph/builder.py` (14) and `graph/families.py` (15).
