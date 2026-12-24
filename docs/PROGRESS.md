@@ -29,6 +29,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. Dead code: `parent_graph` is built and passed to `_siblings`, which never uses it.
   3. Nit: `roots` is sorted again, though it is drawn from the already-sorted members.
   4. Note, no change needed: "common parent wins" is done by skipping any SIBLING link whose pair is already in `best`. Clear and correct.
+- **Loop 15 review, round 2 (2026-12-24): closed.** The owner fixed findings 2 and 3 (097df1d): the unused parent graph is gone, and roots are no longer sorted twice. Strict owner tests plus the golden gate: 29 passed, 1 xfailed; ruff, format and mypy clean. The real-family report reruns identical. Explain check next.
 - **Golden Phase 7 gate passes** with both owner modules: 5 passed, 1 strict xfail (C, D-048).
 - **Real-family graph** (`results/phase7_graph_real_families.json`, description only, frozen model, no tuning). 246 tables, 1,537 of the 1,644 Phase 6 verdicts (the retrieved pairs). 25 documented families: 7 come out whole, 18 are split. 20 documented parent-to-child steps:
   - model direction only: 4 arrows the right way, 9 undirected, 7 missing, 0 reversed;
