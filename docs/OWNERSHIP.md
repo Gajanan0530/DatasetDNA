@@ -31,7 +31,7 @@ Status: **approved by the owner on 2026-12-13** (Phase 0 checkpoint).
 | `eval/metrics.py` | OWNER | 5 | done: written by owner (85dc950, 7e69451, 05f68b1); review closed after round 3; explain check pass |
 | `datasetdna/graph/builder.py` | OWNER | 7 | written by owner (95365bf, ad73135); review closed; explain check passed; loop 14 closed |
 | `datasetdna/graph/families.py` | OWNER | 7 | written by owner (d49d8bf, 097df1d); review closed; explain check passed; loop 15 closed |
-| `datasetdna/crawl/checkpoint.py` | OWNER | 8 | loop 16: brief, contract v1.0 and failing tests ready; owner implementing (owner took it on 2026-12-24, D-068) |
+| `datasetdna/crawl/checkpoint.py` | OWNER | 8 | written by owner (c68bbf6); review round 1 sent (owner took it on 2026-12-24, D-068) |
 
 ## ASSISTANT files
 

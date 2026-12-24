@@ -12,6 +12,12 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Tests: 20 adapter and filter tests on recorded hub responses (`tests/fixtures/crawl/`), 11 crawl tests on a fake hub with an in-memory test ledger (index and graph, privacy scan, dry run, budget, limit and resume, failure by class name, size skips, crash and resume, changed versions), 5 CLI tests, and 1 crawl test on the owner's real ledger (skipped until it exists). Full suite: 1,498 passed, 3 skipped (owner ledger tests), 1 failed (golden C in Phase 4, D-048), 1 xfailed.
 - Privacy audit `eval/privacy_audit.py` (cell-value scan, raw files, metadata keys, ledger reasons; writes `results/phase8_privacy_audit.json`), 6 tests. `docs/CRAWL.md`: how to run, budget, politeness, resume, and the scheduled run as a documented cron recipe (not switched on).
 - **Dry run, OpenML, `--limit 200 --max-mb 500` (2026-12-24, metadata requests only, nothing written):** 104 listed, 3 skipped as too small, 100 planned for 494,042,716 bytes (1 of unknown size), then stopped by the 500 MB budget. So the approved cap allows about 100 tables, not 200. Not a committed result: the real crawl's summary will be.
+- **Loop 16 implementation:** written by the owner (c68bbf6). Strict owner tests 24 of 24 pass on Linux (including the crawl test on the real ledger); format check and mypy clean.
+- **Loop 16 review, round 1 (2026-12-24):** correct against the contract; one CI blocker. Findings:
+  1. Lint (blocks CI): `ruff check` reports UP017 twice: use `datetime.UTC` instead of `timezone.utc` (lines 54 and 92). CI is red on c68bbf6 for this alone.
+  2. Naive clocks: the contract says the clock returns an aware datetime, but a naive one is accepted and `astimezone` reads it as the machine's local time. On a UTC machine that is harmless; in India, a naive 12:00 would be stored as 06:30 UTC, silently. Raise `ValueError` when `tzinfo` is None.
+  3. Nit: `assert cur.lastrowid is not None` disappears under `python -O`; `GraphStore.save_graph` raises `RuntimeError` instead.
+  4. Note, no change needed: every check runs before the transaction, and the three writes share one `with self._con:` block, so the atomic test holds by construction. `should_fetch` reads exactly like the rule.
 
 ## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 
