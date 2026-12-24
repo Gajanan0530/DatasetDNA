@@ -32,15 +32,12 @@ def build_families(dag: Dag) -> Families:
     link_graph.add_edges_from((p.parent, p.child) for p in dag.parents)
     link_graph.add_edges_from((u.a, u.b) for u in dag.undirected)
 
-    parent_graph: nx.DiGraph[str] = nx.DiGraph()
-    parent_graph.add_nodes_from(id_set)
-    parent_graph.add_edges_from((p.parent, p.child) for p in dag.parents)
     children = {p.child for p in dag.parents}
 
     families = []
     for members in nx.connected_components(link_graph):
         sorted_members = tuple(sorted(members))
-        roots = tuple(sorted(m for m in sorted_members if m not in children))
+        roots = tuple(m for m in sorted_members if m not in children)
         has_clear_root = len(roots) == 1
         families.append(
             Family(
@@ -52,7 +49,7 @@ def build_families(dag: Dag) -> Families:
         )
     families.sort(key=lambda f: f.id)
 
-    siblings = _siblings(dag, parent_graph)
+    siblings = _siblings(dag)
 
     return Families(families=tuple(families), siblings=tuple(siblings))
 
@@ -64,7 +61,7 @@ def _check_known(a: str, b: str, id_set: set[str]) -> None:
         raise ValueError(f"link names a table not in dag.nodes: {names}")
 
 
-def _siblings(dag: Dag, parent_graph: nx.DiGraph[str]) -> list[SiblingPair]:
+def _siblings(dag: Dag) -> list[SiblingPair]:
     """Section 2.2: a common-parent pair wins; otherwise a model SIBLING link."""
     conf_by_parent_child = {(p.parent, p.child): p.confidence for p in dag.parents}
 
