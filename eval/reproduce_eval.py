@@ -41,11 +41,19 @@ STEPS: tuple[tuple[str, ...], ...] = (
     ("eval.phase5_errors",),
     ("eval.phase5_figures",),
 )
-PHASE6_WRITTEN = ("phase6_real_families", "phase6_hand_check", "phase6_cross_hub")
+# The steps that need the Phase 6 caches. Phase 7's graph report reads the verdicts the
+# first step writes (and fetches OpenML upload dates once if they are not cached).
+PHASE6_WRITTEN = (
+    "phase6_real_families",
+    "phase6_hand_check",
+    "phase6_cross_hub",
+    "phase7_graph_real_families",
+)
 PHASE6_STEPS: tuple[tuple[str, ...], ...] = (
     ("eval.phase6_real_families",),
     ("eval.phase6_hand_check",),
     ("eval.phase6_cross_hub", "score"),
+    ("eval.phase7_graph_real_families",),
 )
 
 

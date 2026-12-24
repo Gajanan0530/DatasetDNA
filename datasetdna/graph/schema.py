@@ -103,6 +103,12 @@ class UndirectedLink(_Frozen):
     p_related: float = Field(ge=0.0, le=1.0)
     edge_type: EdgeType
 
+    @model_validator(mode="after")
+    def _ordered(self) -> UndirectedLink:
+        if not self.a < self.b:
+            raise ValueError(f"need a < b, got {self.a!r}, {self.b!r}")
+        return self
+
 
 class AncestorLink(_Frozen):
     """Propagated confidence that ``ancestor`` lies above ``descendant`` (path length >= 2)."""
@@ -130,6 +136,12 @@ class SiblingPair(_Frozen):
     b: str
     confidence: float = Field(ge=0.0, le=1.0)
     reason: SiblingReason
+
+    @model_validator(mode="after")
+    def _ordered(self) -> SiblingPair:
+        if not self.a < self.b:
+            raise ValueError(f"need a < b, got {self.a!r}, {self.b!r}")
+        return self
 
 
 class Family(_Frozen):

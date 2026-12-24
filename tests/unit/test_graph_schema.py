@@ -82,3 +82,11 @@ def test_graph_round_trips_through_json() -> None:
     g = gs.Graph.combine(dag, fams)
     assert g.schema_version == "1"
     assert gs.Graph.model_validate_json(g.model_dump_json()) == g
+
+
+@pytest.mark.parametrize(("a", "b"), [("y", "x"), ("x", "x")])
+def test_unordered_pairs_must_be_sorted(a: str, b: str) -> None:
+    with pytest.raises(ValidationError, match="a < b"):
+        gs.UndirectedLink(a=a, b=b, p_related=0.7, edge_type="SIBLING")
+    with pytest.raises(ValidationError, match="a < b"):
+        gs.SiblingPair(a=a, b=b, confidence=0.7, reason="model_sibling")

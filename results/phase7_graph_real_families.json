@@ -1,0 +1,659 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T08:58:39+00:00",
+    "git_dirty": true,
+    "git_sha": "d49d8bff33dcd9b034b9fb822fab31efd7dd7777",
+    "seed": 20260101
+  },
+  "result": {
+    "inputs": {
+      "pairs_scored_in_phase6": 1644,
+      "tables": 246,
+      "tables_with_upload_date": 227,
+      "verdicts_used": 1537
+    },
+    "model_direction_only": {
+      "documented_steps": {
+        "counts": {
+          "arrow": 4,
+          "missing": 7,
+          "path": 0,
+          "reversed": 0,
+          "reversed_path": 0,
+          "same_family": 0,
+          "undirected": 9
+        },
+        "items": [
+          {
+            "child": "openml:46378",
+            "family": "credit_g",
+            "outcome": "undirected",
+            "parent": "openml:31"
+          },
+          {
+            "child": "openml:786",
+            "family": "heart_cleveland",
+            "outcome": "arrow",
+            "parent": "openml:194"
+          },
+          {
+            "child": "openml:982",
+            "family": "heart_cleveland",
+            "outcome": "undirected",
+            "parent": "openml:49"
+          },
+          {
+            "child": "openml:858",
+            "family": "heart_hungarian",
+            "outcome": "undirected",
+            "parent": "openml:231"
+          },
+          {
+            "child": "openml:963",
+            "family": "heart_hungarian",
+            "outcome": "undirected",
+            "parent": "openml:51"
+          },
+          {
+            "child": "openml:1565",
+            "family": "heart_hungarian",
+            "outcome": "missing",
+            "parent": "openml:51"
+          },
+          {
+            "child": "openml:983",
+            "family": "cmc",
+            "outcome": "missing",
+            "parent": "openml:23"
+          },
+          {
+            "child": "openml:46377",
+            "family": "credit_approval",
+            "outcome": "undirected",
+            "parent": "openml:29"
+          },
+          {
+            "child": "openml:42858",
+            "family": "satimage",
+            "outcome": "missing",
+            "parent": "uci:146"
+          },
+          {
+            "child": "openml:40900",
+            "family": "satimage",
+            "outcome": "missing",
+            "parent": "uci:146"
+          },
+          {
+            "child": "openml:1005",
+            "family": "glass",
+            "outcome": "undirected",
+            "parent": "openml:41"
+          },
+          {
+            "child": "openml:996",
+            "family": "glass",
+            "outcome": "undirected",
+            "parent": "openml:952"
+          },
+          {
+            "child": "openml:42847",
+            "family": "glass",
+            "outcome": "missing",
+            "parent": "uci:42"
+          },
+          {
+            "child": "openml:42848",
+            "family": "glass",
+            "outcome": "missing",
+            "parent": "uci:42"
+          },
+          {
+            "child": "openml:745",
+            "family": "auto_price",
+            "outcome": "arrow",
+            "parent": "openml:195"
+          },
+          {
+            "child": "openml:756",
+            "family": "auto_price",
+            "outcome": "arrow",
+            "parent": "openml:207"
+          },
+          {
+            "child": "openml:761",
+            "family": "cpu_activity",
+            "outcome": "undirected",
+            "parent": "openml:197"
+          },
+          {
+            "child": "openml:735",
+            "family": "cpu_activity",
+            "outcome": "arrow",
+            "parent": "openml:227"
+          },
+          {
+            "child": "openml:45029",
+            "family": "cpu_activity",
+            "outcome": "undirected",
+            "parent": "openml:197"
+          },
+          {
+            "child": "openml:1569",
+            "family": "poker",
+            "outcome": "missing",
+            "parent": "openml:1567"
+          }
+        ],
+        "n": 20
+      },
+      "families": {
+        "n_families": 25,
+        "per_family": {
+          "abalone": {
+            "graph_families": 2,
+            "members": 3,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "auto_price": {
+            "graph_families": 1,
+            "members": 5,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "brazilian_houses": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "breast_w": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "car": {
+            "graph_families": 4,
+            "members": 4,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "cmc": {
+            "graph_families": 8,
+            "members": 8,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "colic": {
+            "graph_families": 1,
+            "members": 3,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "cpu_activity": {
+            "graph_families": 1,
+            "members": 13,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "credit_approval": {
+            "graph_families": 2,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "credit_g": {
+            "graph_families": 2,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "diabetes_pima": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 1,
+            "whole": false
+          },
+          "diamonds": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "glass": {
+            "graph_families": 3,
+            "members": 7,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "heart_cleveland": {
+            "graph_families": 2,
+            "members": 9,
+            "other_tables_joined": 4,
+            "whole": false
+          },
+          "heart_hungarian": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 8,
+            "whole": false
+          },
+          "kr_vs_kp": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "mfeat": {
+            "graph_families": 6,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "poker": {
+            "graph_families": 4,
+            "members": 4,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "satimage": {
+            "graph_families": 5,
+            "members": 5,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "socmob": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "solar_flare": {
+            "graph_families": 6,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "space_ga": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "vote": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "wdbc": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 1,
+            "whole": true
+          },
+          "wine_quality": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 1,
+            "whole": false
+          }
+        },
+        "split": 18,
+        "whole": 7,
+        "whole_and_alone": 6
+      },
+      "graph": {
+        "arrows": 45,
+        "arrows_by_direction_source": {
+          "model": 45
+        },
+        "clear_roots_among_them": 4,
+        "dropped": {
+          "transitive": 12
+        },
+        "families_with_2_or_more": 22,
+        "family_sizes": {
+          "1": 160,
+          "12": 1,
+          "13": 1,
+          "2": 9,
+          "3": 5,
+          "4": 2,
+          "5": 4
+        },
+        "largest_family": 13,
+        "siblings": {
+          "common_parent": 6,
+          "model_sibling": 48
+        },
+        "tables": 246,
+        "undirected": 125
+      }
+    },
+    "with_upload_dates": {
+      "documented_steps": {
+        "counts": {
+          "arrow": 8,
+          "missing": 7,
+          "path": 4,
+          "reversed": 0,
+          "reversed_path": 0,
+          "same_family": 0,
+          "undirected": 1
+        },
+        "items": [
+          {
+            "child": "openml:46378",
+            "family": "credit_g",
+            "outcome": "path",
+            "parent": "openml:31"
+          },
+          {
+            "child": "openml:786",
+            "family": "heart_cleveland",
+            "outcome": "arrow",
+            "parent": "openml:194"
+          },
+          {
+            "child": "openml:982",
+            "family": "heart_cleveland",
+            "outcome": "arrow",
+            "parent": "openml:49"
+          },
+          {
+            "child": "openml:858",
+            "family": "heart_hungarian",
+            "outcome": "arrow",
+            "parent": "openml:231"
+          },
+          {
+            "child": "openml:963",
+            "family": "heart_hungarian",
+            "outcome": "arrow",
+            "parent": "openml:51"
+          },
+          {
+            "child": "openml:1565",
+            "family": "heart_hungarian",
+            "outcome": "missing",
+            "parent": "openml:51"
+          },
+          {
+            "child": "openml:983",
+            "family": "cmc",
+            "outcome": "missing",
+            "parent": "openml:23"
+          },
+          {
+            "child": "openml:46377",
+            "family": "credit_approval",
+            "outcome": "arrow",
+            "parent": "openml:29"
+          },
+          {
+            "child": "openml:42858",
+            "family": "satimage",
+            "outcome": "missing",
+            "parent": "uci:146"
+          },
+          {
+            "child": "openml:40900",
+            "family": "satimage",
+            "outcome": "missing",
+            "parent": "uci:146"
+          },
+          {
+            "child": "openml:1005",
+            "family": "glass",
+            "outcome": "arrow",
+            "parent": "openml:41"
+          },
+          {
+            "child": "openml:996",
+            "family": "glass",
+            "outcome": "undirected",
+            "parent": "openml:952"
+          },
+          {
+            "child": "openml:42847",
+            "family": "glass",
+            "outcome": "missing",
+            "parent": "uci:42"
+          },
+          {
+            "child": "openml:42848",
+            "family": "glass",
+            "outcome": "missing",
+            "parent": "uci:42"
+          },
+          {
+            "child": "openml:745",
+            "family": "auto_price",
+            "outcome": "arrow",
+            "parent": "openml:195"
+          },
+          {
+            "child": "openml:756",
+            "family": "auto_price",
+            "outcome": "arrow",
+            "parent": "openml:207"
+          },
+          {
+            "child": "openml:761",
+            "family": "cpu_activity",
+            "outcome": "path",
+            "parent": "openml:197"
+          },
+          {
+            "child": "openml:735",
+            "family": "cpu_activity",
+            "outcome": "path",
+            "parent": "openml:227"
+          },
+          {
+            "child": "openml:45029",
+            "family": "cpu_activity",
+            "outcome": "path",
+            "parent": "openml:197"
+          },
+          {
+            "child": "openml:1569",
+            "family": "poker",
+            "outcome": "missing",
+            "parent": "openml:1567"
+          }
+        ],
+        "n": 20
+      },
+      "families": {
+        "n_families": 25,
+        "per_family": {
+          "abalone": {
+            "graph_families": 2,
+            "members": 3,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "auto_price": {
+            "graph_families": 1,
+            "members": 5,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "brazilian_houses": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "breast_w": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "car": {
+            "graph_families": 4,
+            "members": 4,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "cmc": {
+            "graph_families": 8,
+            "members": 8,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "colic": {
+            "graph_families": 1,
+            "members": 3,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "cpu_activity": {
+            "graph_families": 1,
+            "members": 13,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "credit_approval": {
+            "graph_families": 2,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "credit_g": {
+            "graph_families": 2,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "diabetes_pima": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 1,
+            "whole": false
+          },
+          "diamonds": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "glass": {
+            "graph_families": 3,
+            "members": 7,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "heart_cleveland": {
+            "graph_families": 2,
+            "members": 9,
+            "other_tables_joined": 4,
+            "whole": false
+          },
+          "heart_hungarian": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 8,
+            "whole": false
+          },
+          "kr_vs_kp": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "mfeat": {
+            "graph_families": 6,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "poker": {
+            "graph_families": 4,
+            "members": 4,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "satimage": {
+            "graph_families": 5,
+            "members": 5,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "socmob": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": true
+          },
+          "solar_flare": {
+            "graph_families": 6,
+            "members": 6,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "space_ga": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "vote": {
+            "graph_families": 2,
+            "members": 2,
+            "other_tables_joined": 0,
+            "whole": false
+          },
+          "wdbc": {
+            "graph_families": 1,
+            "members": 2,
+            "other_tables_joined": 1,
+            "whole": true
+          },
+          "wine_quality": {
+            "graph_families": 2,
+            "members": 5,
+            "other_tables_joined": 1,
+            "whole": false
+          }
+        },
+        "split": 18,
+        "whole": 7,
+        "whole_and_alone": 6
+      },
+      "graph": {
+        "arrows": 50,
+        "arrows_by_direction_source": {
+          "model": 22,
+          "upload_dates": 28
+        },
+        "clear_roots_among_them": 10,
+        "dropped": {
+          "transitive": 65
+        },
+        "families_with_2_or_more": 22,
+        "family_sizes": {
+          "1": 160,
+          "12": 1,
+          "13": 1,
+          "2": 9,
+          "3": 5,
+          "4": 2,
+          "5": 4
+        },
+        "largest_family": 13,
+        "siblings": {
+          "common_parent": 12,
+          "model_sibling": 48
+        },
+        "tables": 246,
+        "undirected": 67
+      }
+    }
+  }
+}

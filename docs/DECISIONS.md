@@ -341,3 +341,7 @@ The owner approved the Phase 6 plan and chose:
 - **A. Lone tables:** a table with no links is a family of one, its own clear root. Every table has a family. (Rejected: no family.)
 - **B. Family id:** `"fam:"` plus the smallest member id. Deterministic and readable; it changes when a smaller table joins, which is acceptable until Phase 8's incremental updates. (Rejected: a hash of the member list.)
 - Contract `docs/contracts/families.md` is v1.0.
+
+### D-066: Schema v1 enforces sorted pairs (2026-12-24)
+- `UndirectedLink` and `SiblingPair` now refuse `a >= b`. The docstrings already promised `a < b`; nothing checked it, and the loop 15 review found that an unsorted SIBLING link could give the same sibling pair twice.
+- The exported JSON Schema is unchanged (validators are not part of it), so this stays schema v1. Every graph `build_dag` and `build_families` produce already met it.
