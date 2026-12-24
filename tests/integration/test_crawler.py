@@ -179,3 +179,15 @@ def test_changed_version_is_refetched_and_rescored(env: Env) -> None:
     assert stats.edges_removed > 0
     assert all("fake:b" in p for p in env.scorer.calls[-1])
     assert stats.graph_build == 2
+
+
+def test_a_killed_runs_raw_file_is_removed_at_the_next_start(env: Env) -> None:
+    left = env.tmp / "datasetdna-crawl-dead" / "openml_9.parquet"  # SIGKILL skips finally
+    left.parent.mkdir()
+    left.write_bytes(b"PAR1")
+    other = env.tmp / "not-ours"
+    other.mkdir()
+    stats = env.crawler(FakeHub(hub_tables())).run(cfg())
+    assert stats.stale_tmp_removed == 1 and not left.parent.exists()
+    assert other.exists()  # only our own prefixed folders are touched
+    assert audit.leftover_data_files(env.root) == []

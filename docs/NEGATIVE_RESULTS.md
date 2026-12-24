@@ -123,3 +123,7 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 - **Merges:** the two heart families join each other (Cleveland and Hungarian, one 1988 donation, kept split in the list on the owner's call); kept as a known merge, the list is not changed after seeing results (D-067), and a few single extra tables join Pima, wdbc and wine_quality.
 - **Steps:** 7 of 20 documented parent-to-child steps are missing in both modes, mostly UCI originals and their OpenML copies. Upload dates resolved 8 of the 9 undirected steps, none the wrong way; UCI tables have no dates here.
 - **Not tuned on:** description only (D-059).
+
+## Phase 8: a killed crawl left one raw file behind (2026-12-24)
+- The first real crawl ran in a job with a two-hour limit and was killed (SIGKILL) while fingerprinting `openml:156`. A `finally` block cannot run on SIGKILL, so the raw Parquet file stayed in `data/cache/crawl/tmp/` until found minutes later and deleted by hand. It was never committed (all of `data/` is gitignored).
+- Fix: every real run now first deletes our own prefixed temp folders under the crawl's `tmp/` (`remove_stale_tmp`, test `test_a_killed_runs_raw_file_is_removed_at_the_next_start`), and the count goes into the crawl summary. The rule "delete raw right after fingerprinting" now holds up to the next start even after a hard kill; a file can only sit there while no crawl runs.

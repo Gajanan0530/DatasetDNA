@@ -86,6 +86,23 @@ class LedgerLike(Protocol):
     def bytes_downloaded(self, run_id: int) -> int: ...
 
 
+TMP_PREFIX = "datasetdna-crawl-"
+
+
+def remove_stale_tmp(root: Path | None) -> int:
+    """Delete temp folders a killed run left behind (``finally`` cannot run on SIGKILL).
+
+    Only our own prefixed folders under the crawl's own ``tmp_root`` are touched; with no
+    ``tmp_root`` (tests, dry runs) nothing is removed. Returns the number of folders.
+    """
+    if root is None or not root.is_dir():
+        return 0
+    stale = [d for d in root.iterdir() if d.is_dir() and d.name.startswith(TMP_PREFIX)]
+    for d in stale:
+        shutil.rmtree(d, ignore_errors=True)
+    return len(stale)
+
+
 @dataclass(frozen=True)
 class CrawlConfig:
     hub: str
@@ -113,6 +130,7 @@ class CrawlStats:
     planned_unknown_size: int = 0
     bytes_downloaded: int = 0
     stop_reason: str = ""  # limit | budget | exhausted
+    stale_tmp_removed: int = 0  # temp folders a killed run left behind
     new_tables: list[str] = field(default_factory=list)
     pairs_scored: int = 0
     edges_removed: int = 0
@@ -189,7 +207,9 @@ class Crawler:
         # end, then from the start back to it, so failures and changed versions earlier in
         # the listing are seen too. The ledger skips every version already done.
         started_at, wrapped = cursor, False
-        tmp = Path(tempfile.mkdtemp(prefix="datasetdna-crawl-", dir=self.tmp_root))
+        if not cfg.dry_run:
+            stats.stale_tmp_removed = remove_stale_tmp(self.tmp_root)
+        tmp = Path(tempfile.mkdtemp(prefix=TMP_PREFIX, dir=self.tmp_root))
         changed: set[str] = set()
         try:
             while True:
