@@ -9,6 +9,10 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 **Done so far:**
 - Graph schema v1 (D-063): `datasetdna/graph/schema.py`, `docs/schemas/graph-v1.json`, 5 tests.
 - Loop 14 (`graph/builder.py`): brief `docs/briefs/builder.md`, contract `docs/contracts/builder.md` (v1.0 draft), 35 unit tests and 5 property tests (skipped until the file exists). The assistant checked the tests against a throwaway reference outside the repo (all 40 pass) and against four broken versions (each caught), then deleted it.
+- Contract v1.0 after the owner kept choices A and B (D-064). The owner is implementing.
+- Loop 15 (`graph/families.py`): brief `docs/briefs/families.md`, contract `docs/contracts/families.md` (v1.0 draft), 19 unit tests and 5 property tests. Checked the same way: all 24 pass on a throwaway reference; 3 of 4 broken versions are caught, and the fourth turned out to be logically the same as the rule, so the contract now states the simpler rule ("a clear root is exactly one root").
+- Assistant files: `graph/pipeline.py` (sketches → candidates → features → `Edge`s), `graph/storage.py` (SQLite verdicts and versioned graphs, JSON export), 8 tests.
+- Golden Phase 7 test `tests/golden/test_golden_phase7.py`: the gate on A, B, D and E; the graph export holds no cell value or row tuple; with C included it is a strict xfail (D-048). Against the throwaway references: 4 passed, 1 xfailed. The C case fails because the model calls A–C PARENT_OF with no direction, and the upload dates then make A the parent of C.
 
 ## Phase 6: real-family validation (started 2026-12-23), branch `Caesar/phase-6-real-families`
 
