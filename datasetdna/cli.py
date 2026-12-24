@@ -118,13 +118,7 @@ def run_crawl(args: argparse.Namespace) -> dict[str, Any]:
             adapter, ledger, store, graphs, filters, settings, frozen_scorer(), tmp_root=tmp_root
         )
         out = crawler.run(cfg).to_json()
-        out["privacy"] = {
-            "needles_checked": len(crawler.needles),
-            "files_scanned": len(audit.written_files([folder])),
-            "files_with_hits": audit.scan_files(audit.written_files([folder]), crawler.needles),
-            "leftover_data_files": audit.leftover_data_files(folder),
-            "unexpected_meta_keys": audit.unexpected_meta_keys(store),
-        }
+        out["privacy"] = audit.privacy_report(folder, crawler.needles, store)
         out["index_tables"] = len(store.ids())
     finally:
         graphs.close()

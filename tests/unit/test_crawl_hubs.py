@@ -157,7 +157,9 @@ def test_pmlb_parsers() -> None:
 
 def pmlb_opener() -> FakeOpener:
     op = FakeOpener()
-    op.bytes(f"{hubs.PMLB_RAW}/pmlb/all_summary_stats.tsv", (FIX / "pmlb_summary_tsv.txt").read_bytes())
+    op.bytes(
+        f"{hubs.PMLB_RAW}/pmlb/all_summary_stats.tsv", (FIX / "pmlb_summary_tsv.txt").read_bytes()
+    )
     for name in ("adult", "1027_ESL"):
         op.bytes(
             f"{hubs.PMLB_RAW}/datasets/{name}/metadata.yaml",

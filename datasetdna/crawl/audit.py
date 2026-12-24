@@ -86,3 +86,16 @@ def unexpected_meta_keys(store: SketchStore) -> list[str]:
     for tid in store.ids():
         keys |= set(store.meta(tid)) - META_KEYS
     return sorted(keys)
+
+
+def privacy_report(folder: Path, needles: Iterable[str], store: SketchStore) -> dict[str, object]:
+    """The crawl's own privacy scan, saved in ``last_crawl.json`` (counts and paths only)."""
+    needles = list(needles)
+    files = written_files([folder])
+    return {
+        "needles_checked": len(needles),
+        "files_scanned": len(files),
+        "files_with_hits": scan_files(files, needles),
+        "leftover_data_files": leftover_data_files(folder),
+        "unexpected_meta_keys": unexpected_meta_keys(store),
+    }
