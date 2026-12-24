@@ -94,8 +94,20 @@ def missing_phase6_caches() -> list[str]:
     return [name for name, path in need.items() if not path.exists()]
 
 
+REFERENCE_PLATFORM = "linux"  # the committed figures were drawn here; see D-061
+
+
+def figures_comparable(platform: str = sys.platform) -> bool:
+    """Font rasterizing differs by OS, so figure bytes are compared only on Linux (D-061)."""
+    return platform.startswith(REFERENCE_PLATFORM)
+
+
 def run_figures_only(out: Path) -> list[str]:
-    """Without data: redraw the figures from the committed JSON and compare them."""
+    """Without data: redraw the figures from the committed JSON and compare them.
+
+    Off Linux the figures are drawn (which checks they render from the committed JSON)
+    but not compared: the same matplotlib draws text a pixel apart there (D-061).
+    """
     env = {**os.environ, "DATASETDNA_RESULTS_DIR": str(out)}
     for name in (*WRITTEN, *COPIED):
         shutil.copy2(RESULTS / f"{name}.json", out / f"{name}.json")
@@ -103,12 +115,17 @@ def run_figures_only(out: Path) -> list[str]:
     subprocess.run(
         [sys.executable, "-m", "eval.phase5_figures"], check=True, env=env, cwd=REPO_ROOT
     )
-    bad = []
-    for fig in sorted((RESULTS / "figures").glob("*.png")):
-        new = out / "figures" / fig.name
-        if not new.exists() or new.read_bytes() != fig.read_bytes():
-            bad.append(f"figures/{fig.name}")
-    return bad
+    figs = sorted((RESULTS / "figures").glob("*.png"))
+    missing = [f"figures/{f.name}" for f in figs if not (out / "figures" / f.name).exists()]
+    if not figures_comparable():
+        print(f"drawn on {sys.platform}; figure bytes are compared only on Linux (D-061)")
+        return missing
+    return [
+        f"figures/{f.name}"
+        for f in figs
+        if not (out / "figures" / f.name).exists()
+        or (out / "figures" / f.name).read_bytes() != f.read_bytes()
+    ]
 
 
 def run_steps(out: Path, steps: Sequence[tuple[str, ...]] = STEPS) -> None:
@@ -134,7 +151,8 @@ def main(argv: Sequence[str] | None = None) -> None:
             bad = run_figures_only(args.keep or Path(tmp))
         if bad:
             raise SystemExit("not reproduced: " + ", ".join(bad))
-        print("reproduced: every figure (results not rechecked: they need the caches)")
+        what = "every figure" if figures_comparable() else "every figure drawn (not compared)"
+        print(f"reproduced: {what} (results not rechecked: they need the caches)")
         return
     absent6 = missing_phase6_caches()
     if absent6:

@@ -112,3 +112,7 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-23, Phase 6 hand check: shared schemas fool the model
 - **Happened:** the owner judged the frozen model's top 30 open edges: 10 related, 20 not, so precision@30 is 0.3333, 95% Wilson interval 0.1923 to 0.5122 (`results/phase6_hand_check.json`). Of the 24 the model called related, 14 were judged not related. The UCI model calls 11 of those 20 related (`results/phase6_cross_hub.json`). Most false positives share a column schema without sharing data: NASA MDP defect sets from different software projects (jm1, kc1, kc2, pc1; McCabe and Halstead metrics), and separate ChaLearn AutoML tasks (madelon, madeline, christine, sylvine, dionis). The true positives were the Cleveland and Hungarian heart cohorts (one 1988 UCI donation), two uploads of the same Kaggle house-sales file, and pc3 with pc4.
 - **Learned:** matching column names and value ranges is not lineage when a whole program shares one metric schema. Row-level overlap is the signal that separates them, and it is missing for many real pairs (NaN row containment, see the name-reliance entry).
+
+## 2026-12-24, Phase 5 follow-up: figures are not byte-identical across operating systems
+- **Happened:** with the same matplotlib and a bundled font, Windows draws text a pixel off from Linux (RMS difference 26.2, D-061). A bundled font fixed the first mismatch but not this one.
+- **Learned:** pin figure checks to one platform; check the numbers behind figures, not their pixels, everywhere else.

@@ -53,3 +53,9 @@ def test_differences_ignores_provenance_and_catches_changes(tmp_path: Path) -> N
     assert rp.differences(new, old) == [rp.WRITTEN[0], "figures/f.png"]
     (new / "figures" / "f.png").unlink()
     assert "figures/f.png" in rp.differences(new, old)
+
+
+def test_figures_are_compared_only_on_linux() -> None:
+    assert rp.figures_comparable("linux")
+    assert not rp.figures_comparable("win32")
+    assert not rp.figures_comparable("darwin")
