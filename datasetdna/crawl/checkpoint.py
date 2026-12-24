@@ -10,7 +10,7 @@ from __future__ import annotations
 import sqlite3
 from collections.abc import Callable
 from dataclasses import dataclass
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 STATUSES: tuple[str, ...] = ("ok", "skipped", "failed")
@@ -51,7 +51,7 @@ CREATE TABLE IF NOT EXISTS cursors (
 
 
 def _utc_now() -> datetime:
-    return datetime.now(timezone.utc)
+    return datetime.now(UTC)
 
 
 @dataclass(frozen=True)
@@ -89,7 +89,10 @@ class Ledger:
         self.close()
 
     def _now(self) -> str:
-        return self._clock().astimezone(timezone.utc).isoformat()
+        now = self._clock()
+        if now.tzinfo is None:
+            raise ValueError("clock() must return an aware datetime, got a naive one")
+        return now.astimezone(UTC).isoformat()
 
     # ----------------------------------------------------------------- runs
 
@@ -106,7 +109,8 @@ class Ledger:
                 "INSERT INTO runs (hub, started_at, finished_at) VALUES (?, ?, NULL)",
                 (hub, self._now()),
             )
-        assert cur.lastrowid is not None
+        if cur.lastrowid is None:
+            raise RuntimeError("INSERT INTO runs did not report a rowid")
         return cur.lastrowid
 
     def finish_run(self, run_id: int) -> None:
