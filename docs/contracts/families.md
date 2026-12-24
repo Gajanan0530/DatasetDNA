@@ -1,6 +1,6 @@
-# Contract: `datasetdna/graph/families.py` (v1.0, draft)
+# Contract: `datasetdna/graph/families.py` (v1.0)
 
-Owner writes the file. Tests: `tests/unit/test_families.py` and `tests/property/test_families_props.py`. They are skipped until the file exists; `make test-owner` runs them strictly. Brief: `docs/briefs/families.md`. Types: `datasetdna/graph/schema.py` (schema v1). Draft: it assumes the recommended design choices A and B in the brief, until the owner decides.
+Owner writes the file. Tests: `tests/unit/test_families.py` and `tests/property/test_families_props.py`. They are skipped until the file exists; `make test-owner` runs them strictly. Brief: `docs/briefs/families.md`. Types: `datasetdna/graph/schema.py` (schema v1). Design choices (owner, 2026-12-24, D-065): **A**, a lone table is a family of one; **B**, the family id is `"fam:"` plus the smallest member id.
 
 ## 1. Purpose
 From a `Dag` (`graph/builder.py`), find the families, their roots and the sibling pairs.
@@ -37,4 +37,4 @@ For each unordered pair of distinct tables `{x, y}`, stored with `a < b`:
 Orienting, cycle breaking and reduction (`graph/builder.py`). Storage (`graph/storage.py`).
 
 ## Changelog
-- **v1.0 (2026-12-24):** draft for loop 15.
+- **v1.0 (2026-12-24):** loop 15; the owner kept the recommended choices A and B. A clear root is exactly one root (the reachability condition was redundant).

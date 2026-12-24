@@ -336,3 +336,8 @@ The owner approved the Phase 6 plan and chose:
 - **A. Cycle breaking:** the weakest arrow lying on any cycle, across the whole graph, goes first; repeat until none is left. Ties within `ABS_TOL` go to the smallest (parent, child). (Rejected: one cycle at a time, which depends on the search order.)
 - **B. networkx:** allowed in `graph/builder.py`. (Rejected: hand-written graph searches.)
 - Contract `docs/contracts/builder.md` is v1.0.
+
+### D-065: Families design choices (owner, 2026-12-24)
+- **A. Lone tables:** a table with no links is a family of one, its own clear root. Every table has a family. (Rejected: no family.)
+- **B. Family id:** `"fam:"` plus the smallest member id. Deterministic and readable; it changes when a smaller table joins, which is acceptable until Phase 8's incremental updates. (Rejected: a hash of the member list.)
+- Contract `docs/contracts/families.md` is v1.0.
