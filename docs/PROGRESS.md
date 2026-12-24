@@ -2,6 +2,14 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
+## Phase 7: graph builder (started 2026-12-24), branch `Caesar/phase-7-graph`
+
+**Plan approved (2026-12-24):** D-062. The golden gate runs on A, B, D and E; upload dates break direction ties; the graph is a DAG. Two owner loops: `graph/builder.py` (14) and `graph/families.py` (15).
+
+**Done so far:**
+- Graph schema v1 (D-063): `datasetdna/graph/schema.py`, `docs/schemas/graph-v1.json`, 5 tests.
+- Loop 14 (`graph/builder.py`): brief `docs/briefs/builder.md`, contract `docs/contracts/builder.md` (v1.0 draft), 35 unit tests and 5 property tests (skipped until the file exists). The assistant checked the tests against a throwaway reference outside the repo (all 40 pass) and against four broken versions (each caught), then deleted it.
+
 ## Phase 6: real-family validation (started 2026-12-23), branch `Caesar/phase-6-real-families`
 
 **Plan approved (2026-12-23):** D-055. A real-family list from issue 167 and OpenML and UCI sources; a pipeline run with the frozen model; a UCI-trained model for the cross-hub test; 30 edges hand-checked by the owner.

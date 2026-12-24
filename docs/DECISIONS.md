@@ -320,3 +320,14 @@ The owner approved the Phase 6 plan and chose:
 - **Found:** the owner's Windows run redraws all five figures with different bytes, with the same matplotlib (3.11.2, `uv.lock`) and the bundled DejaVu Sans font. In `label_f1.png`, about 5% of pixels differ: text and line edges land one pixel apart. The data is the same.
 - **Tried:** allowing one-pixel shifts, and matplotlib's RMS image comparison. The Windows-vs-Linux RMS is 26.2, larger than a bar made 0.03 longer (2.6) or a missing label (3.1). No tolerance would pass Windows and still catch real changes.
 - **Decision:** `make eval` compares figure bytes on Linux only (the platform the committed figures and CI use). Elsewhere it draws them, which checks they render from the committed JSON, and says it did not compare them. The numbers behind every figure are in committed JSON, and those are checked in full where the caches exist.
+
+### D-062: Phase 7 plan: golden gate without C, upload-date tiebreak, a DAG (owner, 2026-12-24)
+- **Golden gate:** checked on the graph built from A, B, D and E. A separate test records where the false friend C lands, as the known limit in D-048. No graph rule is tuned to fix C. (The frozen model gives A–C related 0.873 with no direction, and C as parent of D at 0.998.)
+- **Upload dates break ties:** when the model abstains on a PARENT_OF edge and both tables have different upload dates, the older table becomes the parent. The link is marked `direction_source="upload_dates"`, and its confidence is p_related times the model's own probability for that orientation. Known risk: a copy uploaded before its source is called wrong. Benchmark tables have no dates, so benchmark scores don't change. (Rejected: a veto only, or no dates.)
+- **The graph is a DAG:** a table may have several parents (MERGE). Cycles are broken by dropping the weakest arrow; transitive arrows are dropped but kept as evidence.
+- **Work split:** the owner writes `graph/builder.py` (loop 14) and `graph/families.py` (loop 15). The assistant writes the schema, pipeline, storage, golden and property tests, and the real-family graph report. New dependency: `networkx` (in the spec stack), with `types-networkx` for mypy.
+
+### D-063: Graph schema v1 (2026-12-24)
+- `datasetdna/graph/schema.py` holds Pydantic v2 models, frozen and with no extra fields: the inputs `Node` and `Edge`; the builder's output `Dag` (parent, undirected, dropped and ancestor links); the families' output `Families`; and `Graph`, which joins the two.
+- The JSON Schema is committed as `docs/schemas/graph-v1.json`. A test fails if the models drift from it, so a change means a new version.
+- No field holds a cell value: nodes carry hub metadata, and edges carry probabilities, labels and aggregate evidence sentences.

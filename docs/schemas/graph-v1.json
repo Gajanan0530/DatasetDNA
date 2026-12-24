@@ -1,0 +1,381 @@
+{
+  "$defs": {
+    "AncestorLink": {
+      "additionalProperties": false,
+      "description": "Propagated confidence that ``ancestor`` lies above ``descendant`` (path length >= 2).",
+      "properties": {
+        "ancestor": {
+          "title": "Ancestor",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "descendant": {
+          "title": "Descendant",
+          "type": "string"
+        },
+        "path": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Path",
+          "type": "array"
+        }
+      },
+      "required": [
+        "ancestor",
+        "descendant",
+        "confidence",
+        "path"
+      ],
+      "title": "AncestorLink",
+      "type": "object"
+    },
+    "DroppedLink": {
+      "additionalProperties": false,
+      "description": "A directed link the builder removed, kept as evidence with the reason.",
+      "properties": {
+        "child": {
+          "title": "Child",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "string"
+        },
+        "reason": {
+          "enum": [
+            "cycle",
+            "transitive"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent",
+        "child",
+        "confidence",
+        "reason"
+      ],
+      "title": "DroppedLink",
+      "type": "object"
+    },
+    "Family": {
+      "additionalProperties": false,
+      "description": "A connected group of related tables.",
+      "properties": {
+        "has_clear_root": {
+          "title": "Has Clear Root",
+          "type": "boolean"
+        },
+        "id": {
+          "title": "Id",
+          "type": "string"
+        },
+        "members": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Members",
+          "type": "array"
+        },
+        "roots": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Roots",
+          "type": "array"
+        }
+      },
+      "required": [
+        "id",
+        "members",
+        "roots",
+        "has_clear_root"
+      ],
+      "title": "Family",
+      "type": "object"
+    },
+    "Node": {
+      "additionalProperties": false,
+      "description": "One table: hub metadata only.",
+      "properties": {
+        "hub": {
+          "default": "",
+          "title": "Hub",
+          "type": "string"
+        },
+        "id": {
+          "minLength": 1,
+          "title": "Id",
+          "type": "string"
+        },
+        "n_cols": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Cols"
+        },
+        "n_rows": {
+          "anyOf": [
+            {
+              "minimum": 0,
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "N Rows"
+        },
+        "name": {
+          "default": "",
+          "title": "Name",
+          "type": "string"
+        },
+        "upload_date": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Upload Date"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "title": "Node",
+      "type": "object"
+    },
+    "ParentLink": {
+      "additionalProperties": false,
+      "description": "A directed lineage link kept in the DAG.",
+      "properties": {
+        "child": {
+          "title": "Child",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "direction_source": {
+          "enum": [
+            "model",
+            "upload_dates"
+          ],
+          "title": "Direction Source",
+          "type": "string"
+        },
+        "evidence": {
+          "default": [],
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "labels": {
+          "default": [],
+          "items": {
+            "enum": [
+              "EXACT_COPY",
+              "ROW_SUBSET",
+              "COLUMN_SUBSET",
+              "MERGE",
+              "RECODE",
+              "NUMERIC_TRANSFORM",
+              "TARGET_CHANGE",
+              "NOISE"
+            ],
+            "type": "string"
+          },
+          "title": "Labels",
+          "type": "array"
+        },
+        "parent": {
+          "title": "Parent",
+          "type": "string"
+        }
+      },
+      "required": [
+        "parent",
+        "child",
+        "confidence",
+        "direction_source"
+      ],
+      "title": "ParentLink",
+      "type": "object"
+    },
+    "SiblingPair": {
+      "additionalProperties": false,
+      "description": "Two tables that share lineage without one being the other's parent. ``a < b``.",
+      "properties": {
+        "a": {
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "title": "B",
+          "type": "string"
+        },
+        "confidence": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Confidence",
+          "type": "number"
+        },
+        "reason": {
+          "enum": [
+            "common_parent",
+            "model_sibling"
+          ],
+          "title": "Reason",
+          "type": "string"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "confidence",
+        "reason"
+      ],
+      "title": "SiblingPair",
+      "type": "object"
+    },
+    "UndirectedLink": {
+      "additionalProperties": false,
+      "description": "Two tables judged related whose direction is unknown. ``a < b``.",
+      "properties": {
+        "a": {
+          "title": "A",
+          "type": "string"
+        },
+        "b": {
+          "title": "B",
+          "type": "string"
+        },
+        "edge_type": {
+          "enum": [
+            "PARENT_OF",
+            "SIBLING",
+            "UNRELATED"
+          ],
+          "title": "Edge Type",
+          "type": "string"
+        },
+        "p_related": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "P Related",
+          "type": "number"
+        }
+      },
+      "required": [
+        "a",
+        "b",
+        "p_related",
+        "edge_type"
+      ],
+      "title": "UndirectedLink",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "description": "The whole lineage graph, as exported to JSON for the API and UI.",
+  "properties": {
+    "ancestors": {
+      "items": {
+        "$ref": "#/$defs/AncestorLink"
+      },
+      "title": "Ancestors",
+      "type": "array"
+    },
+    "dropped": {
+      "items": {
+        "$ref": "#/$defs/DroppedLink"
+      },
+      "title": "Dropped",
+      "type": "array"
+    },
+    "families": {
+      "items": {
+        "$ref": "#/$defs/Family"
+      },
+      "title": "Families",
+      "type": "array"
+    },
+    "nodes": {
+      "items": {
+        "$ref": "#/$defs/Node"
+      },
+      "title": "Nodes",
+      "type": "array"
+    },
+    "parents": {
+      "items": {
+        "$ref": "#/$defs/ParentLink"
+      },
+      "title": "Parents",
+      "type": "array"
+    },
+    "schema_version": {
+      "const": "1",
+      "default": "1",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "siblings": {
+      "items": {
+        "$ref": "#/$defs/SiblingPair"
+      },
+      "title": "Siblings",
+      "type": "array"
+    },
+    "undirected": {
+      "items": {
+        "$ref": "#/$defs/UndirectedLink"
+      },
+      "title": "Undirected",
+      "type": "array"
+    }
+  },
+  "required": [
+    "nodes",
+    "parents",
+    "undirected",
+    "dropped",
+    "ancestors",
+    "families",
+    "siblings"
+  ],
+  "title": "Graph",
+  "type": "object"
+}
