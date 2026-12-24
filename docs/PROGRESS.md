@@ -14,6 +14,13 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Assistant files: `graph/pipeline.py` (sketches → candidates → features → `Edge`s), `graph/storage.py` (SQLite verdicts and versioned graphs, JSON export), 8 tests.
 - Contract v1.0 for families after the owner kept choices A and B (D-065).
 - Real-family graph report `eval/phase7_graph_real_families.py` (runs once both owner modules exist): builds the graph from the Phase 6 verdicts of retrieved pairs, with and without the upload-date tiebreak, and compares it with `benchmark/real_families.yaml`. 5 tests on hand-built graphs. OpenML upload dates fetched for all 227 OpenML tables (metadata only, cached locally); the 19 UCI tables have none.
+- **Loop 14 implementation:** written by the owner (95365bf). Strict owner tests 40 of 40 pass on Windows and Linux; ruff check, format and mypy clean.
+- **Loop 14 review, round 1 (2026-12-24):** correct against the contract; no blocker. Findings:
+  1. Speed (should fix before Phase 8): `_ancestor_links` walks every later node in topological order for every table, linked to it or not. Time grows with the square of the table count: 0.06 s for 1,000 tables, 0.24 s for 2,000, 0.9 s for 4,000 (sparse chains, measured on Linux). By that trend, 10,000 tables takes about 6 s and 100,000 about 10 minutes, though most tables have no descendants at all. Idea: only visit the tables reachable from `u`.
+  2. Typing: `_ArrowInfo = dict[str, Any]` hides the field types from mypy. A misspelled key, or a confidence that isn't a float, would only fail at run time inside `ParentLink(**...)`. A `TypedDict` (or a small frozen dataclass) lets mypy check it.
+  3. Repetition: in `_classify`, the "upload_dates" and "model" branches build the same dict, apart from `direction_source`. Setting the source in each branch and building the arrow once removes the duplicate and the extra `continue`.
+  4. Message: the unknown-table error names both ids even when only one is missing. Naming the missing one(s) helps whoever calls it.
+  5. Note, no change needed: the best-path search keeps one best path per node, and breaks ties as it goes. That matches the contract, because extending tied paths by the same arrows keeps their order. Good use of the topological order.
 - Golden Phase 7 test `tests/golden/test_golden_phase7.py`: the gate on A, B, D and E; the graph export holds no cell value or row tuple; with C included it is a strict xfail (D-048). Against the throwaway references: 4 passed, 1 xfailed. The C case fails because the model calls A–C PARENT_OF with no direction, and the upload dates then make A the parent of C.
 
 ## Phase 6: real-family validation (started 2026-12-23), branch `Caesar/phase-6-real-families`
