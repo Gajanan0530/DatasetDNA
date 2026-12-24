@@ -1,0 +1,39 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T16:09:14+00:00",
+    "git_dirty": true,
+    "git_sha": "2ce7263422fe57ab082e86a21bab11fc9ba9f3bb",
+    "seed": 20260101
+  },
+  "result": {
+    "checks": {
+      "cell_values": {
+        "files_scanned": 4,
+        "files_with_hits": 0,
+        "pass": true,
+        "tables_covered": 1,
+        "tables_indexed": 96,
+        "values_checked": 5
+      },
+      "ledger_reasons": {
+        "distinct": [
+          "ArrowInvalid",
+          "too_few_rows"
+        ],
+        "pass": true
+      },
+      "raw_files": {
+        "left": 0,
+        "pass": true
+      },
+      "sketch_metadata": {
+        "pass": true,
+        "unexpected_keys": []
+      }
+    },
+    "hub": "openml",
+    "pass": true,
+    "tables_indexed": 96,
+    "value_scan_complete": false
+  }
+}

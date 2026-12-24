@@ -1,0 +1,45 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T16:08:02+00:00",
+    "git_dirty": false,
+    "git_sha": "2ce7263422fe57ab082e86a21bab11fc9ba9f3bb",
+    "seed": 20260101
+  },
+  "result": {
+    "already_done": 2,
+    "bytes_downloaded": 494042716,
+    "dry_run": false,
+    "edges_removed": 0,
+    "failed": {},
+    "fetched_ok": 1,
+    "graph": {
+      "arrows": 4,
+      "clear_roots_among_them": 3,
+      "families_with_2_or_more": 7,
+      "siblings": 6,
+      "tables": 96,
+      "undirected": 7
+    },
+    "graph_build": 1,
+    "hub": "openml",
+    "index_tables": 96,
+    "listed": 4,
+    "new_tables": 1,
+    "pairs_scored": 214,
+    "planned": 0,
+    "planned_bytes": 0,
+    "planned_unknown_size": 0,
+    "privacy": {
+      "files_scanned": 4,
+      "files_with_hits": {},
+      "leftover_data_files": [],
+      "needles_checked": 5,
+      "unexpected_meta_keys": []
+    },
+    "run_id": 1,
+    "seconds": 948.5,
+    "skipped": {},
+    "stale_tmp_removed": 0,
+    "stop_reason": "budget"
+  }
+}

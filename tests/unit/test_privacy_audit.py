@@ -46,6 +46,18 @@ def test_a_clean_crawl_passes(tmp_path: Path) -> None:
     out = pa.run(tmp_path / "c")
     assert out["pass"] and out["tables_indexed"] == 3
     assert out["checks"]["cell_values"]["values_checked"] > 0
+    assert out["value_scan_complete"]  # one process fetched all three tables
+
+
+def test_a_resumed_crawl_reports_a_partial_value_scan(tmp_path: Path) -> None:
+    crawl_folder(tmp_path / "c", [])
+    path = tmp_path / "c" / "last_crawl.json"
+    out = json.loads(path.read_text("utf-8"))
+    out["privacy"]["tables_in_value_scan"] = 1  # the process that fetched the rest was killed
+    path.write_text(json.dumps(out), encoding="utf-8")
+    res = pa.run(tmp_path / "c")
+    assert res["pass"] and not res["value_scan_complete"]
+    assert res["checks"]["cell_values"]["tables_covered"] == 1
 
 
 def test_a_message_as_reason_fails(tmp_path: Path) -> None:

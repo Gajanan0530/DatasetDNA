@@ -1,0 +1,37 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T16:09:13+00:00",
+    "git_dirty": true,
+    "git_sha": "2ce7263422fe57ab082e86a21bab11fc9ba9f3bb",
+    "seed": 20260101
+  },
+  "result": {
+    "datasets": {
+      "openml": {
+        "failed": 4,
+        "ok": 96,
+        "skipped": 3
+      },
+      "pmlb": {
+        "failed": 0,
+        "ok": 0,
+        "skipped": 0
+      },
+      "uci": {
+        "failed": 0,
+        "ok": 0,
+        "skipped": 0
+      }
+    },
+    "edges": 214,
+    "graph": {
+      "arrows": 4,
+      "clear_roots_among_them": 3,
+      "families_with_2_or_more": 7,
+      "siblings": 6,
+      "tables": 96,
+      "undirected": 7
+    },
+    "index_tables": 96
+  }
+}

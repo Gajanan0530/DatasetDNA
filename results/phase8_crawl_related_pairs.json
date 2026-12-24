@@ -1,0 +1,129 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-24T16:09:41+00:00",
+    "git_dirty": true,
+    "git_sha": "2ce7263422fe57ab082e86a21bab11fc9ba9f3bb",
+    "seed": 20260101
+  },
+  "result": {
+    "by_type": {
+      "PARENT_OF": 5,
+      "SIBLING": 6,
+      "UNRELATED": 203
+    },
+    "pairs_scored": 214,
+    "related": [
+      {
+        "a": "openml:116",
+        "a_name": "BNG(bridges_version1,nominal,1000000)",
+        "b": "openml:117",
+        "b_name": "BNG(bridges_version2,nominal,1000000)",
+        "direction": "B_IS_PARENT",
+        "p_direction": 0.184,
+        "p_related": 0.982,
+        "type": "SIBLING"
+      },
+      {
+        "a": "openml:121",
+        "a_name": "BNG(colic.ORIG,nominal,1000000)",
+        "b": "openml:25",
+        "b_name": "colic",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.983,
+        "p_related": 0.999,
+        "type": "PARENT_OF"
+      },
+      {
+        "a": "openml:148",
+        "a_name": "BNG(zoo,nominal,1000000)",
+        "b": "openml:62",
+        "b_name": "zoo",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.984,
+        "p_related": 1.0,
+        "type": "PARENT_OF"
+      },
+      {
+        "a": "openml:149",
+        "a_name": "CovPokElec",
+        "b": "openml:150",
+        "b_name": "covertype",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.999,
+        "p_related": 1.0,
+        "type": "PARENT_OF"
+      },
+      {
+        "a": "openml:152",
+        "a_name": "Hyperplane_10_1E-3",
+        "b": "openml:153",
+        "b_name": "Hyperplane_10_1E-4",
+        "direction": "UNDETERMINED",
+        "p_direction": 0.5,
+        "p_related": 0.94,
+        "type": "PARENT_OF"
+      },
+      {
+        "a": "openml:25",
+        "a_name": "colic",
+        "b": "openml:27",
+        "b_name": "colic",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.666,
+        "p_related": 0.977,
+        "type": "SIBLING"
+      },
+      {
+        "a": "openml:37",
+        "a_name": "diabetes",
+        "b": "openml:53",
+        "b_name": "heart-statlog",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.997,
+        "p_related": 0.699,
+        "type": "SIBLING"
+      },
+      {
+        "a": "openml:38",
+        "a_name": "sick",
+        "b": "openml:57",
+        "b_name": "hypothyroid",
+        "direction": "B_IS_PARENT",
+        "p_direction": 0.194,
+        "p_related": 0.991,
+        "type": "PARENT_OF"
+      },
+      {
+        "a": "openml:49",
+        "a_name": "heart-c",
+        "b": "openml:51",
+        "b_name": "heart-h",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.98,
+        "p_related": 0.995,
+        "type": "SIBLING"
+      },
+      {
+        "a": "openml:49",
+        "a_name": "heart-c",
+        "b": "openml:53",
+        "b_name": "heart-statlog",
+        "direction": "A_IS_PARENT",
+        "p_direction": 0.945,
+        "p_related": 0.996,
+        "type": "SIBLING"
+      },
+      {
+        "a": "openml:51",
+        "a_name": "heart-h",
+        "b": "openml:53",
+        "b_name": "heart-statlog",
+        "direction": "UNDETERMINED",
+        "p_direction": 0.415,
+        "p_related": 0.831,
+        "type": "SIBLING"
+      }
+    ],
+    "tables": 96
+  }
+}

@@ -56,6 +56,10 @@ def run(folder: Path) -> dict[str, Any]:
             "values_checked": priv["needles_checked"],
             "files_scanned": priv["files_scanned"],
             "files_with_hits": len(priv["files_with_hits"]),
+            # The values come from the tables fetched in the last crawl process only;
+            # a killed process's values are gone (they are never written down).
+            "tables_covered": priv.get("tables_in_value_scan", crawl.get("fetched_ok", 0)),
+            "tables_indexed": tables,
         },
         "raw_files": {"pass": not leftover, "left": len(leftover)},
         "sketch_metadata": {"pass": not meta_extra, "unexpected_keys": meta_extra},
@@ -69,6 +73,7 @@ def run(folder: Path) -> dict[str, Any]:
         "tables_indexed": tables,
         "checks": checks,
         "pass": all(c["pass"] for c in checks.values()),
+        "value_scan_complete": checks["cell_values"]["tables_covered"] >= tables,
     }
 
 

@@ -56,3 +56,14 @@ def test_stats_on_an_empty_folder(tmp_path: Path, capsys: pytest.CaptureFixture[
 def test_no_command_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main([]) == 0
     assert "crawl" in capsys.readouterr().out
+
+
+def test_stats_result_leaves_out_the_machine_path(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    saved: dict[str, Any] = {}
+    monkeypatch.setattr(
+        "datasetdna.results.write_result", lambda name, out, **k: saved.update(name=name, out=out)
+    )
+    assert cli.main(["stats", "--work-dir", str(tmp_path), "--result", "x"]) == 0
+    assert saved == {"name": "x", "out": {}}

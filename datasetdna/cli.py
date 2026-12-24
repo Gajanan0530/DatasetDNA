@@ -44,6 +44,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     stats = sub.add_parser("stats", help="what the crawl index holds")
     stats.add_argument("--work-dir", type=Path, default=None)
+    stats.add_argument("--result", default=None, help="also write results/<name>.json")
     return parser
 
 
@@ -120,6 +121,10 @@ def run_crawl(args: argparse.Namespace) -> dict[str, Any]:
         out = crawler.run(cfg).to_json()
         out["privacy"] = audit.privacy_report(folder, crawler.needles, store)
         out["index_tables"] = len(store.ids())
+        # This process's numbers cover only what it did; a resumed run's totals live in
+        # the ledger (states for the hub, bytes for the run).
+        out["ledger_counts"] = ledger.counts(cfg.hub)
+        out["privacy"]["tables_in_value_scan"] = out["fetched_ok"]
     finally:
         graphs.close()
         store.close()
@@ -163,12 +168,13 @@ def main(argv: list[str] | None = None) -> int:
         if args.limit < 1 or args.max_mb <= 0:
             parser.error("--limit must be at least 1 and --max-mb above 0")
         out = run_crawl(args)
-        if args.result:
-            from datasetdna.results import stamp, write_result
-
-            write_result(args.result, out, provenance=stamp())
     else:
         out = run_stats(args)
+    if args.result:
+        from datasetdna.results import stamp, write_result
+
+        saved = {k: v for k, v in out.items() if k != "work_dir"}  # no machine paths
+        write_result(args.result, saved, provenance=stamp())
     print(json.dumps(out, indent=1, default=str))
     return 0
 
