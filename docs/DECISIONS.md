@@ -369,3 +369,9 @@ The owner approved the Phase 6 plan and chose:
 ### D-071: Phase 8 approved, with a privacy recheck (owner, 2026-12-24)
 - The owner approved Phase 8 on condition of a recheck that closes the incomplete cell-value scan: re-download a seeded sample of about 20 indexed OpenML tables, about 100 MB in total (beyond the first crawl's 500 MB; approved), rebuild their text cell values in memory, search every crawl file, and delete the downloads at once. Script `eval/privacy_recheck.py`, result `results/phase8_privacy_recheck.json`.
 - Addendum (owner, 2026-12-24): after the first recheck failed on false matches and the diagnosis overran the budget by about 109 MB (NEGATIVE_RESULTS), the owner approved one clean rerun of the same seeded sample, about 100 MB more.
+
+### D-072: Phase 9 plan: API and upload mode (owner, 2026-12-24)
+- **Two upload paths.** Recommended: `datasetdna fingerprint` sketches on the user's machine and only the sketch is sent (`{"format_version": 1, "sketch": {...}}`). Also: the server accepts a CSV, TSV or Parquet file up to 50 MB, decided by its bytes (pickle, Excel, zip, gzip refused), sketched in a private temp folder that is deleted in the same request; stale folders are cleared at start.
+- **Nothing kept.** A lookup reads the index and writes nothing: no sketch, no file, no file name; the log line holds the path used and the candidate count.
+- **OpenAPI from Pydantic.** The OpenAPI 3.1 document is built from the response models' JSON Schema, with one route list (`datasetdna/api/openapi.py`) that the app registers from, so the two cannot drift; a plain script-free docs page. Only Flask was added as a dependency.
+- Assistant choices within that: the API reads the index into memory and rereads it when the files change; without the frozen model, lookups answer 503 and the rest works; edges are the same whichever way a pair is asked; when the direction is unknown the column mapping shows b as the child and says "assumed".

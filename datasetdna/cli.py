@@ -2,6 +2,9 @@
 
     datasetdna crawl --hub openml --limit 200 --max-mb 500 [--dry-run] [--from-start]
     datasetdna stats
+    datasetdna fingerprint my.csv -o my.sketch.json   # on your machine; raw data stays there
+    datasetdna lookup my.sketch.json [--api http://127.0.0.1:8000]
+    datasetdna serve [--port 8000]
 
 The crawl keeps everything in one work folder (default ``data/cache/crawl``, gitignored):
 ``sketches.sqlite``, ``graph.sqlite``, ``ledger.sqlite``, ``crawl.log`` and
@@ -45,6 +48,20 @@ def build_parser() -> argparse.ArgumentParser:
     stats = sub.add_parser("stats", help="what the crawl index holds")
     stats.add_argument("--work-dir", type=Path, default=None)
     stats.add_argument("--result", default=None, help="also write results/<name>.json")
+
+    fp = sub.add_parser("fingerprint", help="sketch a CSV, TSV or Parquet file locally")
+    fp.add_argument("file", type=Path)
+    fp.add_argument("-o", "--out", type=Path, required=True, help="where to write the sketch")
+
+    lk = sub.add_parser("lookup", help="find where a sketch would sit (sends only the sketch)")
+    lk.add_argument("sketch", type=Path, help="a file written by `datasetdna fingerprint`")
+    lk.add_argument("--api", default=None, help="a running server; default: this machine's index")
+    lk.add_argument("--work-dir", type=Path, default=None)
+
+    sv = sub.add_parser("serve", help="start the API (development server)")
+    sv.add_argument("--work-dir", type=Path, default=None)
+    sv.add_argument("--host", default="127.0.0.1")
+    sv.add_argument("--port", type=int, default=8000)
     return parser
 
 
@@ -157,6 +174,51 @@ def run_stats(args: argparse.Namespace) -> dict[str, Any]:
     return out
 
 
+def run_fingerprint(args: argparse.Namespace) -> dict[str, Any]:
+    """Sketch a file on this machine. Only the sketch is written; the file is only read."""
+    from datasetdna.api.upload import read_table, sketch_file
+    from datasetdna.crawl.crawler import sketch_frame
+
+    settings = load_settings()
+    caps = settings.size_caps
+    df = read_table(args.file, max_rows=caps.max_rows, max_cols=caps.max_cols)
+    sketch = sketch_frame(df, settings)
+    args.out.write_text(json.dumps(sketch_file(sketch)) + "\n", encoding="utf-8")
+    return {"sketch": str(args.out), "n_rows": sketch.n_rows, "n_cols": df.shape[1]}
+
+
+def run_lookup(args: argparse.Namespace) -> dict[str, Any]:
+    body = json.loads(args.sketch.read_text(encoding="utf-8"))
+    if args.api:
+        import urllib.request
+
+        req = urllib.request.Request(
+            args.api.rstrip("/") + "/api/lookup",
+            data=json.dumps(body).encode("utf-8"),
+            headers={"Content-Type": "application/json"},
+            method="POST",
+        )
+        with urllib.request.urlopen(req, timeout=600) as resp:
+            out: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
+        return out
+    from datasetdna.api.app import create_app, default_config
+
+    app = create_app(default_config(work_dir(args.work_dir)))
+    with app.test_client() as client:
+        r = client.post("/api/lookup", json=body)
+        out = r.get_json()
+    if r.status_code != 200:
+        raise SystemExit(f"lookup failed: {out.get('message', r.status_code)}")
+    return out
+
+
+def run_serve(args: argparse.Namespace) -> None:
+    from datasetdna.api.app import create_app, default_config
+
+    app = create_app(default_config(work_dir(args.work_dir)))
+    app.run(host=args.host, port=args.port, debug=False)
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = build_parser()
     args = parser.parse_args(argv)
@@ -164,13 +226,20 @@ def main(argv: list[str] | None = None) -> int:
         parser.print_help(sys.stdout)
         return 0
     configure_logging(load_settings().log_level)
+    if args.command == "serve":
+        run_serve(args)
+        return 0
     if args.command == "crawl":
         if args.limit < 1 or args.max_mb <= 0:
             parser.error("--limit must be at least 1 and --max-mb above 0")
         out = run_crawl(args)
+    elif args.command == "fingerprint":
+        out = run_fingerprint(args)
+    elif args.command == "lookup":
+        out = run_lookup(args)
     else:
         out = run_stats(args)
-    if args.result:
+    if getattr(args, "result", None):
         from datasetdna.results import stamp, write_result
 
         saved = {k: v for k, v in out.items() if k != "work_dir"}  # no machine paths
