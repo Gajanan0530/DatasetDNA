@@ -120,6 +120,6 @@ Failures, weak results and dead ends, recorded honestly. Each entry has: date, p
 ## 2026-12-24, Phase 7 real-family graph: most documented families come out split
 - **What:** the graph built from the Phase 6 verdicts keeps 7 of 25 documented families whole; 18 are split (`results/phase7_graph_real_families.json`).
 - **Where:** the worst splits are families of re-encoded or binarized copies (cmc 8 pieces, mfeat 6, solar_flare 6, satimage 5, car 4, poker 4). This is the Phase 6 low-cardinality weakness (D-060 follow-up), carried into the graph: a graph can't join what retrieval never paired.
-- **Merges:** the two heart families join each other (Cleveland and Hungarian, one 1988 donation, kept split in the list on the owner's call), and a few single extra tables join Pima, wdbc and wine_quality.
+- **Merges:** the two heart families join each other (Cleveland and Hungarian, one 1988 donation, kept split in the list on the owner's call); kept as a known merge, the list is not changed after seeing results (D-067), and a few single extra tables join Pima, wdbc and wine_quality.
 - **Steps:** 7 of 20 documented parent-to-child steps are missing in both modes, mostly UCI originals and their OpenML copies. Upload dates resolved 8 of the 9 undirected steps, none the wrong way; UCI tables have no dates here.
 - **Not tuned on:** description only (D-059).

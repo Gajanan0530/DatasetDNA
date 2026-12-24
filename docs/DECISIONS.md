@@ -345,3 +345,8 @@ The owner approved the Phase 6 plan and chose:
 ### D-066: Schema v1 enforces sorted pairs (2026-12-24)
 - `UndirectedLink` and `SiblingPair` now refuse `a >= b`. The docstrings already promised `a < b`; nothing checked it, and the loop 15 review found that an unsorted SIBLING link could give the same sibling pair twice.
 - The exported JSON Schema is unchanged (validators are not part of it), so this stays schema v1. Every graph `build_dag` and `build_families` produce already met it.
+
+### D-067: Phase 7 approved; answers to its open questions (owner, 2026-12-24)
+- **Phase 7 approved** by the owner.
+- **Heart families (the recommended choice):** the real-family list stays as it is, with Cleveland and Hungarian as separate families. The graph merging them is logged as a known merge in `docs/NEGATIVE_RESULTS.md`. Reason: changing the list after seeing the graph would fit the evaluation to the results (D-059). A later list version may join them only on new documentary evidence, not on this result.
+- **UCI dates:** Phase 8 fetches UCI donation dates as metadata only (no data files), cached locally like the OpenML upload dates, so the date tiebreak can apply to UCI tables. The Phase 7 result stays as committed; a later rerun with UCI dates is labelled as such.

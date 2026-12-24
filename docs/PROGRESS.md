@@ -2,7 +2,7 @@
 
 Newest entry first. Each phase entry follows the phase report template in `docs/MASTER_PROMPT.md`.
 
-## Phase 7: graph builder (started 2026-12-24), branch `Caesar/phase-7-graph`
+## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 
 **Plan approved (2026-12-24):** D-062. The golden gate runs on A, B, D and E; upload dates break direction ties; the graph is a DAG. Two owner loops: `graph/builder.py` (14) and `graph/families.py` (15).
 
@@ -19,7 +19,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Negative results (`docs/NEGATIVE_RESULTS.md`):** most documented families come out split, inherited from the Phase 6 low-cardinality weakness; the two heart families merge.
 - **Ownership:** both OWNER modules written by the owner; reviews closed after 2 rounds each; explain checks passed 3 of 3 each.
 - **Open questions for the owner:** (1) The graph merges the Cleveland and Hungarian heart families, which the list keeps split. Keep the list as it is and log this as a known merge, or join them in a new list version? (2) UCI tables have no upload date here, so the tiebreak never applies to them. Fetch UCI donation dates in Phase 8 (metadata only), or leave it?
-- **Exit gate (golden example gives A as root, B and D as children, B and D as siblings): pass.** Waiting for "approved, start phase 8".
+- **Exit gate (golden example gives A as root, B and D as children, B and D as siblings): pass.**
+- **Approved by the owner (2026-12-24), D-067.** Heart families stay split in the list (known merge); Phase 8 fetches UCI donation dates (metadata only). Waiting for "start phase 8".
 
 **Done so far:**
 - Graph schema v1 (D-063): `datasetdna/graph/schema.py`, `docs/schemas/graph-v1.json`, 5 tests.
