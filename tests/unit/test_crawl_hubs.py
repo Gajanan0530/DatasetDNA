@@ -145,7 +145,7 @@ def test_uci_resolve_skips_closed_licence() -> None:
 
 
 def test_pmlb_parsers() -> None:
-    rows = hubs.parse_pmlb_summary(text("pmlb_summary.tsv"))
+    rows = hubs.parse_pmlb_summary(text("pmlb_summary_tsv.txt"))
     assert [r["dataset"] for r in rows] == ["1027_ESL", "adult", "iris"]
     assert hubs.openml_ids_in_metadata(text("pmlb_adult_metadata.yaml")) == [1590]
     assert hubs.openml_ids_in_metadata(text("pmlb_1027_ESL_metadata.yaml")) == []
@@ -157,7 +157,7 @@ def test_pmlb_parsers() -> None:
 
 def pmlb_opener() -> FakeOpener:
     op = FakeOpener()
-    op.bytes(f"{hubs.PMLB_RAW}/pmlb/all_summary_stats.tsv", (FIX / "pmlb_summary.tsv").read_bytes())
+    op.bytes(f"{hubs.PMLB_RAW}/pmlb/all_summary_stats.tsv", (FIX / "pmlb_summary_tsv.txt").read_bytes())
     for name in ("adult", "1027_ESL"):
         op.bytes(
             f"{hubs.PMLB_RAW}/datasets/{name}/metadata.yaml",
