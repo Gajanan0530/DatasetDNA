@@ -375,3 +375,6 @@ The owner approved the Phase 6 plan and chose:
 - **Nothing kept.** A lookup reads the index and writes nothing: no sketch, no file, no file name; the log line holds the path used and the candidate count.
 - **OpenAPI from Pydantic.** The OpenAPI 3.1 document is built from the response models' JSON Schema, with one route list (`datasetdna/api/openapi.py`) that the app registers from, so the two cannot drift; a plain script-free docs page. Only Flask was added as a dependency.
 - Assistant choices within that: the API reads the index into memory and rereads it when the files change; without the frozen model, lookups answer 503 and the rest works; edges are the same whichever way a pair is asked; when the direction is unknown the column mapping shows b as the child and says "assumed".
+
+### D-073: Phase 9 approved (owner, 2026-12-24)
+- The owner approved Phase 9 (API and upload mode) on 2026-12-24. Carried forward: a deployment salt, authentication and rate limits are Phase 11 decisions (`docs/API.md`, Known limits and Privacy).
