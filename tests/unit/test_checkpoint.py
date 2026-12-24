@@ -95,9 +95,9 @@ def test_times_are_stored_in_utc(path: Path) -> None:
 
 
 def test_a_naive_clock_is_refused(path: Path) -> None:
-    with ck.Ledger(path, clock=lambda: datetime(2026, 12, 24, 12, 0)) as led:  # no tzinfo
-        with pytest.raises(ValueError):
-            led.start_run("uci")
+    naive = datetime(2026, 12, 24, 12, 0)  # no tzinfo
+    with ck.Ledger(path, clock=lambda: naive) as led, pytest.raises(ValueError):
+        led.start_run("uci")
 
 
 # --------------------------------------------------------------------------- runs
