@@ -1,6 +1,6 @@
-# Contract: `datasetdna/graph/builder.py` (v1.0, draft)
+# Contract: `datasetdna/graph/builder.py` (v1.0)
 
-Owner writes the file. Tests: `tests/unit/test_builder.py` and `tests/property/test_builder_props.py`. They are skipped until the file exists; `make test-owner` runs them strictly. Brief: `docs/briefs/builder.md`. Types: `datasetdna/graph/schema.py` (schema v1). Draft: it assumes the recommended design choices A and B in the brief, until the owner decides.
+Owner writes the file. Tests: `tests/unit/test_builder.py` and `tests/property/test_builder_props.py`. They are skipped until the file exists; `make test-owner` runs them strictly. Brief: `docs/briefs/builder.md`. Types: `datasetdna/graph/schema.py` (schema v1). Design choices (owner, 2026-12-24, D-064): **A**, the weakest arrow on any cycle goes first, across the whole graph; **B**, `networkx` may be used.
 
 ## 1. Purpose
 Turn the model's pair verdicts (`Edge`) into a lineage DAG (`Dag`): oriented parent links, undirected related links, links dropped (with the reason), and propagated ancestor confidences.
@@ -80,4 +80,4 @@ Families, roots and siblings (`graph/families.py`, loop 15). Scoring pairs (`gra
 **Why ties use a tolerance:** the same pair can come in either order. Then one arrow's confidence is `p * q` and the other's `p * (1 - (1 - q))`, which can differ in the last bit. Without the tolerance, a tie would break one way for one input order and the other way for the other, and guarantee 3 would fail.
 
 ## Changelog
-- **v1.0 (2026-12-24):** draft for loop 14.
+- **v1.0 (2026-12-24):** loop 14; the owner kept the recommended choices A and B.

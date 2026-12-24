@@ -331,3 +331,8 @@ The owner approved the Phase 6 plan and chose:
 - `datasetdna/graph/schema.py` holds Pydantic v2 models, frozen and with no extra fields: the inputs `Node` and `Edge`; the builder's output `Dag` (parent, undirected, dropped and ancestor links); the families' output `Families`; and `Graph`, which joins the two.
 - The JSON Schema is committed as `docs/schemas/graph-v1.json`. A test fails if the models drift from it, so a change means a new version.
 - No field holds a cell value: nodes carry hub metadata, and edges carry probabilities, labels and aggregate evidence sentences.
+
+### D-064: Builder design choices (owner, 2026-12-24)
+- **A. Cycle breaking:** the weakest arrow lying on any cycle, across the whole graph, goes first; repeat until none is left. Ties within `ABS_TOL` go to the smallest (parent, child). (Rejected: one cycle at a time, which depends on the search order.)
+- **B. networkx:** allowed in `graph/builder.py`. (Rejected: hand-written graph searches.)
+- Contract `docs/contracts/builder.md` is v1.0.
