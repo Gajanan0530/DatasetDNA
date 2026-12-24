@@ -45,7 +45,7 @@ class Ledger:
   - `datasets(hub TEXT, dataset_id TEXT, version TEXT, status TEXT, reason TEXT, n_bytes INTEGER, sha256 TEXT NULL, updated_at TEXT, PRIMARY KEY (hub, dataset_id))`;
   - `events(event_id INTEGER PRIMARY KEY AUTOINCREMENT, run_id INTEGER, hub TEXT, dataset_id TEXT, version TEXT, status TEXT, n_bytes INTEGER, at TEXT)`;
   - `cursors(hub TEXT PRIMARY KEY, cursor TEXT)`.
-- Times: `clock()` must return an aware `datetime`; it is stored as `clock().astimezone(timezone.utc).isoformat()`.
+- Times: `clock()` must return an aware `datetime`; it is stored as `clock().astimezone(UTC).isoformat()`. A naive one raises `ValueError` (v1.1, review round 1).
 
 ### 2.2 Runs
 - `start_run(hub)`: if `hub` has an open run (no `finished_at`), return its id (resume). Otherwise create a run and return its new id. Ids increase.

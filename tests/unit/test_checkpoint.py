@@ -94,6 +94,12 @@ def test_times_are_stored_in_utc(path: Path) -> None:
     assert rec.updated_at == "2026-12-24T10:00:00+00:00"
 
 
+def test_a_naive_clock_is_refused(path: Path) -> None:
+    with ck.Ledger(path, clock=lambda: datetime(2026, 12, 24, 12, 0)) as led:  # no tzinfo
+        with pytest.raises(ValueError):
+            led.start_run("uci")
+
+
 # --------------------------------------------------------------------------- runs
 
 

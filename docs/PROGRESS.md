@@ -18,6 +18,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
   2. Naive clocks: the contract says the clock returns an aware datetime, but a naive one is accepted and `astimezone` reads it as the machine's local time. On a UTC machine that is harmless; in India, a naive 12:00 would be stored as 06:30 UTC, silently. Raise `ValueError` when `tzinfo` is None.
   3. Nit: `assert cur.lastrowid is not None` disappears under `python -O`; `GraphStore.save_graph` raises `RuntimeError` instead.
   4. Note, no change needed: every check runs before the transaction, and the three writes share one `with self._con:` block, so the atomic test holds by construction. `should_fetch` reads exactly like the rule.
+- **Loop 16 review, round 2:** all three findings fixed by the owner (ac06fd7): `datetime.UTC`, naive clocks raise `ValueError`, `RuntimeError` replaces the assert. Strict tests 24 of 24, ruff, format and mypy clean, CI green. Contract v1.1 records the naive-clock rule; test `test_a_naive_clock_is_refused` added. Explain check sent.
 
 ## Phase 7: graph builder (started 2026-12-24, approved 2026-12-24), branch `Caesar/phase-7-graph`
 
