@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -105,18 +107,66 @@ class HttpClient:
         return int(value) if value is not None and value.isdigit() else None
 
     def download(self, url: str, dest: Path, chunk: int = 1 << 20) -> tuple[int, str]:
-        """Stream ``url`` to ``dest`` atomically. Returns (bytes written, sha256 hex)."""
+        """Stream ``url`` to ``dest`` atomically. Returns (bytes written, sha256 hex).
+
+        With ``DATASETDNA_DOWNLOAD_LEDGER`` and ``DATASETDNA_DOWNLOAD_BUDGET`` set, every
+        download in every process adds its bytes to one ledger file, and a download that
+        would pass the budget stops mid-stream (``make reproduce``, D-076).
+        """
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(dest.suffix + ".part")
         digest = hashlib.sha256()
         size = 0
-        with self._open(url) as resp, tmp.open("wb") as fh:
-            while block := resp.read(chunk):
-                fh.write(block)
-                digest.update(block)
-                size += len(block)
+        budget = _budget()
+        spent = ledger_total(budget[0]) if budget else 0
+        if budget and spent >= budget[1]:
+            raise DownloadBudgetError(f"download budget of {budget[1]} bytes is used up")
+        try:
+            with self._open(url) as resp, tmp.open("wb") as fh:
+                while block := resp.read(chunk):
+                    if budget and spent + size + len(block) > budget[1]:
+                        raise DownloadBudgetError(
+                            f"{url}: would pass the {budget[1]}-byte download budget"
+                        )
+                    fh.write(block)
+                    digest.update(block)
+                    size += len(block)
+        except BaseException:
+            tmp.unlink(missing_ok=True)
+            if budget:
+                _record(budget[0], size)
+            raise
+        if budget:
+            _record(budget[0], size)
         tmp.replace(dest)
         return size, digest.hexdigest()
+
+
+class DownloadBudgetError(RuntimeError):
+    """A download would pass the run's shared byte budget."""
+
+
+_LEDGER_LOCK = threading.Lock()
+
+
+def _budget() -> tuple[Path, int] | None:
+    path, limit = (
+        os.environ.get("DATASETDNA_DOWNLOAD_LEDGER"),
+        os.environ.get("DATASETDNA_DOWNLOAD_BUDGET"),
+    )
+    return (Path(path), int(limit)) if path and limit else None
+
+
+def ledger_total(path: Path) -> int:
+    """Bytes downloaded so far by every process sharing this ledger."""
+    if not path.exists():
+        return 0
+    return sum(int(x) for x in path.read_text(encoding="utf-8").split() if x.isdigit())
+
+
+def _record(path: Path, size: int) -> None:
+    with _LEDGER_LOCK, path.open("a", encoding="utf-8") as fh:
+        fh.write(f"{size}\n")
 
 
 # ----------------------------------------------------------------------------- OpenML calls

@@ -1,0 +1,424 @@
+"""`make reproduce`: rebuild every result from a fresh clone, then compare with git (Phase 11).
+
+Run it in a fresh clone (it refuses a dirty work tree). Every stage writes into the
+clone's own `results/`, `docs/` and `benchmark/` files, exactly as the phase did. At the
+end each tracked file is compared with the committed copy (`git show HEAD:<path>`):
+
+* JSON results: the `result` part, with the `provenance` stamp and timing fields
+  (seconds, minutes, elapsed) left out, and the left-out paths listed;
+* every other file (figures, Markdown sheets, manifests, registries): byte for byte.
+
+Stages, in phase order (D-076):
+
+1. ``plan``: metadata only. Measures the bytes to download where the hub says (Phase 1
+   bases from the registry, real-family members by HTTP HEAD); UCI sends no sizes, so
+   they are listed as unknown. Every download in every stage then adds its real bytes to
+   one ledger, and a download that would pass the budget (2.2 GB, D-076) stops
+   mid-stream (`benchmark.openml_source.HttpClient.download`).
+2. ``fetch_bases``, ``fetch_uci``: the files the committed registries list, each checked
+   against its pinned sha256. The registries themselves are not rebuilt: they are live
+   hub listings, and rebuilding them would drop the pins.
+3. ``benchmarks`` and ``spot_checks`` (Phase 1), then Phases 2 to 7.
+
+Not reproduced, by design: the registry summaries (live listings) and every Phase 8
+result (a crawl of what OpenML served that day; its data is never committed). The frozen
+test split is not scored again: `phase5_test_run --rerun-identical` re-checks it.
+
+Each finished step leaves a stamp in `data/cache/reproduce/`, so a stopped run resumes.
+
+    uv run python -m eval.reproduce_all              # everything
+    uv run python -m eval.reproduce_all --plan-only  # measure the downloads, change nothing
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import time
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass, field
+from pathlib import Path
+from typing import Any
+
+from benchmark.openml_source import ledger_total
+from datasetdna.config import REPO_ROOT, load_settings
+
+BUDGET_GB = 2.2  # D-076: a hard stop on real bytes downloaded, all processes together
+RESULT_NAME = "phase11_reproduce"
+STAMPS = "reproduce"  # under data/cache
+
+LISTING = "live hub listing; the registry is an input pinned by sha256"
+NOT_REPRODUCED: dict[str, str] = {
+    "results/phase1_registry_summary.json": LISTING,
+    "results/phase6_uci_registry.json": LISTING,
+    "results/phase8_crawl_openml.json": "live crawl snapshot (D-076)",
+    "results/phase8_index_openml.json": "live crawl snapshot (D-076)",
+    "results/phase8_crawl_related_pairs.json": "live crawl snapshot (D-076)",
+    "results/phase8_privacy_audit.json": "live crawl snapshot (D-076)",
+    "results/phase8_privacy_recheck.json": "live crawl snapshot (D-076)",
+}
+# Written by this run or later phases, not by a rebuilt stage.
+SELF = {f"results/{RESULT_NAME}.json"}
+LATER_PHASES = re.compile(r"^results/phase1[1-9]_")
+
+VOLATILE = re.compile(r"(^|_)(seconds|minutes|elapsed|wall)(_|$)")
+
+Step = tuple[str, ...]
+
+
+@dataclass
+class Stage:
+    name: str
+    steps: list[Step] = field(default_factory=list)
+    call: Callable[[], dict[str, Any]] | None = None  # an in-process stage
+
+
+# --------------------------------------------------------------------------- downloads
+
+
+def _client() -> Any:
+    from benchmark.openml_source import HttpClient
+
+    return HttpClient(min_interval=1.0)
+
+
+def non_base_members() -> list[Any]:
+    from benchmark.base_tables import load_registry
+    from eval import phase6_sketch as s6
+
+    bases = {t.id for t in load_registry().tables}
+    return [i for i in s6.load_tables().values() if i.id not in bases and i.status == "ok"]
+
+
+def plan() -> dict[str, Any]:
+    """Bytes to download, from the registry and HTTP HEAD. Downloads nothing."""
+    from benchmark.base_tables import load_registry
+    from benchmark.build_uci_registry import UCI_REGISTRY_PATH
+    from datasetdna.collectors import uci
+    from eval import phase6_sketch as s6
+
+    client = _client()
+    bases = load_registry().tables
+    base_bytes = sum(t.parquet_bytes or 0 for t in bases)
+    uci_tables = load_registry(UCI_REGISTRY_PATH).tables
+    uci_bytes, unknown = 0, []
+    for t in uci_tables:
+        size = client.head_size(t.parquet_url) if t.parquet_url else None
+        if size is None:
+            unknown.append(t.id)
+        uci_bytes += size or 0
+    member_bytes = 0
+    for info in non_base_members():
+        try:
+            if info.hub == "openml":
+                _, url = s6.openml_member(client, info.id, info.family or "")
+            else:
+                url = uci.describe(client, int(info.id.split(":")[1])).data_url or ""
+            size = client.head_size(url) if url else None
+        except Exception:  # reported as unknown, never hidden
+            size = None
+        if size is None:
+            unknown.append(info.id)
+        member_bytes += size or 0
+    total = base_bytes + uci_bytes + member_bytes
+    return {
+        "base_tables": {"n": len(bases), "bytes": base_bytes},
+        "uci_tables": {"n": len(uci_tables), "bytes": uci_bytes},
+        "family_members": {"n": len(non_base_members()), "bytes": member_bytes},
+        "total_bytes": total,
+        "unknown_size": sorted(unknown),
+    }
+
+
+def fetch_uci() -> dict[str, Any]:
+    """Download the UCI tables the committed registry lists; check each pinned sha256."""
+    from benchmark.base_tables import load_registry
+    from benchmark.build_uci_registry import UCI_REGISTRY_PATH, fetch_one
+    from datasetdna.collectors import uci
+
+    settings = load_settings()
+    client = _client()
+    mismatched, downloaded = [], 0
+    for t in load_registry(UCI_REGISTRY_PATH).tables:
+        meta = uci.describe(client, t.hub_id)
+        table, nbytes = fetch_one(client, meta, t.licence, settings)
+        downloaded += nbytes
+        if t.sha256 and table.sha256 != t.sha256:
+            mismatched.append(t.id)
+    if mismatched:
+        raise SystemExit(f"UCI files differ from their pinned sha256: {', '.join(mismatched)}")
+    return {"downloaded_bytes": downloaded}
+
+
+# --------------------------------------------------------------------------- stages
+
+
+def stages() -> list[Stage]:
+    return [
+        Stage("fetch_bases", [("benchmark.fetch_base_tables", "--allow-over-budget")]),
+        Stage("fetch_uci", call=fetch_uci),
+        Stage(
+            "benchmarks",
+            [
+                ("benchmark.build_benchmark", "--version", "v1"),
+                ("benchmark.build_benchmark", "--version", "v2"),
+                ("benchmark.build_benchmark", "--version", "v3-uci"),
+            ],
+        ),
+        Stage(
+            "spot_checks",
+            [
+                ("benchmark.spot_check", "--version", "v1"),
+                ("benchmark.spot_check", "--version", "v2"),
+            ],
+        ),
+        Stage("phase2", [("eval.fingerprint_experiment",)]),
+        Stage(
+            "phase3",
+            [
+                ("eval.phase3_corpus",),
+                ("eval.candidate_recall",),
+                ("eval.transform_detection",),
+                ("eval.phase3_diagnostics",),
+                ("eval.scale_test",),
+            ],
+        ),
+        Stage(
+            "phase4",
+            [
+                ("eval.phase4_features",),
+                ("eval.phase4_validation", "--no-wandb"),
+                ("eval.phase4_golden",),
+            ],
+        ),
+        Stage(
+            "phase5",
+            [
+                ("eval.phase5_simclone",),
+                ("eval.phase5_test_corpus",),
+                ("eval.phase5_test_run", "--rerun-identical"),
+                ("eval.phase5_errors",),
+                ("eval.phase5_figures",),
+            ],
+        ),
+        Stage(
+            "phase6",
+            [
+                ("eval.phase6_sketch",),
+                ("eval.phase6_real_families",),
+                ("eval.phase6_hand_check",),
+                ("eval.phase6_cross_hub", "corpus"),
+                ("eval.phase6_cross_hub", "features"),
+                ("eval.phase6_cross_hub", "train"),
+                ("eval.phase6_cross_hub", "score"),
+            ],
+        ),
+        Stage("phase7", [("eval.phase7_graph_real_families",)]),
+    ]
+
+
+def stamp_dir() -> Path:
+    d = load_settings().data_cache_dir / STAMPS
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def run_stage(stage: Stage, log: list[dict[str, Any]]) -> None:
+    items: list[tuple[str, Step | None]] = (
+        [(stage.name, None)]
+        if stage.call
+        else [(f"{stage.name}.{i}", s) for i, s in enumerate(stage.steps)]
+    )
+    for key, step in items:
+        done = stamp_dir() / f"{key}.done"
+        if done.exists():
+            log.append(json.loads(done.read_text(encoding="utf-8")))
+            print(f"==> {key}: done earlier", flush=True)
+            continue
+        print(f"==> {key}: {' '.join(step) if step else stage.name}", flush=True)
+        t0 = time.monotonic()
+        extra: dict[str, Any] = {}
+        if step is None:
+            assert stage.call is not None
+            extra = stage.call()
+        else:
+            subprocess.run(
+                [sys.executable, "-m", *step], check=True, cwd=REPO_ROOT, env=os.environ.copy()
+            )
+        entry = {
+            "step": key,
+            "command": " ".join(step) if step else stage.name,
+            "seconds": round(time.monotonic() - t0, 1),
+            **extra,
+        }
+        done.write_text(json.dumps(entry), encoding="utf-8")
+        log.append(entry)
+
+
+# --------------------------------------------------------------------------- compare
+
+
+def git(*args: str) -> str:
+    return subprocess.run(
+        ["git", *args], check=True, cwd=REPO_ROOT, capture_output=True, text=True
+    ).stdout
+
+
+def committed(path: str) -> bytes:
+    return subprocess.run(
+        ["git", "show", f"HEAD:{path}"], check=True, cwd=REPO_ROOT, capture_output=True
+    ).stdout
+
+
+def strip_volatile(x: Any, path: str = "", dropped: list[str] | None = None) -> Any:
+    """``x`` without timing fields; their paths go to ``dropped``."""
+    if isinstance(x, dict):
+        out = {}
+        for k, v in x.items():
+            p = f"{path}.{k}" if path else str(k)
+            if VOLATILE.search(str(k)):
+                if dropped is not None:
+                    dropped.append(p)
+                continue
+            out[k] = strip_volatile(v, p, dropped)
+        return out
+    if isinstance(x, list):
+        return [strip_volatile(v, f"{path}[]", dropped) for v in x]
+    return x
+
+
+def diff_paths(a: Any, b: Any, path: str = "") -> list[str]:
+    """Where two JSON values differ (first 20)."""
+    if type(a) is not type(b):
+        return [path or "."]
+    if isinstance(a, dict):
+        out: list[str] = []
+        for k in sorted(set(a) | set(b), key=str):
+            p = f"{path}.{k}" if path else str(k)
+            out += [p] if k not in a or k not in b else diff_paths(a[k], b[k], p)
+        return out[:20]
+    if isinstance(a, list):
+        if len(a) != len(b):
+            return [f"{path} (length {len(b)} vs {len(a)})"]
+        out = []
+        for i, (x, y) in enumerate(zip(a, b, strict=True)):
+            out += diff_paths(x, y, f"{path}[{i}]")
+        return out[:20]
+    return [] if a == b else [path or "."]
+
+
+def no_stamp(data: bytes) -> bytes:
+    """A Markdown result without its first-line provenance comment."""
+    return b"\n".join(x for x in data.split(b"\n") if not x.startswith(b"<!-- provenance:"))
+
+
+def compare_json(path: str) -> dict[str, Any]:
+    old = json.loads(committed(path))["result"]
+    new = json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))["result"]
+    dropped: list[str] = []
+    o, n = strip_volatile(old, dropped=dropped), strip_volatile(new)
+    where = diff_paths(o, n)
+    return {
+        "status": "identical" if not where else "differs",
+        "differs_at": where,
+        "timing_fields_left_out": len(set(dropped)),
+    }
+
+
+def compare(written_since: float) -> dict[str, Any]:
+    tracked = [p for p in git("ls-files").splitlines()]
+    files: dict[str, Any] = {}
+    for p in sorted(tracked):
+        full = REPO_ROOT / p
+        if p in SELF or LATER_PHASES.match(p):
+            continue
+        if p in NOT_REPRODUCED:
+            files[p] = {"status": "not_reproduced", "reason": NOT_REPRODUCED[p]}
+            continue
+        if not full.exists():
+            files[p] = {"status": "missing"}
+            continue
+        rebuilt = full.stat().st_mtime >= written_since
+        if p.startswith("results/") and p.endswith(".json"):
+            files[p] = compare_json(p) if rebuilt else {"status": "not_written"}
+        elif p.startswith("results/") and p.endswith(".md"):
+            same = no_stamp(full.read_bytes()) == no_stamp(committed(p))
+            files[p] = (
+                {"status": "identical" if same else "differs"}
+                if rebuilt
+                else {"status": "not_written"}
+            )
+        elif full.read_bytes() != committed(p):
+            files[p] = {"status": "differs", "differs_at": ["bytes"]}
+        elif p.startswith("results/") or (p.startswith("benchmark/manifests/") and rebuilt):
+            files[p] = {"status": "identical" if rebuilt else "not_written"}
+    untracked = [
+        u
+        for u in git("ls-files", "--others", "--exclude-standard").splitlines()
+        if not u.startswith("results/phase11")
+    ]
+    counts: dict[str, int] = {}
+    for v in files.values():
+        counts[v["status"]] = counts.get(v["status"], 0) + 1
+    bad = {k: v for k, v in files.items() if v["status"] in ("differs", "missing", "not_written")}
+    return {"counts": counts, "problems": bad, "files": files, "new_untracked_files": untracked}
+
+
+# --------------------------------------------------------------------------- main
+
+
+def main(argv: Sequence[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
+    ap.add_argument("--plan-only", action="store_true", help="measure the downloads and stop")
+    ap.add_argument("--max-gb", type=float, default=BUDGET_GB)
+    ap.add_argument("--compare-only", action="store_true", help="skip the stages")
+    ap.add_argument("--allow-dirty", action="store_true", help="for tests only")
+    args = ap.parse_args(argv)
+    if git("status", "--porcelain", "--untracked-files=no").strip() and not (
+        args.allow_dirty or args.compare_only
+    ):
+        raise SystemExit("the work tree has changes: run this in a fresh clone")
+    log: list[dict[str, Any]] = []
+    first = stamp_dir() / "started"
+    if not first.exists():
+        first.write_text(str(time.time()), encoding="utf-8")
+    started = float(first.read_text(encoding="utf-8"))
+    ledger = stamp_dir() / "downloaded_bytes.log"
+    os.environ["DATASETDNA_DOWNLOAD_LEDGER"] = str(ledger)
+    os.environ["DATASETDNA_DOWNLOAD_BUDGET"] = str(int(args.max_gb * 1e9))
+    if not args.compare_only:
+        p = plan()
+        print(json.dumps(p, indent=2), flush=True)
+        if p["total_bytes"] > args.max_gb * 1e9:
+            raise SystemExit(
+                f"planned {p['total_bytes']} bytes, over the {args.max_gb} GB budget: ask the owner"
+            )
+        if args.plan_only:
+            return
+        log.append({"step": "plan", **p})
+        for st in stages():
+            run_stage(st, log)
+    report = {
+        "head": git("rev-parse", "HEAD").strip(),
+        "python": sys.version.split()[0],
+        "platform": sys.platform,
+        "download_budget_bytes": int(args.max_gb * 1e9),
+        "downloaded_bytes": ledger_total(ledger),
+        "steps": log,
+        **compare(started),
+    }
+    from datasetdna.results import write_result
+
+    print(write_result(RESULT_NAME, report))
+    print(json.dumps(report["counts"]))
+    if report["problems"]:
+        raise SystemExit("not reproduced: " + ", ".join(sorted(report["problems"])))
+    print("reproduced: every result that can be rebuilt matches the committed one")
+
+
+if __name__ == "__main__":
+    main()

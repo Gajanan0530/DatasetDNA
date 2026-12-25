@@ -118,3 +118,33 @@ def test_download_is_atomic_and_hashed(tmp_path: Path) -> None:
     assert sha == hashlib.sha256(body).hexdigest()
     assert dest.read_bytes() == body
     assert not (tmp_path / "sub" / "f.parquet.part").exists()
+
+
+def test_a_shared_byte_budget_stops_downloads(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from benchmark import openml_source as src
+
+    ledger = tmp_path / "bytes.log"
+    monkeypatch.setenv("DATASETDNA_DOWNLOAD_LEDGER", str(ledger))
+    monkeypatch.setenv("DATASETDNA_DOWNLOAD_BUDGET", "5000")
+    op = FakeOpener()
+    op.bytes("https://x/a", b"a" * 3000)
+    op.bytes("https://x/b", b"b" * 3000)
+    c = client(op)
+    c.download("https://x/a", tmp_path / "a")
+    assert src.ledger_total(ledger) == 3000
+    with pytest.raises(src.DownloadBudgetError):
+        c.download("https://x/b", tmp_path / "b", chunk=1000)  # stops mid-stream
+    assert not (tmp_path / "b").exists() and not (tmp_path / "b.part").exists()
+    assert src.ledger_total(ledger) <= 5000
+    with pytest.raises(src.DownloadBudgetError):  # nothing left: refused before starting
+        monkeypatch.setenv("DATASETDNA_DOWNLOAD_BUDGET", "3000")
+        c.download("https://x/b", tmp_path / "b")
+
+
+def test_no_ledger_means_no_budget(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.delenv("DATASETDNA_DOWNLOAD_LEDGER", raising=False)
+    op = FakeOpener()
+    op.bytes("https://x/a", b"a" * 3000)
+    assert client(op).download("https://x/a", tmp_path / "a")[0] == 3000

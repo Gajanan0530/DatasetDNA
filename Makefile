@@ -31,8 +31,10 @@ eval-write:
 	uv run python -m eval.phase5_errors
 	uv run python -m eval.phase5_figures
 
+# Rebuild every result from a fresh clone and compare with git (D-076). Downloads up to
+# 2.2 GB (hard stop); resumable. Measure first with: uv run python -m eval.reproduce_all --plan-only
 reproduce:
-	@echo "make reproduce: not yet implemented (Phase 11)"; exit 1
+	uv run python -m eval.reproduce_all
 
 # The UI (web/, Phase 10): build it, unit tests and lint, Playwright with axe.
 web:
