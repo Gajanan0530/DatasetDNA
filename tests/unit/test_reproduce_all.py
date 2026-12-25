@@ -44,3 +44,29 @@ def test_every_phase8_result_is_marked_not_reproduced() -> None:
     phase8 = {f"results/{p.name}" for p in (REPO_ROOT / "results").glob("phase8_*.json")}
     assert phase8 and phase8 <= set(ra.NOT_REPRODUCED)
     assert all(Path(REPO_ROOT / p).exists() for p in ra.NOT_REPRODUCED)
+
+
+def test_each_benchmark_is_rebuilt_from_the_registry_it_was_frozen_with() -> None:
+    import hashlib
+    import json
+
+    from datasetdna.config import REPO_ROOT
+
+    stage = next(s for s in ra.stages() if s.name == "benchmarks")
+    for step in stage.steps:
+        version = step[step.index("--version") + 1]
+        reg = (
+            step[step.index("--registry") + 1]
+            if "--registry" in step
+            else "benchmark/base_tables.yaml"
+        )
+        manifest = json.loads(
+            (REPO_ROOT / "benchmark/manifests" / version / "manifest.json").read_text()
+        )
+        assert (
+            hashlib.sha256((REPO_ROOT / reg).read_bytes()).hexdigest()
+            == manifest["registry_sha256"]
+        )
+    assert set(ra.OWN_CODE) | {s[s.index("--version") + 1] for s in stage.steps} == set(
+        ra.BENCHMARKS
+    )

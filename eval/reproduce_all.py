@@ -69,6 +69,7 @@ LATER_PHASES = re.compile(r"^results/phase1[1-9]_")
 
 # Manifests are frozen in git: the rebuild writes them here and compares (D-076).
 BENCHMARKS = ("v1", "v2", "v3-uci")
+REGISTRY_OF = {"v3-uci": "benchmark/uci_tables.yaml"}  # the others use base_tables.yaml
 # Benchmarks whose generator later changed on purpose: rebuilt with the code that froze
 # them, at the git_sha their manifest records, in a throwaway worktree (D-076).
 OWN_CODE = {"v1": "superseded by v2 (D-022): the generator now makes quantile-v2 false friends"}
@@ -208,6 +209,7 @@ def stages() -> list[Stage]:
                     v,
                     "--manifest-root",
                     str(SCRATCH_MANIFESTS),
+                    *(("--registry", REGISTRY_OF[v]) if v in REGISTRY_OF else ()),
                 )
                 for v in BENCHMARKS
                 if v not in OWN_CODE
