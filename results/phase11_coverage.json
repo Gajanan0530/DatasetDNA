@@ -1,0 +1,141 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-25T09:26:10+00:00",
+    "git_dirty": false,
+    "git_sha": "cd4e50ab697561dce97f07951ac78fb03db8762c",
+    "seed": 20260101
+  },
+  "result": {
+    "runs": {
+      "no_caches": {
+        "branch_percent": 78.75,
+        "branches": 2494,
+        "by_package": {
+          "benchmark": {
+            "branch_percent": 83.69,
+            "branches": 472,
+            "covered_branches": 395,
+            "covered_lines": 1484,
+            "files": 14,
+            "line_percent": 86.53,
+            "statements": 1715
+          },
+          "datasetdna": {
+            "branch_percent": 76.92,
+            "branches": 52,
+            "covered_branches": 40,
+            "covered_lines": 248,
+            "files": 6,
+            "line_percent": 82.67,
+            "statements": 300
+          },
+          "datasetdna/align": {
+            "branch_percent": 100.0,
+            "branches": 68,
+            "covered_branches": 68,
+            "covered_lines": 194,
+            "files": 3,
+            "line_percent": 100.0,
+            "statements": 194
+          },
+          "datasetdna/api": {
+            "branch_percent": 91.28,
+            "branches": 172,
+            "covered_branches": 157,
+            "covered_lines": 778,
+            "files": 7,
+            "line_percent": 97.25,
+            "statements": 800
+          },
+          "datasetdna/canonical": {
+            "branch_percent": 100.0,
+            "branches": 70,
+            "covered_branches": 70,
+            "covered_lines": 194,
+            "files": 3,
+            "line_percent": 100.0,
+            "statements": 194
+          },
+          "datasetdna/collectors": {
+            "branch_percent": 88.89,
+            "branches": 18,
+            "covered_branches": 16,
+            "covered_lines": 64,
+            "files": 2,
+            "line_percent": 98.46,
+            "statements": 65
+          },
+          "datasetdna/crawl": {
+            "branch_percent": 90.0,
+            "branches": 160,
+            "covered_branches": 144,
+            "covered_lines": 604,
+            "files": 7,
+            "line_percent": 95.42,
+            "statements": 633
+          },
+          "datasetdna/features": {
+            "branch_percent": 90.48,
+            "branches": 42,
+            "covered_branches": 38,
+            "covered_lines": 105,
+            "files": 2,
+            "line_percent": 96.33,
+            "statements": 109
+          },
+          "datasetdna/fingerprint": {
+            "branch_percent": 98.48,
+            "branches": 198,
+            "covered_branches": 195,
+            "covered_lines": 547,
+            "files": 6,
+            "line_percent": 99.45,
+            "statements": 550
+          },
+          "datasetdna/graph": {
+            "branch_percent": 89.29,
+            "branches": 84,
+            "covered_branches": 75,
+            "covered_lines": 340,
+            "files": 6,
+            "line_percent": 94.71,
+            "statements": 359
+          },
+          "datasetdna/index": {
+            "branch_percent": 100.0,
+            "branches": 60,
+            "covered_branches": 60,
+            "covered_lines": 195,
+            "files": 3,
+            "line_percent": 100.0,
+            "statements": 195
+          },
+          "datasetdna/models": {
+            "branch_percent": 95.7,
+            "branches": 186,
+            "covered_branches": 178,
+            "covered_lines": 610,
+            "files": 6,
+            "line_percent": 99.19,
+            "statements": 615
+          },
+          "eval": {
+            "branch_percent": 57.89,
+            "branches": 912,
+            "covered_branches": 528,
+            "covered_lines": 2564,
+            "files": 33,
+            "line_percent": 64.28,
+            "statements": 3989
+          }
+        },
+        "line_percent": 81.57,
+        "platform": "linux",
+        "pytest_exit_code": 0,
+        "python": "3.12.13",
+        "statements": 9718,
+        "total_percent": 80.99
+      }
+    }
+  }
+}

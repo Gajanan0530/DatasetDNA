@@ -404,4 +404,4 @@ The owner approved the Phase 6 plan and chose:
 - **The server needs no dev-only library:** the bundle path, its pinned hash and the check moved from `eval/phase5_test_run.py` to `datasetdna/bundle.py`. A bundle with a wrong hash now means "no model", not a crash.
 - **URLs:** only http and https are opened (urllib would also open `file://`).
 - **Audits in CI:** pip-audit and npm audit on every push. CVE-2026-137940 (pillow, dev-only, `ImageMath` unused, no fix released) is accepted, with the reason in `eval/phase11_security_audit.py` and `docs/SECURITY.md`.
-- **Coverage floor:** CI fails on Linux below the total measured without data caches (`results/phase11_coverage.json`, run `no_caches`), rounded down to a whole percent. On Windows and macOS the suite runs without the floor.
+- **Coverage floor:** CI fails on Linux below 80%: the total measured without data caches (`results/phase11_coverage.json`, run `no_caches`), rounded down to a whole percent. On Windows and macOS the suite runs without the floor.
