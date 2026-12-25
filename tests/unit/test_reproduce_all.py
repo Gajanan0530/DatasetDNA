@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from eval import reproduce_all as ra
@@ -84,3 +86,52 @@ def test_a_known_hand_edit_is_reported_not_hidden(monkeypatch: pytest.MonkeyPatc
     assert out["edits"] == ["# Phase 1 spot check: 30 benchmark pairs (v2)"]
     assert ra.compare_markdown(path, rebuilt + b"extra\n")["status"] == "differs"
     assert ra.compare_markdown("results/other.md", rebuilt)["status"] == "differs"
+
+
+def test_a_bundle_is_matched_only_by_its_commit_stamp() -> None:
+    import hashlib
+
+    built, old = "a" * 40, "b" * 40
+    frozen = b"weights" + old.encode() + b"tail"
+    rebuilt = b"weights" + built.encode() + b"tail"
+    want = hashlib.sha256(frozen).hexdigest()
+    assert ra.restamped_sha(rebuilt, built, ["c" * 40, old], want) == old
+    assert ra.restamped_sha(rebuilt, built, ["c" * 40], want) is None  # no commit fits
+    changed = b"WEIGHTS" + built.encode() + b"tail"  # a real difference is never excused
+    assert ra.restamped_sha(changed, built, [old], want) is None
+    twice = rebuilt + built.encode()  # an ambiguous stamp is refused
+    assert ra.restamped_sha(twice, built, [old], want) is None
+
+
+def test_only_proved_bundle_hashes_are_excused(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    import json
+
+    committed = {"result": {"bundle": {"sha256": "old"}, "n": 1}}
+    monkeypatch.setattr(ra, "committed", lambda p: json.dumps(committed).encode())
+    new = tmp_path / "r.json"
+    new.write_text(json.dumps({"result": {"bundle": {"sha256": "new"}, "n": 1}}))
+    out = ra.compare_json("results/x.json", new, {"new": "old"})
+    assert out["status"] == "identical_apart_from_code_sha"
+    assert out["differs_at"] == ["bundle.sha256"]
+    assert ra.compare_json("results/x.json", new, {})["status"] == "differs"
+    new.write_text(json.dumps({"result": {"bundle": {"sha256": "new"}, "n": 2}}))
+    assert ra.compare_json("results/x.json", new, {"new": "old"})["status"] == "differs"
+
+
+def test_phase3_trims_only_keys_the_left_out_base_alone_sketched() -> None:
+    from types import SimpleNamespace
+
+    def pair(base: str, a: str, b: str, edge: str = "PARENT_OF") -> SimpleNamespace:
+        a_ref = SimpleNamespace(base_id=base, key=lambda: a)
+        return SimpleNamespace(a=a_ref, b=SimpleNamespace(key=lambda: b), edge=edge)
+
+    groups = [
+        [pair("x", "x0", "x1"), pair("x", "x0", "y0", "UNRELATED")],
+        [pair("y", "y0", "y1")],
+    ]
+    got = ra.phase3_keys_only_in("x", groups, ":h")
+    assert got == {"x0", "x1", "x1:h"}  # y0 is also sketched by y's own group
+    with pytest.raises(SystemExit):
+        ra.phase3_keys_only_in("z", groups, ":h")

@@ -20,6 +20,15 @@ Stages, in phase order (D-076):
    hub listings, and rebuilding them would drop the pins.
 3. ``benchmarks`` and ``spot_checks`` (Phase 1), then Phases 2 to 7.
 
+Two known differences are checked, not hidden:
+
+* Bundles stamp the commit that trained them, so a rebuild has other bytes. Putting the
+  committed stamp back must give the committed sha256 (``identical_apart_from_code_sha``).
+  The Phase 4 bundle is then restamped in place, so the frozen test re-check runs on it.
+* The committed Phase 3 recall, detection and diagnostics lack one base that had not
+  finished sketching. They rerun on a corpus copy without it
+  (``identical_on_committed_inputs``); the full-rebuild differences are listed too.
+
 Not reproduced, by design: the registry summaries (live listings) and every Phase 8
 result (a crawl of what OpenML served that day; its data is never committed). The frozen
 test split is not scored again: `phase5_test_run --rerun-identical` re-checks it.
@@ -77,6 +86,27 @@ SCRATCH_MANIFESTS = REPO_ROOT / "data" / "cache" / STAMPS / "manifests"
 MANIFEST_SKIP = {"git_sha"}  # the commit that built it, not part of the split
 
 VOLATILE = re.compile(r"(^|_)(seconds|minutes|elapsed|wall)(_|$)")
+
+# The committed Phase 3 results were computed before one base finished sketching
+# (NEGATIVE_RESULTS, Phase 3): the files say so in `pairs_skipped_no_sketch`. The full
+# rebuild includes it, so its numbers differ a little. To check the committed numbers on
+# their own inputs, the three experiments rerun on a copy of the corpus without that base.
+PHASE3_LEFT_OUT = "openml:42705"
+PHASE3_AS_COMMITTED: dict[str, Step] = {
+    "results/phase3_candidate_recall.json": ("eval.candidate_recall",),
+    "results/phase3_transform_detection.json": ("eval.transform_detection",),
+    "results/phase3_diagnostics.json": ("eval.phase3_diagnostics",),
+}
+
+# Bundles stamp the commit that trained them (`code_sha`), so a rebuild at a newer commit
+# has other bytes even when every model weight is the same. Each is checked by putting the
+# old commit back in the stamp: the bytes must then hash to the committed sha256.
+# (name, committed result, path to its sha256 inside `result`, the commit to try first)
+BUNDLE_CHECKS: tuple[tuple[str, str, tuple[str, ...]], ...] = (
+    ("phase4", "results/phase4_validation.json", ("bundle", "sha256")),
+    ("uci", "results/phase6_cross_hub.json", ("uci_model", "bundle_sha256")),
+)
+SHA_RE = re.compile(rb"[0-9a-f]{40}")
 
 Step = tuple[str, ...]
 
@@ -193,6 +223,111 @@ def build_with_own_code(version: str) -> dict[str, Any]:
     return {"built_at": sha, "why": OWN_CODE[version]}
 
 
+def phase3_keys_only_in(base: str, groups: Sequence[Sequence[Any]], hidden: str) -> set[str]:
+    """Store keys that only the group of ``base`` sketches (a key may be in two groups)."""
+
+    def keys(group: Sequence[Any]) -> set[str]:
+        out: set[str] = set()
+        for p in group:
+            out |= {p.a.key(), p.b.key()}
+            if p.edge == "PARENT_OF":
+                out.add(p.b.key() + hidden)
+        return out
+
+    mine = [keys(g) for g in groups if g[0].a.base_id == base]
+    if not mine:
+        raise SystemExit(f"no Phase 3 group for {base}")
+    others = set().union(*(keys(g) for g in groups if g[0].a.base_id != base))
+    return mine[0] - others
+
+
+def as_committed_dir() -> Path:
+    return stamp_dir() / "phase3_as_committed"
+
+
+def phase3_as_committed() -> dict[str, Any]:
+    """Rerun three Phase 3 experiments on a corpus copy without the base they lacked."""
+    from datasetdna.index.store import SketchStore
+    from eval import phase3_corpus as pc
+
+    scratch = as_committed_dir()
+    shutil.rmtree(scratch, ignore_errors=True)
+    corpus = scratch / "cache" / "experiments" / pc.CORPUS_NAME
+    shutil.copytree(pc.corpus_dir(), corpus)
+    drop = phase3_keys_only_in(PHASE3_LEFT_OUT, pc.group_pairs(pc.load_pairs()), pc.HIDDEN_SUFFIX)
+    with SketchStore(corpus / pc.store_path().name) as store:
+        dropped = [k for k in sorted(drop) if k in store]
+        for k in dropped:
+            store.delete(k)
+    (corpus / "truth" / pc.truth_file(PHASE3_LEFT_OUT).name).unlink(missing_ok=True)
+    env = {
+        **os.environ,
+        "DATASETDNA_DATA_CACHE_DIR": str(scratch / "cache"),
+        "DATASETDNA_RESULTS_DIR": str(scratch / "results"),
+    }
+    for step in PHASE3_AS_COMMITTED.values():
+        subprocess.run([sys.executable, "-m", *step], check=True, cwd=REPO_ROOT, env=env)
+    shutil.rmtree(scratch / "cache")  # 300 MB; the results stay for the comparison
+    return {"left_out_base": PHASE3_LEFT_OUT, "tables_left_out": len(dropped)}
+
+
+def restamped_sha(data: bytes, built_at: str, commits: Sequence[str], want: str) -> str | None:
+    """The commit that, put in place of ``built_at`` in the stamp, gives sha256 ``want``."""
+    import hashlib
+
+    old = built_at.encode()
+    if data.count(old) != 1:
+        return None
+    for c in commits:
+        if hashlib.sha256(data.replace(old, c.encode())).hexdigest() == want:
+            return c
+    return None
+
+
+def bundle_file(name: str) -> Path:
+    from datasetdna.bundle import bundle_path
+    from eval import phase6_cross_hub
+
+    return bundle_path() if name == "phase4" else phase6_cross_hub.bundle_path()
+
+
+def check_bundle_stamp(name: str) -> dict[str, Any]:
+    """Prove a rebuilt bundle differs from the committed one only in its commit stamp.
+
+    The Phase 4 bundle is then restamped in place, so the later stages that require the
+    frozen bundle (D-048) run on exactly its bytes; the as-built file is kept beside it.
+    """
+    import hashlib
+
+    _, result_path, keys = next(b for b in BUNDLE_CHECKS if b[0] == name)
+    committed_result = json.loads(committed(result_path))
+    want: Any = committed_result["result"]
+    for k in keys:
+        want = want[k]
+    path = bundle_file(name)
+    data = path.read_bytes()
+    got = hashlib.sha256(data).hexdigest()
+    if got == want:
+        return {"bundle": name, "status": "identical", "sha256": got}
+    built_at = json.loads(path.with_name(path.name + ".json").read_text("utf-8"))["code_sha"]
+    hint = str(committed_result["provenance"].get("git_sha") or "")
+    commits = [hint, *git("rev-list", "HEAD").split()]
+    stamped = restamped_sha(data, built_at, [c for c in commits if c], str(want))
+    if stamped is None:
+        raise SystemExit(f"the rebuilt {name} bundle differs from the committed one")
+    if name == "phase4":
+        path.with_name(path.stem + ".as_built.pkl").write_bytes(data)
+        path.write_bytes(data.replace(built_at.encode(), stamped.encode()))
+    return {
+        "bundle": name,
+        "status": "identical_apart_from_code_sha",
+        "built_at": built_at,
+        "committed_stamp": stamped,
+        "rebuilt_sha256": got,
+        "committed_sha256": want,
+    }
+
+
 # --------------------------------------------------------------------------- stages
 
 
@@ -237,6 +372,7 @@ def stages() -> list[Stage]:
                 ("eval.scale_test",),
             ],
         ),
+        Stage("phase3_as_committed", call=phase3_as_committed),
         Stage(
             "phase4",
             [
@@ -245,6 +381,7 @@ def stages() -> list[Stage]:
                 ("eval.phase4_golden",),
             ],
         ),
+        Stage("bundle_phase4", call=functools.partial(check_bundle_stamp, "phase4")),
         Stage(
             "phase5",
             [
@@ -267,6 +404,7 @@ def stages() -> list[Stage]:
                 ("eval.phase6_cross_hub", "score"),
             ],
         ),
+        Stage("bundle_uci", call=functools.partial(check_bundle_stamp, "uci")),
         Stage("phase7", [("eval.phase7_graph_real_families",)]),
     ]
 
@@ -393,17 +531,49 @@ def compare_markdown(path: str, rebuilt: bytes) -> dict[str, Any]:
     return {"status": "differs"}
 
 
-def compare_json(path: str) -> dict[str, Any]:
+def at(x: Any, path: str) -> Any:
+    """The value at a `diff_paths` path such as ``a.b[2].c``."""
+    for part in re.findall(r"[^.\[\]]+|\[\d+\]", path):
+        x = x[int(part[1:-1])] if part.startswith("[") else x[part]
+    return x
+
+
+def compare_json(
+    path: str, new_file: Path | None = None, restamped: dict[str, str] | None = None
+) -> dict[str, Any]:
+    """Compare one JSON result. ``restamped`` maps a rebuilt bundle sha256 to the committed
+    one, for bundles proved identical apart from their commit stamp (`check_bundle_stamp`)."""
     old = json.loads(committed(path))["result"]
-    new = json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))["result"]
+    new = json.loads((new_file or REPO_ROOT / path).read_text(encoding="utf-8"))["result"]
     dropped: list[str] = []
     o, n = strip_volatile(old, dropped=dropped), strip_volatile(new)
     where = diff_paths(o, n)
+    status = "identical" if not where else "differs"
+    stamps = restamped or {}
+    if where and all(isinstance(at(n, w), str) and stamps.get(at(n, w)) == at(o, w) for w in where):
+        status = "identical_apart_from_code_sha"
     return {
-        "status": "identical" if not where else "differs",
+        "status": status,
         "differs_at": where,
         "timing_fields_left_out": len(set(dropped)),
     }
+
+
+def compare_phase3_as_committed(path: str) -> dict[str, Any]:
+    """The committed file against the rerun on its own inputs; the full rebuild reported."""
+    rerun = as_committed_dir() / "results" / Path(path).name
+    if not rerun.exists():
+        return {"status": "missing", "differs_at": [str(rerun)]}
+    out = compare_json(path, rerun)
+    full = compare_json(path)
+    if out["status"] == "identical":
+        out["status"] = "identical_on_committed_inputs"
+    out["full_rebuild"] = {
+        "left_out_base_included": PHASE3_LEFT_OUT,
+        "status": full["status"],
+        "differs_at": full["differs_at"],
+    }
+    return out
 
 
 def compare_manifests(scratch: Path = SCRATCH_MANIFESTS) -> dict[str, Any]:
@@ -427,7 +597,7 @@ def compare_manifests(scratch: Path = SCRATCH_MANIFESTS) -> dict[str, Any]:
     return out
 
 
-def compare(written_since: float) -> dict[str, Any]:
+def compare(written_since: float, restamped: dict[str, str] | None = None) -> dict[str, Any]:
     tracked = [p for p in git("ls-files").splitlines()]
     files: dict[str, Any] = {}
     for p in sorted(tracked):
@@ -441,8 +611,12 @@ def compare(written_since: float) -> dict[str, Any]:
             files[p] = {"status": "missing"}
             continue
         rebuilt = full.stat().st_mtime >= written_since
-        if p.startswith("results/") and p.endswith(".json"):
-            files[p] = compare_json(p) if rebuilt else {"status": "not_written"}
+        if p in PHASE3_AS_COMMITTED:
+            files[p] = compare_phase3_as_committed(p)
+        elif p.startswith("results/") and p.endswith(".json"):
+            files[p] = (
+                compare_json(p, restamped=restamped) if rebuilt else {"status": "not_written"}
+            )
         elif p.startswith("results/") and p.endswith(".md"):
             files[p] = (
                 compare_markdown(p, full.read_bytes()) if rebuilt else {"status": "not_written"}
@@ -505,7 +679,14 @@ def main(argv: Sequence[str] | None = None) -> None:
         "download_budget_bytes": int(args.max_gb * 1e9),
         "downloaded_bytes": ledger_total(ledger),
         "steps": log,
-        **compare(started),
+        **compare(
+            started,
+            {
+                e["rebuilt_sha256"]: e["committed_sha256"]
+                for e in log
+                if e.get("status") == "identical_apart_from_code_sha"
+            },
+        ),
     }
     from datasetdna.results import write_result
 
