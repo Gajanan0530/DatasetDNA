@@ -410,12 +410,12 @@ def main(argv: Sequence[str] | None = None) -> None:
     ap.add_argument("--compare-only", action="store_true", help="skip the stages")
     ap.add_argument("--allow-dirty", action="store_true", help="for tests only")
     args = ap.parse_args(argv)
-    if git("status", "--porcelain", "--untracked-files=no").strip() and not (
-        args.allow_dirty or args.compare_only
-    ):
-        raise SystemExit("the work tree has changes: run this in a fresh clone")
     log: list[dict[str, Any]] = []
     first = stamp_dir() / "started"
+    # Only a new run needs a clean tree: a resumed one has already rewritten results.
+    dirty = git("status", "--porcelain", "--untracked-files=no").strip()
+    if not first.exists() and dirty and not (args.allow_dirty or args.compare_only):
+        raise SystemExit("the work tree has changes: run this in a fresh clone")
     if not first.exists():
         first.write_text(str(time.time()), encoding="utf-8")
     started = float(first.read_text(encoding="utf-8"))
