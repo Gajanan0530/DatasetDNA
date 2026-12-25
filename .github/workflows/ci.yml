@@ -35,9 +35,9 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: uv sync --locked
-      - name: Test (with the coverage floor on Linux, D-077)
+      - name: Test with coverage (floor added once measured, D-077)
         if: runner.os == 'Linux'
-        run: uv run pytest --cov --cov-report=term --cov-fail-under=COVERAGE_FLOOR
+        run: uv run pytest --cov --cov-report=term
       - name: Test
         if: runner.os != 'Linux'
         run: uv run pytest

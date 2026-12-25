@@ -86,12 +86,18 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--version", default="v1")
     parser.add_argument("--registry", type=Path, default=REGISTRY_PATH)
+    parser.add_argument(
+        "--manifest-root",
+        type=Path,
+        default=MANIFEST_ROOT,
+        help="where to write; `make reproduce` builds into scratch and compares (D-076)",
+    )
     args = parser.parse_args(argv)
 
     settings = load_settings()
     configure_logging(settings.log_level)
     provenance = stamp(settings.seed)
-    out_dir = MANIFEST_ROOT / args.version
+    out_dir = args.manifest_root / args.version
     if out_dir.exists():
         raise SystemExit(f"{out_dir} exists; the test split is frozen. Pick a new version.")
 

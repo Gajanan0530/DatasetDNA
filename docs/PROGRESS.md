@@ -491,3 +491,11 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Two bugs found by the browser tests and fixed: a sibling-by-shared-parent link was shown as "not related" (the model's own pair verdict), and the skip link could not be reached by keyboard on first load (NEGATIVE_RESULTS).
 - **Exit gate:** Playwright tests pass and accessibility checks are done. Screenshots for the owner's review: `docs/screenshots/` (9 images).
 - **Phase 10 approved by the owner (2026-12-25, D-075).**
+
+## Phase 11: hardening (branch `Caesar/phase-11-hardening`)
+- Plan approved 2026-12-25 (D-076). No owner loop: every Phase 11 file is an assistant file. Downloads: a hard stop at 2.2 GB (the owner raised it from about 1.2 GB before any download, after the assistant corrected its UCI estimate).
+- `make reproduce` (`eval/reproduce_all.py`): measures the downloads first, then rebuilds Phases 1 to 7 in resumable stages from a fresh clone and compares every tracked file with git. The Phase 8 crawl results and the two registry summaries are listed as not reproduced (D-076). A byte ledger shared by every process stops downloads at the budget.
+- Docker: `Dockerfile`, `compose.yaml`, `.dockerignore`. Waitress, non-root, read-only, health check, port on 127.0.0.1 only. Built and checked in this container (healthy, UI served, uid 10001, read-only filesystem), and in CI's `docker` job.
+- Fixed while hardening: `datasetdna serve` crashed on an install without dev tools (it reached the bundle path through an evaluation script that imports `rapidfuzz`); a bundle with a wrong hash crashed the server instead of meaning "no model"; urllib would also open `file://` URLs. D-077 defaults: deployment salt, 127.0.0.1, a lookup rate limit of 10 a minute.
+- CI: a lint job; tests on Ubuntu, Windows and macOS; an `audit` job (pip-audit, npm audit); a `docker` job; the existing `web` job.
+- Audit, coverage and performance: `eval/phase11_security_audit.py`, `eval/phase11_coverage.py` (`make test-cov`), `eval/phase11_performance.py`. Docs: `docs/ARCHITECTURE.md`, `docs/SECURITY.md`.

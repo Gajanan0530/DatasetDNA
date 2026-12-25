@@ -387,3 +387,21 @@ The owner approved the Phase 6 plan and chose:
 
 ### D-075: Phase 10 approved (owner, 2026-12-25)
 - The owner approved Phase 10 (web UI) on 2026-12-25 after reviewing the screenshots in `docs/screenshots/`. Carried forward: rewording the Phase 4 evidence sentences (NEGATIVE_RESULTS, Phase 10) and writing `AI_USAGE.md` before any release.
+
+### D-076: Phase 11 plan: hardening, and what `make reproduce` covers (owner, 2026-12-25)
+- **Scope:** a coverage run, a CI matrix (Ubuntu, Windows, macOS on Python 3.12), Docker Compose, a privacy and security audit, a performance benchmark, `docs/ARCHITECTURE.md`, `make reproduce` and `make demo`. Exit gate: a fresh clone reproduces all results. No owner loop: every Phase 11 file is an assistant file.
+- **The fresh clone:** a clean folder in the assistant's container, with empty caches.
+- **Downloads:** the owner first approved the core set at about 1.2 GB. Before any download, the assistant found its UCI figure was the size of the converted cache, not of the CSV downloads (UCI sends no file sizes), and estimated about 2 GB in total. The owner then approved **2.2 GB as a hard stop on real bytes**. Every download in every process adds to one ledger, and a download that would pass the stop is cut off mid-stream (`HttpClient.download`, `DATASETDNA_DOWNLOAD_LEDGER` and `DATASETDNA_DOWNLOAD_BUDGET`).
+- **Inputs are pinned, not rebuilt:** the committed registries (`benchmark/base_tables.yaml`, `uci_tables.yaml`, `real_family_tables.yaml`) list each file's sha256. The rebuild downloads those files and refuses any that differ. The registry summaries (`phase1_registry_summary`, `phase6_uci_registry`) record live hub listings, so they are listed as not reproduced.
+- **The Phase 8 results are not reproduced:** they are a crawl of what OpenML served that day, and no crawl data is committed. The frozen test split is not scored again; `phase5_test_run --rerun-identical` checks it, as in `make eval`.
+- **The comparison:** each tracked file is compared with `git show HEAD:<path>`. JSON results are compared on their `result` part, with fields named for time (`seconds`, `minutes`, `elapsed`, `wall`) left out and counted. Markdown results are compared without their first-line provenance comment. Every other file is compared byte for byte. The run fails if any reproducible file differs or is missing.
+
+### D-077: Phase 11 defaults: deployment, limits, audits and the coverage floor (assistant, under D-076)
+- **Salt:** a deployment sets `DATASETDNA_INDEX_SALT`. The committed salt is for local use only. A new salt means rebuilding the index.
+- **No accounts; local by default:** `datasetdna serve` binds to 127.0.0.1, and Docker publishes the port on 127.0.0.1. Public use needs a reverse proxy with TLS and authentication (`docs/SECURITY.md`).
+- **Rate limit:** at most 10 `POST /api/lookup` calls a minute per client address, in memory (HTTP 429, code `too_many`). `lookups_per_minute=0` turns it off; test fixtures do that.
+- **Docker:** waitress (`serve --production`), a non-root user, a read-only root filesystem, every capability dropped, a health check on `/api/health`, and no data in the image. `waitress` is the one new runtime dependency.
+- **The server needs no dev-only library:** the bundle path, its pinned hash and the check moved from `eval/phase5_test_run.py` to `datasetdna/bundle.py`. A bundle with a wrong hash now means "no model", not a crash.
+- **URLs:** only http and https are opened (urllib would also open `file://`).
+- **Audits in CI:** pip-audit and npm audit on every push. CVE-2026-137940 (pillow, dev-only, `ImageMath` unused, no fix released) is accepted, with the reason in `eval/phase11_security_audit.py` and `docs/SECURITY.md`.
+- **Coverage floor:** CI fails on Linux below the total measured without data caches (`results/phase11_coverage.json`, run `no_caches`), rounded down to a whole percent. On Windows and macOS the suite runs without the floor.

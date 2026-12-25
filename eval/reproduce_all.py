@@ -65,6 +65,11 @@ NOT_REPRODUCED: dict[str, str] = {
 SELF = {f"results/{RESULT_NAME}.json"}
 LATER_PHASES = re.compile(r"^results/phase1[1-9]_")
 
+# Manifests are frozen in git: the rebuild writes them here and compares (D-076).
+BENCHMARKS = ("v1", "v2", "v3-uci")
+SCRATCH_MANIFESTS = REPO_ROOT / "data" / "cache" / STAMPS / "manifests"
+MANIFEST_SKIP = {"git_sha"}  # the commit that built it, not part of the split
+
 VOLATILE = re.compile(r"(^|_)(seconds|minutes|elapsed|wall)(_|$)")
 
 Step = tuple[str, ...]
@@ -164,9 +169,14 @@ def stages() -> list[Stage]:
         Stage(
             "benchmarks",
             [
-                ("benchmark.build_benchmark", "--version", "v1"),
-                ("benchmark.build_benchmark", "--version", "v2"),
-                ("benchmark.build_benchmark", "--version", "v3-uci"),
+                (
+                    "benchmark.build_benchmark",
+                    "--version",
+                    v,
+                    "--manifest-root",
+                    str(SCRATCH_MANIFESTS),
+                )
+                for v in BENCHMARKS
             ],
         ),
         Stage(
@@ -329,6 +339,27 @@ def compare_json(path: str) -> dict[str, Any]:
     }
 
 
+def compare_manifests(scratch: Path = SCRATCH_MANIFESTS) -> dict[str, Any]:
+    """Each committed manifest file against the one the rebuild wrote into scratch."""
+    out: dict[str, Any] = {}
+    for p in git("ls-files", "benchmark/manifests").splitlines():
+        rel = Path(p).relative_to("benchmark/manifests")
+        new = scratch / rel
+        if not new.exists():
+            out[p] = {"status": "missing"}
+        elif rel.name == "manifest.json":
+            old_m = {k: v for k, v in json.loads(committed(p)).items() if k not in MANIFEST_SKIP}
+            new_m = {
+                k: v for k, v in json.loads(new.read_bytes()).items() if k not in MANIFEST_SKIP
+            }
+            where = diff_paths(old_m, new_m)
+            out[p] = {"status": "identical" if not where else "differs", "differs_at": where}
+        else:
+            same = new.read_bytes() == committed(p)
+            out[p] = {"status": "identical" if same else "differs"}
+    return out
+
+
 def compare(written_since: float) -> dict[str, Any]:
     tracked = [p for p in git("ls-files").splitlines()]
     files: dict[str, Any] = {}
@@ -354,8 +385,9 @@ def compare(written_since: float) -> dict[str, Any]:
             )
         elif full.read_bytes() != committed(p):
             files[p] = {"status": "differs", "differs_at": ["bytes"]}
-        elif p.startswith("results/") or (p.startswith("benchmark/manifests/") and rebuilt):
+        elif p.startswith("results/"):
             files[p] = {"status": "identical" if rebuilt else "not_written"}
+    files.update(compare_manifests())
     untracked = [
         u
         for u in git("ls-files", "--others", "--exclude-standard").splitlines()
