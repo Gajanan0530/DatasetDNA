@@ -33,9 +33,11 @@ Each finished step leaves a stamp in `data/cache/reproduce/`, so a stopped run r
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
 import re
+import shutil
 import subprocess
 import sys
 import time
@@ -67,6 +69,9 @@ LATER_PHASES = re.compile(r"^results/phase1[1-9]_")
 
 # Manifests are frozen in git: the rebuild writes them here and compares (D-076).
 BENCHMARKS = ("v1", "v2", "v3-uci")
+# Benchmarks whose generator later changed on purpose: rebuilt with the code that froze
+# them, at the git_sha their manifest records, in a throwaway worktree (D-076).
+OWN_CODE = {"v1": "superseded by v2 (D-022): the generator now makes quantile-v2 false friends"}
 SCRATCH_MANIFESTS = REPO_ROOT / "data" / "cache" / STAMPS / "manifests"
 MANIFEST_SKIP = {"git_sha"}  # the commit that built it, not part of the split
 
@@ -159,6 +164,34 @@ def fetch_uci() -> dict[str, Any]:
     return {"downloaded_bytes": downloaded}
 
 
+def build_with_own_code(version: str) -> dict[str, Any]:
+    """Build ``version`` with the code at the commit its committed manifest records."""
+    sha = json.loads(committed(f"benchmark/manifests/{version}/manifest.json"))["git_sha"]
+    tree = stamp_dir() / f"worktree_{version}"
+    if tree.exists():
+        git("worktree", "remove", "--force", str(tree))
+    git("worktree", "add", "--detach", str(tree), sha)
+    try:
+        shutil.rmtree(tree / "benchmark" / "manifests" / version)  # its frozen copy
+        env = {
+            **os.environ,
+            "DATASETDNA_DATA_CACHE_DIR": str(load_settings().data_cache_dir),
+            "DATASETDNA_RESULTS_DIR": str(load_settings().results_dir),
+        }
+        subprocess.run(
+            [sys.executable, "-m", "benchmark.build_benchmark", "--version", version],
+            check=True,
+            cwd=tree,
+            env=env,
+        )
+        dest = SCRATCH_MANIFESTS / version
+        shutil.rmtree(dest, ignore_errors=True)
+        shutil.copytree(tree / "benchmark" / "manifests" / version, dest)
+    finally:
+        git("worktree", "remove", "--force", str(tree))
+    return {"built_at": sha, "why": OWN_CODE[version]}
+
+
 # --------------------------------------------------------------------------- stages
 
 
@@ -177,8 +210,13 @@ def stages() -> list[Stage]:
                     str(SCRATCH_MANIFESTS),
                 )
                 for v in BENCHMARKS
+                if v not in OWN_CODE
             ],
         ),
+        *[
+            Stage(f"benchmark_{v}_own_code", call=functools.partial(build_with_own_code, v))
+            for v in OWN_CODE
+        ],
         Stage(
             "spot_checks",
             [
