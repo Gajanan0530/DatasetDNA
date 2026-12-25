@@ -384,3 +384,6 @@ The owner approved the Phase 6 plan and chose:
 - **Screenshots for review:** from the Phase 8 crawl index (96 OpenML tables), plus one golden-example lookup. The crawl index has no link below 0.6, so the low-confidence and empty-index screenshots come from the test fixture and are named so.
 - **Low confidence:** below 0.6, one UI constant. It changes only how a link looks.
 - Assistant choices within that: `GET /api/graph` for the map (one link per pair, the most specific: parent, then sibling, then related; capped at 2,000 tables); Flask serves the built UI; react-router 7 and vitest 5, because the versions first installed had published security advisories (`npm audit` is clean); one `playwright-core` (1.63) shared with axe through an npm override.
+
+### D-075: Phase 10 approved (owner, 2026-12-25)
+- The owner approved Phase 10 (web UI) on 2026-12-25 after reviewing the screenshots in `docs/screenshots/`. Carried forward: rewording the Phase 4 evidence sentences (NEGATIVE_RESULTS, Phase 10) and writing `AI_USAGE.md` before any release.

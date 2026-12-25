@@ -490,3 +490,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - Tests: 22 Vitest unit tests; Playwright: 16 UI tests and 22 axe accessibility tests (every page, light and dark, no serious or critical violation), on fixture servers with no network or bundle. CI has a second job, `web`.
 - Two bugs found by the browser tests and fixed: a sibling-by-shared-parent link was shown as "not related" (the model's own pair verdict), and the skip link could not be reached by keyboard on first load (NEGATIVE_RESULTS).
 - **Exit gate:** Playwright tests pass and accessibility checks are done. Screenshots for the owner's review: `docs/screenshots/` (9 images).
+- **Phase 10 approved by the owner (2026-12-25, D-075).**
