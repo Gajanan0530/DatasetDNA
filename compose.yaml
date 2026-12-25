@@ -1,0 +1,24 @@
+# docker compose up --build   ->  http://127.0.0.1:8000
+# The port is published on this machine only. A public deployment needs a reverse
+# proxy with authentication in front (docs/SECURITY.md, D-077).
+services:
+  app:
+    build: .
+    image: datasetdna:local
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - cache:/app/data/cache
+    environment:
+      DATASETDNA_LOG_LEVEL: INFO
+    restart: unless-stopped
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  cache:

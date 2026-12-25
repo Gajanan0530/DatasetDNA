@@ -46,7 +46,13 @@ def tmp_root(tmp_path: Path) -> Path:
 @pytest.fixture
 def client(index_dir: Path, tmp_root: Path) -> Iterator[FlaskClient]:
     app = create_app(
-        ApiConfig(work_dir=index_dir, scorer=FakeScorer(), tmp_root=tmp_root, max_upload_mb=1)
+        ApiConfig(
+            lookups_per_minute=0,
+            work_dir=index_dir,
+            scorer=FakeScorer(),
+            tmp_root=tmp_root,
+            max_upload_mb=1,
+        )
     )
     app.testing = True
     with app.test_client() as c:

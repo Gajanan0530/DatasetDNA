@@ -148,7 +148,9 @@ def test_stale_upload_folders_are_removed_at_start(index_dir: Path, tmp_path: Pa
     left.parent.mkdir(parents=True)
     left.write_bytes(b"a,b\n1,2\n")
     (root / "not-ours").mkdir()
-    create_app(ApiConfig(work_dir=index_dir, scorer=FakeScorer(), tmp_root=root))
+    create_app(
+        ApiConfig(lookups_per_minute=0, work_dir=index_dir, scorer=FakeScorer(), tmp_root=root)
+    )
     assert not left.parent.exists() and (root / "not-ours").exists()
 
 

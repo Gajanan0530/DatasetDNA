@@ -1,10 +1,15 @@
-.PHONY: install test test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots
+.PHONY: install test test-cov test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots
 
 install:
 	uv sync
 
 test:
 	uv run pytest --cov --cov-report=term-missing
+
+# Full suite with branch coverage, stored as results/phase11_coverage.json (D-077).
+test-cov:
+	uv run pytest --cov --cov-report=term --cov-report=json:.coverage.json; \
+	code=$$?; uv run python -m eval.phase11_coverage .coverage.json --exit-code $$code; exit $$code
 
 # Runs contract tests for OWNER modules strictly: a missing module is a failure, not a skip.
 test-owner:

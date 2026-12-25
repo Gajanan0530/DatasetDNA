@@ -83,6 +83,7 @@ def full(tmp_path_factory: pytest.TempPathFactory, golden: Any, bundle: Any) -> 
     make_index(folder, ["A", "B", "D", "E"], golden, bundle)
     app = create_app(
         ApiConfig(
+            lookups_per_minute=0,
             work_dir=folder,
             scorer=lambda sk, pairs: gp.score_edges(bundle, sk, pairs),
             settings=SETTINGS,
@@ -99,6 +100,7 @@ def without_b(tmp_path_factory: pytest.TempPathFactory, golden: Any, bundle: Any
     tmp_root = folder.parent / "up"
     app = create_app(
         ApiConfig(
+            lookups_per_minute=0,
             work_dir=folder,
             scorer=lambda sk, pairs: gp.score_edges(bundle, sk, pairs),
             settings=SETTINGS,

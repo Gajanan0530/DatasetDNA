@@ -35,6 +35,7 @@ def main(argv: list[str] | None = None) -> None:
     golden.tables["B"].to_csv(out / "golden_B.csv", index=False)  # synthetic golden table
     app = create_app(
         ApiConfig(
+            lookups_per_minute=0,
             work_dir=work / "index",
             scorer=scorer,
             settings=SETTINGS,

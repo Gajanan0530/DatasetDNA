@@ -28,7 +28,6 @@ the error analysis (`eval/phase5_errors.py`).
 from __future__ import annotations
 
 import argparse
-import hashlib
 import json
 from collections.abc import Callable, Sequence
 from pathlib import Path
@@ -38,6 +37,9 @@ import numpy as np
 from sklearn.metrics import roc_auc_score
 
 from benchmark.recipes import PairRecipe
+from datasetdna.bundle import FROZEN_BUNDLE_SHA as FROZEN_BUNDLE_SHA
+from datasetdna.bundle import bundle_path as bundle_path
+from datasetdna.bundle import check_bundle as check_bundle
 from datasetdna.config import load_settings
 from datasetdna.features.pair_features import FEATURE_NAMES
 from datasetdna.logging import configure_logging, get_logger
@@ -56,12 +58,7 @@ from eval.baselines import trivial as tb
 
 log = get_logger(__name__)
 RESULT_NAME = "phase5_test"
-FROZEN_BUNDLE_SHA = "c8cf8b702927ad64123c90dfbdc614b9f917f193607d7665c2bec38fd71e5a02"  # D-048
 N_BOOT = mt.N_BOOT
-
-
-def bundle_path() -> Path:
-    return load_settings().data_cache_dir / "models" / "phase4_bundle.pkl"
 
 
 def result_path(results_dir: Path | None = None) -> Path:
@@ -73,12 +70,6 @@ def predictions_path() -> Path:
 
 
 # --------------------------------------------------------------------------- guards
-
-
-def check_bundle(path: Path, want: str = FROZEN_BUNDLE_SHA) -> None:
-    got = hashlib.sha256(path.read_bytes()).hexdigest()
-    if got != want:
-        raise RuntimeError(f"bundle {got[:12]}… is not the frozen bundle {want[:12]}… (D-048)")
 
 
 def check_not_run(path: Path, rerun_identical: bool) -> None:

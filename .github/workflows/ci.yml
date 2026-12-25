@@ -5,8 +5,27 @@ on:
   pull_request:
 
 jobs:
-  test:
+  lint:
     runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: uv sync --locked
+      - name: Lint
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run mypy datasetdna benchmark eval tests
+
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -16,10 +35,55 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: uv sync --locked
-      - name: Lint
-        run: make lint
+      - name: Test (with the coverage floor on Linux, D-077)
+        if: runner.os == 'Linux'
+        run: uv run pytest --cov --cov-report=term --cov-fail-under=COVERAGE_FLOOR
       - name: Test
-        run: make test
+        if: runner.os != 'Linux'
+        run: uv run pytest
+
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Python dependencies (pip-audit)
+        run: |
+          uv sync --locked
+          # Accepted advisories, with reasons: eval/phase11_security_audit.py ACCEPTED_VULNS
+          uv run pip-audit --skip-editable --progress-spinner off --ignore-vuln CVE-2026-137940
+      - name: Web dependencies (npm audit)
+        working-directory: web
+        run: npm audit --audit-level=low
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and start
+        run: docker compose up -d --build
+      - name: Wait for the health check
+        run: |
+          for i in $(seq 1 40); do
+            s=$(docker inspect --format '{{.State.Health.Status}}' $(docker compose ps -q app))
+            [ "$s" = healthy ] && break
+            sleep 3
+          done
+          [ "$s" = healthy ] || { docker compose logs; exit 1; }
+      - name: The API and the UI answer
+        run: |
+          curl -fsS http://127.0.0.1:8000/api/health
+          curl -fsS http://127.0.0.1:8000/ | grep -q '<div id="root">'
+      - name: Runs as a non-root user
+        run: test "$(docker compose exec -T app id -u)" != 0
+      - name: Logs on failure
+        if: failure()
+        run: docker compose logs
 
   web:
     runs-on: ubuntu-latest

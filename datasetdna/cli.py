@@ -4,7 +4,7 @@
     datasetdna stats
     datasetdna fingerprint my.csv -o my.sketch.json   # on your machine; raw data stays there
     datasetdna lookup my.sketch.json [--api http://127.0.0.1:8000]
-    datasetdna serve [--port 8000]
+    datasetdna serve [--port 8000] [--production]
 
 The crawl keeps everything in one work folder (default ``data/cache/crawl``, gitignored):
 ``sketches.sqlite``, ``graph.sqlite``, ``ledger.sqlite``, ``crawl.log`` and
@@ -62,6 +62,9 @@ def build_parser() -> argparse.ArgumentParser:
     sv.add_argument("--work-dir", type=Path, default=None)
     sv.add_argument("--host", default="127.0.0.1")
     sv.add_argument("--port", type=int, default=8000)
+    sv.add_argument(
+        "--production", action="store_true", help="serve with waitress, not Flask's dev server"
+    )
     return parser
 
 
@@ -77,12 +80,12 @@ def _log_to_file(path: Path) -> None:
 
 def frozen_scorer() -> Any:
     """Scores pairs with the frozen Phase 4 bundle (checked by hash, D-048)."""
+    from datasetdna.bundle import bundle_path, check_bundle
     from datasetdna.graph import pipeline
     from datasetdna.models import train as tr
-    from eval import phase5_test_run as tr5
 
-    tr5.check_bundle(tr5.bundle_path())
-    bundle = tr.load(tr5.bundle_path())
+    check_bundle(bundle_path())
+    bundle = tr.load(bundle_path())
 
     def score(sketches: Mapping[str, Any], pairs: Sequence[tuple[str, str]]) -> Any:
         return pipeline.score_edges(bundle, sketches, pairs)
@@ -195,13 +198,15 @@ def run_lookup(args: argparse.Namespace) -> dict[str, Any]:
     if args.api:
         import urllib.request
 
+        from benchmark.openml_source import require_http
+
         req = urllib.request.Request(
-            args.api.rstrip("/") + "/api/lookup",
+            require_http(args.api.rstrip("/") + "/api/lookup"),
             data=json.dumps(body).encode("utf-8"),
             headers={"Content-Type": "application/json"},
             method="POST",
         )
-        with urllib.request.urlopen(req, timeout=600) as resp:
+        with urllib.request.urlopen(req, timeout=600) as resp:  # scheme checked
             out: dict[str, Any] = json.loads(resp.read().decode("utf-8"))
         return out
     from datasetdna.api.app import create_app, default_config
@@ -219,7 +224,12 @@ def run_serve(args: argparse.Namespace) -> None:
     from datasetdna.api.app import create_app, default_config
 
     app = create_app(default_config(work_dir(args.work_dir)))
-    app.run(host=args.host, port=args.port, debug=False)
+    if args.production:  # the Docker image (D-077)
+        import waitress
+
+        waitress.serve(app, host=args.host, port=args.port, threads=4)
+    else:
+        app.run(host=args.host, port=args.port, debug=False)
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -57,7 +57,11 @@ def fb_client(index_dir: Path, tmp_path: Path) -> Iterator[tuple[FlaskClient, Pa
     path = tmp_path / "feedback.sqlite"
     app = create_app(
         ApiConfig(
-            work_dir=index_dir, scorer=FakeScorer(), tmp_root=tmp_path / "t", feedback_path=path
+            lookups_per_minute=0,
+            work_dir=index_dir,
+            scorer=FakeScorer(),
+            tmp_root=tmp_path / "t",
+            feedback_path=path,
         )
     )
     with app.test_client() as c:

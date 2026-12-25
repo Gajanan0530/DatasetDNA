@@ -46,3 +46,19 @@ def test_lookup_in_process(
 def test_serve_parser() -> None:
     a = cli.build_parser().parse_args(["serve", "--port", "9000"])
     assert (a.command, a.host, a.port) == ("serve", "127.0.0.1", 9000)
+
+
+def test_serve_production_uses_waitress(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import waitress
+
+    from datasetdna.api import app as app_mod
+
+    seen: dict[str, object] = {}
+    monkeypatch.setattr(app_mod, "default_config", lambda folder: folder)
+    monkeypatch.setattr(app_mod, "create_app", lambda cfg: "APP")
+    monkeypatch.setattr(waitress, "serve", lambda app, **kw: seen.update(app=app, **kw))
+    args = cli.build_parser().parse_args(
+        ["serve", "--production", "--work-dir", str(tmp_path), "--host", "0.0.0.0"]
+    )
+    cli.run_serve(args)
+    assert seen == {"app": "APP", "host": "0.0.0.0", "port": 8000, "threads": 4}

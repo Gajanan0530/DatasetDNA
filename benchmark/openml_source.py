@@ -14,6 +14,7 @@ import os
 import threading
 import time
 import urllib.error
+import urllib.parse
 import urllib.request
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import dataclass, field
@@ -41,8 +42,16 @@ class Response(Protocol):
 Opener = Callable[[urllib.request.Request, float], Response]
 
 
+def require_http(url: str) -> str:
+    """Only http(s): urllib would also open file:// and other schemes (Phase 11 audit)."""
+    if urllib.parse.urlsplit(url).scheme not in ("http", "https"):
+        raise HttpError(url, None, "only http and https URLs are fetched")
+    return url
+
+
 def _default_opener(req: urllib.request.Request, timeout: float) -> Response:
-    resp: Response = urllib.request.urlopen(req, timeout=timeout)
+    require_http(req.full_url)
+    resp: Response = urllib.request.urlopen(req, timeout=timeout)  # scheme checked above
     return resp
 
 

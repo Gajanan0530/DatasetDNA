@@ -135,6 +135,7 @@ def main(argv: list[str] | None = None) -> None:
         tables()["root"].iloc[:150].to_csv(up / "upload.csv", index=False)
     app = create_app(
         ApiConfig(
+            lookups_per_minute=0,
             work_dir=work / "index",
             scorer=None if args.mode == "no-model" else ScriptedScorer(),
             tmp_root=work / "uploads",

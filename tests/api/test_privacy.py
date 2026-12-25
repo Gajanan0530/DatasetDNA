@@ -87,7 +87,12 @@ def responses(index_dir: Any, tmp_path_factory: pytest.TempPathFactory) -> list[
     from tests.integration.crawl_helpers import FakeScorer
 
     app = create_app(
-        ApiConfig(work_dir=index_dir, scorer=FakeScorer(), tmp_root=tmp_path_factory.mktemp("up"))
+        ApiConfig(
+            lookups_per_minute=0,
+            work_dir=index_dir,
+            scorer=FakeScorer(),
+            tmp_root=tmp_path_factory.mktemp("up"),
+        )
     )
     with app.test_client() as c:
         return every_response(c)

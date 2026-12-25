@@ -11,6 +11,8 @@ from __future__ import annotations
 
 import os
 import threading
+import time
+from collections import deque
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -42,6 +44,35 @@ class ApiConfig:
     max_upload_mb: float = DEFAULT_MAX_UPLOAD_MB
     feedback_path: Path | None = None  # default: feedback.sqlite beside the index folder
     web_dist: Path | None = None  # the built UI (web/dist); served at / when present
+    lookups_per_minute: int = 10  # per client address; 0 turns the limit off (D-077)
+    clock: Callable[[], float] = time.monotonic
+
+
+class RateLimiter:
+    """At most ``limit`` calls per client in any 60-second window. In memory, per process."""
+
+    WINDOW = 60.0
+
+    def __init__(self, limit: int, clock: Callable[[], float]) -> None:
+        self.limit, self.clock = limit, clock
+        self._calls: dict[str, deque[float]] = {}
+        self._lock = threading.Lock()
+
+    def allow(self, client: str) -> bool:
+        if self.limit <= 0:
+            return True
+        now = self.clock()
+        with self._lock:
+            q = self._calls.setdefault(client, deque())
+            while q and now - q[0] >= self.WINDOW:
+                q.popleft()
+            if len(q) >= self.limit:
+                return False
+            q.append(now)
+            if len(self._calls) > 10_000:  # forget idle clients so memory stays bounded
+                for k in [k for k, v in self._calls.items() if not v or now - v[-1] >= self.WINDOW]:
+                    del self._calls[k]
+            return True
 
 
 class ApiError(Exception):
@@ -91,6 +122,7 @@ def create_app(cfg: ApiConfig) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = int(cfg.max_upload_mb * 1_000_000)
     app.json.sort_keys = False  # type: ignore[attr-defined]
     index = _Index(cfg.work_dir)
+    limiter = RateLimiter(cfg.lookups_per_minute, cfg.clock)
     feedback_store = FeedbackStore(cfg.feedback_path or cfg.work_dir.parent / "feedback.sqlite")
     removed = remove_stale_tmp(tmp_root)
     if removed:
@@ -207,6 +239,10 @@ def create_app(cfg: ApiConfig) -> Flask:
         return _ok(s.FeedbackOut(stored=True))
 
     def lookup() -> Response:
+        if not limiter.allow(request.remote_addr or "unknown"):
+            raise ApiError(
+                429, "too_many", f"at most {cfg.lookups_per_minute} lookups a minute; wait a moment"
+            )
         if cfg.scorer is None:
             raise ApiError(503, "no_model", "the model is not loaded on this server")
         if "file" in request.files:
@@ -279,13 +315,14 @@ def _serve_ui(app: Flask, dist: Path) -> None:
 
 def default_config(work_dir: Path | None = None) -> ApiConfig:
     """The real server: the crawl index and the frozen model (checked by hash, D-048)."""
+    from datasetdna.bundle import FrozenBundleError
     from datasetdna.cli import frozen_scorer
 
     settings = load_settings()
     folder = work_dir or Path(os.environ.get("DATASETDNA_INDEX", settings.data_cache_dir / "crawl"))
     try:
         scorer: service.Scorer | None = frozen_scorer()
-    except (FileNotFoundError, ValueError, AssertionError) as exc:
+    except (FileNotFoundError, ValueError, AssertionError, FrozenBundleError) as exc:
         log.warning("model_not_loaded", extra={"error": type(exc).__name__})
         scorer = None
     dist = Path(__file__).resolve().parents[2] / "web" / "dist"

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 from pathlib import Path
+from typing import Any
 
 import pytest
 
@@ -148,3 +149,27 @@ def test_no_ledger_means_no_budget(tmp_path: Path, monkeypatch: pytest.MonkeyPat
     op = FakeOpener()
     op.bytes("https://x/a", b"a" * 3000)
     assert client(op).download("https://x/a", tmp_path / "a")[0] == 3000
+
+
+@pytest.mark.parametrize("url", ["file:///etc/passwd", "ftp://x/y", "data:,hi", "/local/path"])
+def test_only_http_urls_are_opened(url: str) -> None:
+    from benchmark import openml_source as src
+
+    with pytest.raises(src.HttpError, match="only http"):
+        src.require_http(url)
+    with pytest.raises(src.HttpError, match="only http"):
+        src._default_opener(_req(url), 1.0)
+
+
+def _req(url: str) -> Any:
+    class R:
+        full_url = url
+
+    return R()
+
+
+def test_http_and_https_pass() -> None:
+    from benchmark import openml_source as src
+
+    assert src.require_http("https://www.openml.org/x") == "https://www.openml.org/x"
+    assert src.require_http("http://127.0.0.1:8000") == "http://127.0.0.1:8000"
