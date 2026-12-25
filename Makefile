@@ -1,4 +1,4 @@
-.PHONY: install test test-owner lint format-check eval eval-write reproduce demo clean-data golden
+.PHONY: install test test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots
 
 install:
 	uv sync
@@ -34,8 +34,23 @@ eval-write:
 reproduce:
 	@echo "make reproduce: not yet implemented (Phase 11)"; exit 1
 
-demo:
-	@echo "make demo: not yet implemented (Phase 9/10)"; exit 1
+# The UI (web/, Phase 10): build it, unit tests and lint, Playwright with axe.
+web:
+	cd web && npm ci && npm run build
+
+web-test:
+	cd web && npm run lint && npm test
+
+e2e: web
+	cd web && npx playwright test
+
+# Screenshots for review: needs `datasetdna serve` on the crawl index and the frozen bundle.
+screenshots: web
+	cd web && npm run screenshots
+
+# The API and UI on http://127.0.0.1:8000 with the golden example (needs the frozen bundle).
+demo: web
+	uv run python -m tests.e2e.golden_server --port 8000
 
 # Wipes the gitignored local cache of public base tables (DECISIONS D-004).
 clean-data:

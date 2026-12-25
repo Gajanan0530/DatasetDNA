@@ -20,3 +20,39 @@ jobs:
         run: make lint
       - name: Test
         run: make test
+
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Install
+        run: |
+          uv sync --locked
+          cd web && npm ci
+      - name: Lint, typecheck and unit tests
+        working-directory: web
+        run: npm run lint && npm test
+      - name: Build
+        working-directory: web
+        run: npm run build
+      - name: Browser
+        working-directory: web
+        run: npx playwright install --with-deps chromium
+      - name: Playwright and accessibility
+        working-directory: web
+        run: npx playwright test
+      - name: Report on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: web/playwright-report
+          retention-days: 7

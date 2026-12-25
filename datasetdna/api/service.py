@@ -487,9 +487,16 @@ def graph_out(
                 for x in g.siblings
             ),
         ]
+        # One link per pair, the most specific: parent, then sibling, then related.
+        rank = {"parent": 0, "sibling": 1, "related": 2}
+        best: dict[tuple[str, str], s.MapLinkOut] = {}
+        for x in raw:
+            k = (min(x.source, x.target), max(x.source, x.target))
+            if k not in best or rank[x.kind] < rank[best[k].kind]:
+                best[k] = x
         links = [
             x
-            for x in raw
+            for x in best.values()
             if x.source in keep
             and x.target in keep
             and (kind == "all" or x.kind == kind)

@@ -50,7 +50,17 @@ def test_dry_run_writes_nothing(
 def test_stats_on_an_empty_folder(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert cli.main(["stats", "--work-dir", str(tmp_path)]) == 0
     out = json.loads(capsys.readouterr().out)
-    assert out == {"work_dir": str(tmp_path)}
+    assert out == {"work_dir": str(tmp_path), "feedback": 0}
+
+
+def test_stats_counts_feedback(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    from datasetdna.api.feedback import FeedbackStore
+
+    work = tmp_path / "crawl"
+    work.mkdir()
+    FeedbackStore(tmp_path / "feedback.sqlite").record("x:1", "x:2", "wrong", "SIBLING", None)
+    assert cli.main(["stats", "--work-dir", str(work)]) == 0
+    assert json.loads(capsys.readouterr().out)["feedback"] == 1
 
 
 def test_no_command_prints_help(capsys: pytest.CaptureFixture[str]) -> None:
@@ -66,4 +76,4 @@ def test_stats_result_leaves_out_the_machine_path(
         "datasetdna.results.write_result", lambda name, out, **k: saved.update(name=name, out=out)
     )
     assert cli.main(["stats", "--work-dir", str(tmp_path), "--result", "x"]) == 0
-    assert saved == {"name": "x", "out": {}}
+    assert saved == {"name": "x", "out": {"feedback": 0}}

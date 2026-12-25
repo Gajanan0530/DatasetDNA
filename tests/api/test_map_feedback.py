@@ -27,6 +27,8 @@ def test_graph_whole_and_filtered(client: FlaskClient) -> None:
     assert {n.id for n in g.nodes} == {"fake:a", "fake:b", "fake:c"} and not g.truncated
     ids = {n.id for n in g.nodes}
     assert g.links and all(x.source in ids and x.target in ids for x in g.links)
+    pairs = [frozenset((x.source, x.target)) for x in g.links]
+    assert len(pairs) == len(set(pairs))  # one link per pair
     assert all(x.kind == "parent" for x in graph(client, "?type=parent").links)
     assert graph(client, "?min_confidence=1").links == []
     assert graph(client, "?hub=nope").nodes == []
@@ -136,3 +138,22 @@ def test_rate_limit_clock() -> None:
     t[0] = 5.0
     with pytest.raises(TooSoonError):
         store.record("b", "a", "right", "SIBLING", None)
+
+
+def test_one_link_per_pair_most_specific_wins(index_dir: Path) -> None:
+    from datasetdna.api import service
+    from datasetdna.graph.schema import SiblingPair, UndirectedLink
+
+    ctx = service.load_context(index_dir)
+    assert ctx.graph is not None
+    a, b = sorted(ctx.metas)[:2]
+    g = ctx.graph.model_copy(
+        update={
+            "parents": [],
+            "undirected": [UndirectedLink(a=a, b=b, p_related=0.9, edge_type="SIBLING")],
+            "siblings": [SiblingPair(a=a, b=b, confidence=0.8, reason="model_sibling")],
+        }
+    )
+    ctx2 = service.Context(ctx.sketches, ctx.metas, ctx.edges, g, ctx.build)
+    links = service.graph_out(ctx2).links
+    assert [(x.kind, x.confidence) for x in links] == [("sibling", 0.8)]

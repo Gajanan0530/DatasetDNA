@@ -378,3 +378,9 @@ The owner approved the Phase 6 plan and chose:
 
 ### D-073: Phase 9 approved (owner, 2026-12-24)
 - The owner approved Phase 9 (API and upload mode) on 2026-12-24. Carried forward: a deployment salt, authentication and rate limits are Phase 11 decisions (`docs/API.md`, Known limits and Privacy).
+
+### D-074: Phase 10 plan: web UI (owner, 2026-12-25)
+- **Feedback:** stored locally in SQLite (`data/cache/feedback.sqlite`): the pair, what was shown, the click and a time. No account, IP address, cookie or free text. `datasetdna stats` and `GET /api/stats` count the clicks. Never used for training without a new decision.
+- **Screenshots for review:** from the Phase 8 crawl index (96 OpenML tables), plus one golden-example lookup. The crawl index has no link below 0.6, so the low-confidence and empty-index screenshots come from the test fixture and are named so.
+- **Low confidence:** below 0.6, one UI constant. It changes only how a link looks.
+- Assistant choices within that: `GET /api/graph` for the map (one link per pair, the most specific: parent, then sibling, then related; capped at 2,000 tables); Flask serves the built UI; react-router 7 and vitest 5, because the versions first installed had published security advisories (`npm audit` is clean); one `playwright-core` (1.63) shared with axe through an npm override.

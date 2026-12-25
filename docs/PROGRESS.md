@@ -482,3 +482,11 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Exit gate:** contract tests pass; the golden example works end to end through the API: A is the root with B and D as children and B and D as siblings; B's relatives are A (parent) and D (sibling); looking up B's file and B's local sketch against an index without B gives A as parent and D as sibling, and leaves the index and the temp folder unchanged.
 - Manual check on the Phase 8 crawl index with the frozen model: 96 tables, 214 pairs, `GET /api/datasets/openml:62/relatives` shows BNG(zoo) as zoo's parent, the known wrong-way error (NEGATIVE_RESULTS, Phase 8).
 - **Phase 9 approved by the owner (2026-12-24, D-073).**
+
+## Phase 10: web UI (branch `Caesar/phase-10-ui`)
+- Plan approved 2026-12-25 (D-074): local SQLite feedback, screenshots from the Phase 8 crawl index plus a golden lookup, low confidence below 0.6. No owner loop: `web/` and the API additions are assistant files.
+- API additions (assistant): `GET /api/graph` (the map, with filters), `POST /api/feedback` (`datasetdna/api/feedback.py`), a feedback count in `GET /api/stats`, Flask serving `web/dist` with a router fallback. 13 new API tests.
+- UI (assistant): `web/`: home (search, upload of a file or a local sketch, coverage line), result page (summary, family tree, relatives list, "checked, not linked", evidence panel with confidence bar, why this direction, column mapping, feedback), lookup result, map with filters and a table view; every empty, error and low-confidence state. `docs/UI.md`.
+- Tests: 22 Vitest unit tests; Playwright: 16 UI tests and 22 axe accessibility tests (every page, light and dark, no serious or critical violation), on fixture servers with no network or bundle. CI has a second job, `web`.
+- Two bugs found by the browser tests and fixed: a sibling-by-shared-parent link was shown as "not related" (the model's own pair verdict), and the skip link could not be reached by keyboard on first load (NEGATIVE_RESULTS).
+- **Exit gate:** Playwright tests pass and accessibility checks are done. Screenshots for the owner's review: `docs/screenshots/` (9 images).

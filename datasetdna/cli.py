@@ -171,6 +171,9 @@ def run_stats(args: argparse.Namespace) -> dict[str, Any]:
             g = graphs.latest_graph()
             out["edges"] = len(graphs.edges())
             out["graph"] = graph_shape(g) if g is not None else None
+    from datasetdna.api.feedback import FeedbackStore
+
+    out["feedback"] = FeedbackStore(folder.parent / "feedback.sqlite").count()  # D-074
     return out
 
 
