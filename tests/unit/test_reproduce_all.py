@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from eval import reproduce_all as ra
 
 
@@ -70,3 +72,15 @@ def test_each_benchmark_is_rebuilt_from_the_registry_it_was_frozen_with() -> Non
     assert set(ra.OWN_CODE) | {s[s.index("--version") + 1] for s in stage.steps} == set(
         ra.BENCHMARKS
     )
+
+
+def test_a_known_hand_edit_is_reported_not_hidden(monkeypatch: pytest.MonkeyPatch) -> None:
+    path = "results/phase1_spot_check_v2.md"
+    committed = b"<!-- provenance: a -->\n# Phase 1 spot check: 30 benchmark pairs (v2)\nrow\n"
+    monkeypatch.setattr(ra, "committed", lambda p: committed)
+    rebuilt = b"<!-- provenance: b -->\n# Phase 1 spot check: 30 benchmark pairs\nrow\n"
+    out = ra.compare_markdown(path, rebuilt)
+    assert out["status"] == "identical_apart_from_known_edits"
+    assert out["edits"] == ["# Phase 1 spot check: 30 benchmark pairs (v2)"]
+    assert ra.compare_markdown(path, rebuilt + b"extra\n")["status"] == "differs"
+    assert ra.compare_markdown("results/other.md", rebuilt)["status"] == "differs"

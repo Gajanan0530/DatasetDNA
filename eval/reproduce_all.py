@@ -366,6 +366,33 @@ def no_stamp(data: bytes) -> bytes:
     return b"\n".join(x for x in data.split(b"\n") if not x.startswith(b"<!-- provenance:"))
 
 
+# Lines edited by hand after a script wrote the file, before it was committed. Reported,
+# never hidden: the file is "identical apart from known edits" (NEGATIVE_RESULTS, Phase 11).
+KNOWN_EDITS: dict[str, list[tuple[bytes, bytes]]] = {
+    "results/phase1_spot_check_v2.md": [
+        (
+            b"# Phase 1 spot check: 30 benchmark pairs\n",
+            b"# Phase 1 spot check: 30 benchmark pairs (v2)\n",
+        )
+    ],
+}
+
+
+def compare_markdown(path: str, rebuilt: bytes) -> dict[str, Any]:
+    new, old = no_stamp(rebuilt), no_stamp(committed(path))
+    if new == old:
+        return {"status": "identical"}
+    edits = KNOWN_EDITS.get(path, [])
+    for script_line, committed_line in edits:
+        new = new.replace(script_line, committed_line, 1)
+    if edits and new == old:
+        return {
+            "status": "identical_apart_from_known_edits",
+            "edits": [c.decode().strip() for _, c in edits],
+        }
+    return {"status": "differs"}
+
+
 def compare_json(path: str) -> dict[str, Any]:
     old = json.loads(committed(path))["result"]
     new = json.loads((REPO_ROOT / path).read_text(encoding="utf-8"))["result"]
@@ -417,11 +444,8 @@ def compare(written_since: float) -> dict[str, Any]:
         if p.startswith("results/") and p.endswith(".json"):
             files[p] = compare_json(p) if rebuilt else {"status": "not_written"}
         elif p.startswith("results/") and p.endswith(".md"):
-            same = no_stamp(full.read_bytes()) == no_stamp(committed(p))
             files[p] = (
-                {"status": "identical" if same else "differs"}
-                if rebuilt
-                else {"status": "not_written"}
+                compare_markdown(p, full.read_bytes()) if rebuilt else {"status": "not_written"}
             )
         elif full.read_bytes() != committed(p):
             files[p] = {"status": "differs", "differs_at": ["bytes"]}
