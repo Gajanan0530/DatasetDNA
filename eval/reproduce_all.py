@@ -203,7 +203,8 @@ def build_with_own_code(version: str) -> dict[str, Any]:
         git("worktree", "remove", "--force", str(tree))
     git("worktree", "add", "--detach", str(tree), sha)
     try:
-        shutil.rmtree(tree / "benchmark" / "manifests" / version)  # its frozen copy
+        # Its frozen copy, if that commit has one (v1 was committed after it was built).
+        shutil.rmtree(tree / "benchmark" / "manifests" / version, ignore_errors=True)
         env = {
             **os.environ,
             "DATASETDNA_DATA_CACHE_DIR": str(load_settings().data_cache_dir),
