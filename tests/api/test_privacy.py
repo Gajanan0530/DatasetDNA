@@ -68,6 +68,7 @@ def every_response(client: FlaskClient) -> list[tuple[str, Any]]:
         get(f"/api/edges/{a}/{b}")
     for f in families - {None}:
         get(f"/api/families/{f}")
+    get("/api/graph")
     b = hub_tables()["b"]
     r = client.post(
         "/api/lookup",

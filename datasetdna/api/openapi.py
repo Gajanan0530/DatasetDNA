@@ -34,7 +34,7 @@ class Route:
     response: type[BaseModel]
     params: tuple[Param, ...] = ()
     errors: tuple[int, ...] = ()
-    body: str = ""  # "" | lookup
+    body: str = ""  # "" | lookup | feedback
 
     @property
     def flask_rule(self) -> str:
@@ -98,6 +98,31 @@ ROUTES: tuple[Route, ...] = (
         (404,),
     ),
     Route(
+        "get",
+        "/api/graph",
+        "graph",
+        "The whole lineage graph for the map, after filters",
+        s.GraphOut,
+        (
+            Param("hub", "query", description="only this hub", required=False),
+            Param("type", "query", description="parent, related, sibling or all", required=False),
+            Param("min_confidence", "query", "number", "0 to 1 (default 0)", required=False),
+            Param(
+                "family_min", "query", "integer", "smallest family size (default 1)", required=False
+            ),
+        ),
+        (400,),
+    ),
+    Route(
+        "post",
+        "/api/feedback",
+        "feedback",
+        "Rate a link: right, wrong or not sure. Stores the pair, what was shown and the click.",
+        s.FeedbackOut,
+        errors=(400, 404, 429),
+        body="feedback",
+    ),
+    Route(
         "post",
         "/api/lookup",
         "lookup",
@@ -109,7 +134,12 @@ ROUTES: tuple[Route, ...] = (
     ),
 )
 
-_MODELS: tuple[type[BaseModel], ...] = (*{r.response for r in ROUTES}, s.ErrorOut, s.LookupSketchIn)
+_MODELS: tuple[type[BaseModel], ...] = (
+    *{r.response for r in ROUTES},
+    s.ErrorOut,
+    s.LookupSketchIn,
+    s.FeedbackIn,
+)
 _REF = "#/components/schemas/{model}"
 
 
@@ -140,6 +170,8 @@ def _operation(r: Route) -> dict[str, Any]:
             }
             for p in r.params
         ]
+    if r.body == "feedback":
+        op["requestBody"] = {"required": True, "content": _json(s.FeedbackIn)}
     if r.body == "lookup":
         op["requestBody"] = {
             "required": True,

@@ -49,6 +49,7 @@ class StatsOut(_Out):
     parent_links: int = Field(ge=0)
     families_with_2_or_more: int = Field(ge=0)
     graph_build: int | None
+    feedback: int = Field(default=0, ge=0, description="feedback clicks stored")
 
 
 class DatasetOut(_Out):
@@ -189,3 +190,60 @@ class LookupOut(_Out):
     candidates_checked: int = Field(ge=0)
     relatives: RelativesOut
     edges: list[EdgeOut] = Field(description="the verdicts on the upload's linked pairs")
+
+
+# --------------------------------------------------------------------------- the map
+
+LinkKind = Literal["parent", "related", "sibling"]
+
+
+class MapNodeOut(_Out):
+    id: str
+    name: str
+    hub: str
+    family_id: str | None
+    family_size: int = Field(ge=1)
+
+
+class MapLinkOut(_Out):
+    source: str = Field(description="the parent for parent links, else the smaller id")
+    target: str
+    kind: LinkKind
+    confidence: float = Field(ge=0.0, le=1.0)
+    direction_source: DirectionSource | None = None
+
+
+class GraphOut(_Out):
+    """The whole lineage graph after the filters, for the global map."""
+
+    nodes: list[MapNodeOut]
+    links: list[MapLinkOut]
+    total_nodes: int = Field(ge=0, description="nodes that passed the filters, before the cap")
+    truncated: bool
+
+
+# --------------------------------------------------------------------------- feedback
+
+
+class FeedbackShownIn(BaseModel):
+    """What the page showed when the button was clicked."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    edge_type: EdgeType
+    parent: str | None = None
+
+
+class FeedbackIn(BaseModel):
+    """One click on "right link", "wrong link" or "not sure". No free text, by design."""
+
+    model_config = ConfigDict(extra="forbid")
+
+    a: str = Field(min_length=1, max_length=200)
+    b: str = Field(min_length=1, max_length=200)
+    verdict: Literal["right", "wrong", "unsure"]
+    shown: FeedbackShownIn
+
+
+class FeedbackOut(_Out):
+    stored: bool

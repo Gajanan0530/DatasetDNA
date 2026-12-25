@@ -146,7 +146,7 @@ def search(ctx: Context, q: str = "", limit: int = DEFAULT_SEARCH_LIMIT) -> s.Da
     )
 
 
-def stats(ctx: Context) -> s.StatsOut:
+def stats(ctx: Context, feedback: int = 0) -> s.StatsOut:
     hubs: dict[str, int] = {}
     for tid in ctx.metas:
         hub = str(ctx.metas[tid].get("hub", tid.split(":", 1)[0]))
@@ -160,6 +160,7 @@ def stats(ctx: Context) -> s.StatsOut:
         parent_links=0 if g is None else len(g.parents),
         families_with_2_or_more=0 if g is None else sum(len(f.members) >= 2 for f in g.families),
         graph_build=ctx.build,
+        feedback=feedback,
     )
 
 
@@ -433,3 +434,90 @@ def lookup(
         relatives=relatives(mini, UPLOAD_ID),
         edges=[edge_out(mini, e.a, e.b) for e in sorted(linked, key=lambda e: -e.p_related)],
     )
+
+
+# --------------------------------------------------------------------------- the map
+
+MAX_MAP_NODES = 2000
+LINK_KINDS = ("parent", "related", "sibling")
+
+
+def graph_out(
+    ctx: Context,
+    *,
+    hub: str = "",
+    kind: str = "all",
+    min_confidence: float = 0.0,
+    family_min: int = 1,
+    max_nodes: int = MAX_MAP_NODES,
+) -> s.GraphOut:
+    """The whole graph after the filters. Nodes are kept by hub and family size; links
+    by kind and confidence, between kept nodes only."""
+    g = ctx.graph
+    fam_of = family_of(g)
+    size = {} if g is None else {f.id: len(f.members) for f in g.families}
+    kept = [
+        tid
+        for tid in sorted(ctx.metas)
+        if (not hub or str(ctx.metas[tid].get("hub", "")) == hub)
+        and size.get(fam_of.get(tid, ""), 1) >= family_min
+    ]
+    total = len(kept)
+    kept = kept[:max_nodes]
+    keep = set(kept)
+    links: list[s.MapLinkOut] = []
+    if g is not None:
+        raw: list[s.MapLinkOut] = [
+            *(
+                s.MapLinkOut(
+                    source=p.parent,
+                    target=p.child,
+                    kind="parent",
+                    confidence=p.confidence,
+                    direction_source=p.direction_source,
+                )
+                for p in g.parents
+            ),
+            *(
+                s.MapLinkOut(source=u.a, target=u.b, kind="related", confidence=u.p_related)
+                for u in g.undirected
+            ),
+            *(
+                s.MapLinkOut(source=x.a, target=x.b, kind="sibling", confidence=x.confidence)
+                for x in g.siblings
+            ),
+        ]
+        links = [
+            x
+            for x in raw
+            if x.source in keep
+            and x.target in keep
+            and (kind == "all" or x.kind == kind)
+            and x.confidence >= min_confidence
+        ]
+    nodes = [
+        s.MapNodeOut(
+            id=t,
+            name=ctx.name(t),
+            hub=str(ctx.metas[t].get("hub", t.split(":", 1)[0])),
+            family_id=fam_of.get(t),
+            family_size=size.get(fam_of.get(t, ""), 1),
+        )
+        for t in kept
+    ]
+    return s.GraphOut(nodes=nodes, links=links, total_nodes=total, truncated=total > len(kept))
+
+
+# --------------------------------------------------------------------------- feedback
+
+
+def check_feedback(ctx: Context, fb: s.FeedbackIn) -> None:
+    """A click must name a pair this index scored, or the upload and an indexed table."""
+    if UPLOAD_ID in (fb.a, fb.b):
+        other = fb.b if fb.a == UPLOAD_ID else fb.a
+        if other not in ctx.metas:
+            raise NotFoundError(other)
+    elif pipeline.pair_key(fb.a, fb.b) not in ctx.edges:
+        raise NotFoundError(f"{fb.a} {fb.b}")
+    if fb.shown.parent not in (None, fb.a, fb.b):
+        raise ValueError("shown.parent must be one of the pair, or empty")

@@ -22,6 +22,7 @@ from werkzeug.exceptions import HTTPException
 
 from datasetdna.api import openapi, service
 from datasetdna.api import schemas as s
+from datasetdna.api.feedback import FeedbackStore, TooSoonError
 from datasetdna.api.upload import UploadError, parse_sketch, remove_stale_tmp, sketch_upload
 from datasetdna.config import Settings, load_settings
 from datasetdna.graph.schema import SCHEMA_VERSION
@@ -39,6 +40,8 @@ class ApiConfig:
     settings: Settings | None = None
     tmp_root: Path | None = None
     max_upload_mb: float = DEFAULT_MAX_UPLOAD_MB
+    feedback_path: Path | None = None  # default: feedback.sqlite beside the index folder
+    web_dist: Path | None = None  # the built UI (web/dist); served at / when present
 
 
 class ApiError(Exception):
@@ -88,6 +91,7 @@ def create_app(cfg: ApiConfig) -> Flask:
     app.config["MAX_CONTENT_LENGTH"] = int(cfg.max_upload_mb * 1_000_000)
     app.json.sort_keys = False  # type: ignore[attr-defined]
     index = _Index(cfg.work_dir)
+    feedback_store = FeedbackStore(cfg.feedback_path or cfg.work_dir.parent / "feedback.sqlite")
     removed = remove_stale_tmp(tmp_root)
     if removed:
         log.warning("removed_stale_upload_folders", extra={"n": removed})
@@ -112,7 +116,7 @@ def create_app(cfg: ApiConfig) -> Flask:
     @app.errorhandler(HTTPException)
     def _http(e: HTTPException) -> tuple[Response, int]:
         code = e.code or 500
-        names = {404: "not_found", 405: "method_not_allowed", 413: "too_large"}
+        names = {404: "not_found", 405: "method_not_allowed", 413: "too_large", 429: "too_many"}
         message = {
             404: "no such endpoint",
             413: f"the upload is larger than {cfg.max_upload_mb:g} MB",
@@ -138,7 +142,7 @@ def create_app(cfg: ApiConfig) -> Flask:
         )
 
     def stats() -> Response:
-        return _ok(service.stats(ctx()))
+        return _ok(service.stats(ctx(), feedback_store.count()))
 
     def datasets() -> Response:
         raw = request.args.get("limit", str(service.DEFAULT_SEARCH_LIMIT))
@@ -157,6 +161,50 @@ def create_app(cfg: ApiConfig) -> Flask:
 
     def family(family_id: str) -> Response:
         return _ok(service.family_out(ctx(), family_id))
+
+    def graph() -> Response:
+        args = request.args
+        kind = args.get("type", "all")
+        if kind not in ("all", *service.LINK_KINDS):
+            raise ApiError(400, "bad_request", "type must be parent, related, sibling or all")
+        try:
+            min_conf = float(args.get("min_confidence", "0"))
+            fam_min = int(args.get("family_min", "1"))
+        except ValueError:
+            raise ApiError(
+                400, "bad_request", "min_confidence and family_min must be numbers"
+            ) from None
+        if not (0.0 <= min_conf <= 1.0) or fam_min < 1:
+            raise ApiError(400, "bad_request", "min_confidence is 0 to 1; family_min at least 1")
+        return _ok(
+            service.graph_out(
+                ctx(),
+                hub=args.get("hub", ""),
+                kind=kind,
+                min_confidence=min_conf,
+                family_min=fam_min,
+            )
+        )
+
+    def feedback() -> Response:
+        try:
+            fb = s.FeedbackIn.model_validate(request.get_json(silent=True))
+        except ValidationError:
+            raise ApiError(
+                400, "bad_request", "send {a, b, verdict, shown: {edge_type, parent}}"
+            ) from None
+        try:
+            service.check_feedback(ctx(), fb)
+        except ValueError as exc:
+            raise ApiError(400, "bad_request", str(exc)) from None
+        try:
+            feedback_store.record(fb.a, fb.b, fb.verdict, fb.shown.edge_type, fb.shown.parent)
+        except TooSoonError:
+            raise ApiError(
+                429, "too_many", "this link was just rated; try again in a few seconds"
+            ) from None
+        log.info("feedback", extra={"verdict": fb.verdict})
+        return _ok(s.FeedbackOut(stored=True))
 
     def lookup() -> Response:
         if cfg.scorer is None:
@@ -194,13 +242,39 @@ def create_app(cfg: ApiConfig) -> Flask:
         "relatives": relatives,
         "edge": edge,
         "family": family,
+        "graph": graph,
+        "feedback": feedback,
         "lookup": lookup,
     }
     for r in openapi.ROUTES:
         app.add_url_rule(r.flask_rule, r.endpoint, views[r.endpoint], methods=[r.method.upper()])
     app.add_url_rule("/api/openapi.json", "openapi", openapi_json, methods=["GET"])
     app.add_url_rule("/api/docs", "docs", docs, methods=["GET"])
+    dist = cfg.web_dist
+    if dist is not None and (dist / "index.html").is_file():
+        _serve_ui(app, dist)
     return app
+
+
+def _serve_ui(app: Flask, dist: Path) -> None:
+    """Serve the built UI at /: real files from ``dist``, every other non-API path gets
+    ``index.html`` so the browser's router can handle it."""
+    from flask import send_from_directory
+
+    root = dist.resolve()
+
+    def ui(path: str = "") -> Response:
+        if path.startswith("api/"):
+            raise service.NotFoundError(path)
+        target = (root / path).resolve()
+        if path and target.is_file() and root in target.parents:
+            return send_from_directory(root, path)
+        resp = send_from_directory(root, "index.html")
+        resp.headers["Cache-Control"] = "no-cache"
+        return resp
+
+    app.add_url_rule("/", "ui_root", ui, methods=["GET"])
+    app.add_url_rule("/<path:path>", "ui", ui, methods=["GET"])
 
 
 def default_config(work_dir: Path | None = None) -> ApiConfig:
@@ -214,4 +288,5 @@ def default_config(work_dir: Path | None = None) -> ApiConfig:
     except (FileNotFoundError, ValueError, AssertionError) as exc:
         log.warning("model_not_loaded", extra={"error": type(exc).__name__})
         scorer = None
-    return ApiConfig(work_dir=folder, scorer=scorer, settings=settings)
+    dist = Path(__file__).resolve().parents[2] / "web" / "dist"
+    return ApiConfig(work_dir=folder, scorer=scorer, settings=settings, web_dist=dist)

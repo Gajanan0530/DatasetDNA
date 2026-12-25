@@ -153,3 +153,23 @@ def test_docs_page_has_no_scripts(client: FlaskClient) -> None:
     r = client.get("/api/docs")
     page = r.get_data(as_text=True)
     assert r.status_code == 200 and "/api/lookup" in page and "<script" not in page.lower()
+
+
+def test_the_built_ui_is_served_with_a_router_fallback(index_dir: Path, tmp_path: Path) -> None:
+    dist = tmp_path / "dist"
+    (dist / "assets").mkdir(parents=True)
+    (dist / "index.html").write_text("<!doctype html><div id=root></div>", encoding="utf-8")
+    (dist / "assets" / "app.js").write_text("console.log(1)", encoding="utf-8")
+    (tmp_path / "secret.txt").write_text("outside", encoding="utf-8")
+    app = create_app(ApiConfig(work_dir=index_dir, tmp_root=tmp_path / "t", web_dist=dist))
+    with app.test_client() as c:
+        assert "id=root" in c.get("/").get_data(as_text=True)
+        assert "id=root" in c.get("/dataset/fake:a").get_data(as_text=True)  # router path
+        assert c.get("/assets/app.js").get_data(as_text=True) == "console.log(1)"
+        assert "outside" not in c.get("/../secret.txt").get_data(as_text=True)
+        assert c.get("/api/nope").status_code == 404  # the API keeps its own 404
+        assert c.get("/api/stats").status_code == 200
+
+
+def test_no_ui_without_a_build(client: FlaskClient) -> None:
+    assert client.get("/").status_code == 404
