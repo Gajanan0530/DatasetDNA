@@ -22,7 +22,7 @@ A test pair whose tables could not be sketched has no features. It is counted, a
 scored as the most cautious answer: unrelated, direction undecided, no labels.
 
 Pair-level predictions go to gitignored `data/cache/experiments/phase5_test/` for
-the error analysis (`eval/phase5_errors.py`).
+the error analysis (`eval/phase5_errors.py`), also by an identical rerun.
 """
 
 from __future__ import annotations
@@ -357,9 +357,11 @@ def main(argv: Sequence[str] | None = None) -> None:
         if _strip(committed) != json.loads(json.dumps(result, sort_keys=True)):
             raise SystemExit("the rerun does not reproduce results/phase5_test.json")
         print("reproduced: results/phase5_test.json")
-        return
+    # Saved only once the result is final or proved identical: a fresh clone has no
+    # cache, and the error analysis reads these.
     predictions_path().write_text(json.dumps(predictions, sort_keys=True), encoding="utf-8")
-    print(write_result(RESULT_NAME, result, provenance=provenance))
+    if not args.rerun_identical:
+        print(write_result(RESULT_NAME, result, provenance=provenance))
 
 
 if __name__ == "__main__":

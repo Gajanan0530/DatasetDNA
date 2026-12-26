@@ -90,3 +90,38 @@ def test_hidden_copies_are_skipped() -> None:
     keys = tc.hidden_keys(pairs)
     assert all(k.endswith(HIDDEN_SUFFIX) for k in keys)
     assert len(keys) == len({p.b.key() for p in pairs if p.edge == "PARENT_OF"})
+
+
+def _fake_run(monkeypatch: pytest.MonkeyPatch, tmp_path: Path, result: dict[str, float]) -> Path:
+    preds = tmp_path / "predictions.json"
+    monkeypatch.setattr(tr5, "run", lambda: (result, {"p1": 0.9}))
+    monkeypatch.setattr(tr5, "predictions_path", lambda: preds)
+    monkeypatch.setattr(tr5, "stamp", lambda: {})
+    monkeypatch.setattr(tr5, "configure_logging", lambda: None)
+    return preds
+
+
+def test_identical_rerun_saves_its_predictions(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    """A fresh clone has no predictions cache; the error analysis needs it."""
+    import json
+
+    committed = tmp_path / "phase5_test.json"
+    committed.write_text(json.dumps({"result": {"f1": 0.5}}), encoding="utf-8")
+    monkeypatch.setattr(tr5, "result_path", lambda *a: committed)
+    preds = _fake_run(monkeypatch, tmp_path, {"f1": 0.5})
+    tr5.main(["--rerun-identical"])
+    assert json.loads(preds.read_text(encoding="utf-8")) == {"p1": 0.9}
+
+
+def test_a_differing_rerun_saves_nothing(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    import json
+
+    committed = tmp_path / "phase5_test.json"
+    committed.write_text(json.dumps({"result": {"f1": 0.5}}), encoding="utf-8")
+    monkeypatch.setattr(tr5, "result_path", lambda *a: committed)
+    preds = _fake_run(monkeypatch, tmp_path, {"f1": 0.6})
+    with pytest.raises(SystemExit, match="does not reproduce"):
+        tr5.main(["--rerun-identical"])
+    assert not preds.exists()
