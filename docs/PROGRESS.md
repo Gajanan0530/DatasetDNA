@@ -505,7 +505,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Security audit** (`results/phase11_security_audit.json`): all 7 checks pass (Python and web dependencies, tracked data, large files, secrets over 252 commits, privacy tests 15 passed, crawl index). 23 ruff security findings: 21 in assistant files (explained in `docs/SECURITY.md`), 2 in owner files (`table_sketch.py:183` assert, `train.py:352` pickle load), reported to the owner, not changed.
 - **`make demo` from the fresh clone:** after the rebuild, the clone's tracked files were restored and `make demo` built the UI and served the golden example: `/api/health` reported the model loaded and 3 tables indexed, and `/` served the UI.
 
-## Phase 12: write-up and release (branch `Caesar/phase-12-release`), approved 2026-12-26 (D-084); tagged v1.0 on `main`
+## Phase 12: write-up and release (branch `Caesar/phase-12-release`), approved 2026-12-26 (D-084); `main` created from it; the v1.0 tag is pushed by the owner (the session could not push tags)
 - Plan approved 2026-12-26 (D-081). D-082: the release package includes OpenML "Public" tables (owner, overriding D-018 for the release only). D-083: what the AI_USAGE test checks.
 - **Exit gate check:** `eval/trace_numbers.py` (`make trace`) and `tests/unit/test_trace_numbers.py`: every measured number in `README.md`, `docs/WRITEUP.md` and `docs/CLAIMS.md` sits beside a `results/` link and matches it. Result: 0 untraced numbers.
 - **README** rewritten: the problem, outputs, quick start, the ten layers, traced results tables for Phases 3 to 8 and 11, related work from verified sources, limits, who wrote what.

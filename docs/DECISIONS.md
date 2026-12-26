@@ -441,5 +441,5 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 - The number tracer matches a printed number against every value in the linked file, so a number can pass by coincidence. The README, CLAIMS and WRITEUP numbers were also checked by hand against the exact fields; sums not stored in any result were removed.
 
 ### D-084: Phase 12 approved; v1.0 (owner, 2026-12-26)
-- The owner approved Phase 12 (write-up and release) on 2026-12-26: `make trace` reports no untraced number, and CI is green on all jobs. `main` is created from the final Phase 12 commit and tagged `v1.0`.
+- The owner approved Phase 12 (write-up and release) on 2026-12-26: `make trace` reports no untraced number, and CI is green on all jobs. `main` is created from the final Phase 12 commit. The session could not push the `v1.0` tag (the connection was cut on every try while branch pushes worked), so the owner creates and pushes it.
 - Still open, the owner's to do: review `docs/CLAIMS.md` row by row (it stays marked as a draft until then), rewrite `docs/WRITEUP.md` in their own words, choose a code licence (no LICENSE file yet), make `main` the default branch and publish the GitHub release with the package attached.
