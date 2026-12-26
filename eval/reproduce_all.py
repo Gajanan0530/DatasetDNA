@@ -716,6 +716,11 @@ def logged_steps(stamps: Path) -> list[dict[str, Any]]:
     return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(stamps.glob("*.done"))]
 
 
+def portable(command: str, root: Path = REPO_ROOT) -> str:
+    """A logged command with paths relative to the clone, so no machine path is committed."""
+    return command.replace(f"{root}{os.sep}", "").replace(str(root), ".")
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--plan-only", action="store_true", help="measure the downloads and stop")
@@ -749,6 +754,9 @@ def main(argv: Sequence[str] | None = None) -> None:
             run_stage(st, log)
     else:
         log = logged_steps(stamp_dir())
+    for e in log:
+        if "command" in e:
+            e["command"] = portable(e["command"])
     report = {
         "head": git("rev-parse", "HEAD").strip(),
         "python": sys.version.split()[0],

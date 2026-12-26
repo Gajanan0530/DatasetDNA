@@ -198,3 +198,13 @@ def test_compare_only_reads_the_finished_steps_back(tmp_path: Path) -> None:
     (tmp_path / "phase5.2.done").write_text(json.dumps({"command": "a --rerun-identical"}))
     (tmp_path / "started").write_text("1.0")
     assert ra.logged_steps(tmp_path) == [{"command": "a --rerun-identical"}]
+
+
+def test_logged_commands_hold_no_machine_path() -> None:
+    root = Path("/home/someone/clone")
+    cmd = f"benchmark.build_benchmark --manifest-root {root}/data/cache/m --registry x.yaml"
+    assert (
+        ra.portable(cmd, root)
+        == "benchmark.build_benchmark --manifest-root data/cache/m --registry x.yaml"
+    )
+    assert ra.portable(f"x --dir {root}", root) == "x --dir ."
