@@ -492,7 +492,7 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **Exit gate:** Playwright tests pass and accessibility checks are done. Screenshots for the owner's review: `docs/screenshots/` (9 images).
 - **Phase 10 approved by the owner (2026-12-25, D-075).**
 
-## Phase 11: hardening (branch `Caesar/phase-11-hardening`)
+## Phase 11: hardening (branch `Caesar/phase-11-hardening`), approved 2026-12-26 (D-079)
 - Plan approved 2026-12-25 (D-076). No owner loop: every Phase 11 file is an assistant file. Downloads: a hard stop at 2.2 GB (the owner raised it from about 1.2 GB before any download, after the assistant corrected its UCI estimate).
 - `make reproduce` (`eval/reproduce_all.py`): measures the downloads first, then rebuilds Phases 1 to 7 in resumable stages from a fresh clone and compares every tracked file with git. The Phase 8 crawl results and the two registry summaries are listed as not reproduced (D-076). A byte ledger shared by every process stops downloads at the budget.
 - Docker: `Dockerfile`, `compose.yaml`, `.dockerignore`. Waitress, non-root, read-only, health check, port on 127.0.0.1 only. Built and checked in this container (healthy, UI served, uid 10001, read-only filesystem), and in CI's `docker` job.

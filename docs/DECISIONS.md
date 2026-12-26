@@ -414,3 +414,7 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 - **`identical_apart_from_known_edits`** (`phase1_spot_check_v2.md`): the one hand-edited title line.
 - **`identical_by_rerun_check`** (`phase5_test.json`): only if the run's log shows `phase5_test_run --rerun-identical` passed. The file is never rewritten (D-049).
 - Placeholder files such as `results/.gitkeep` are not results. Logged commands are stored with paths relative to the clone.
+
+### D-079: Phase 11 approved (owner, 2026-12-26)
+- The owner approved Phase 11 (hardening) on 2026-12-26: the fresh clone reproduces every rebuildable result (`results/phase11_reproduce.json`, D-078), and CI is green on Ubuntu, Windows and macOS.
+- Open: whether to update the committed Phase 3 numbers to the full corpus with `openml:42705` (which would also update D-038 and the docs that quote them). Until the owner decides, the committed numbers stay as they are. Also open: the two ruff findings in owner files (`table_sketch.py:183`, `train.py:352`), the owner's call.
