@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:151",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:151",
+   "hub": "openml",
+   "id": "openml:151",
+   "licence": "Public",
+   "n_cols": 9,
+   "n_rows": 45312,
+   "name": "electricity",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/151",
+   "upload_date": "2014-04-10"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:151"
+ ],
+ "siblings": []
+}

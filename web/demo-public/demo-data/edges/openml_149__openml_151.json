@@ -1,0 +1,18 @@
+{
+ "a": "openml:149",
+ "a_name": "CovPokElec",
+ "b": "openml:151",
+ "b_name": "electricity",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9955672611603152,
+ "p_related": 0.0003612815470148736,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

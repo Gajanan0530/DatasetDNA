@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:26",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:26",
+   "hub": "openml",
+   "id": "openml:26",
+   "licence": "Public",
+   "n_cols": 9,
+   "n_rows": 12960,
+   "name": "nursery",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/26",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:26"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,31 @@
+{
+ "checked_not_linked": 14,
+ "children": [],
+ "id": "openml:25",
+ "parents": [
+  {
+   "confidence": 0.9811924996356715,
+   "direction_source": "model",
+   "id": "openml:121",
+   "labels": [
+    "ROW_SUBSET",
+    "NUMERIC_TRANSFORM"
+   ],
+   "name": "BNG(colic.ORIG,nominal,1000000)",
+   "relation": "parent",
+   "sibling_reason": null
+  }
+ ],
+ "related": [],
+ "siblings": [
+  {
+   "confidence": 0.9765457588355615,
+   "direction_source": null,
+   "id": "openml:27",
+   "labels": [],
+   "name": "colic",
+   "relation": "sibling",
+   "sibling_reason": "model_sibling"
+  }
+ ]
+}

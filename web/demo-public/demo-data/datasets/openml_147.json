@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:147",
+ "hub": "openml",
+ "id": "openml:147",
+ "licence": "Public",
+ "n_cols": 41,
+ "n_rows": 1000000,
+ "name": "BNG(waveform-5000,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/147",
+ "upload_date": "2014-04-09"
+}

@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:146",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:146",
+   "hub": "openml",
+   "id": "openml:146",
+   "licence": "Public",
+   "n_cols": 35,
+   "n_rows": 1000000,
+   "name": "BNG(ionosphere)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/146",
+   "upload_date": "2014-04-09"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:146"
+ ],
+ "siblings": []
+}

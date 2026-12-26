@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:128",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:128",
+   "hub": "openml",
+   "id": "openml:128",
+   "licence": "Public",
+   "n_cols": 40,
+   "n_rows": 1000000,
+   "name": "BNG(cylinder-bands,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/128",
+   "upload_date": "2014-04-08"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:128"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:116",
+ "hub": "openml",
+ "id": "openml:116",
+ "licence": "Public",
+ "n_cols": 13,
+ "n_rows": 1000000,
+ "name": "BNG(bridges_version1,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/116",
+ "upload_date": "2014-04-08"
+}

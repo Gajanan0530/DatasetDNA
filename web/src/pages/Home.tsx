@@ -1,7 +1,7 @@
 import { useEffect, useId, useRef, useState, type DragEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
-import { ApiError, api } from "../api";
+import { ApiError, DEMO, DEMO_READ_ONLY, api } from "../api";
 import { ErrorNote, Loading } from "../components/bits";
 import { fmtInt } from "../logic";
 import type { DatasetListOut, HealthOut, StatsOut } from "../types";
@@ -104,6 +104,12 @@ function Upload({ health }: { health: HealthOut | null }) {
   return (
     <section className="card" aria-labelledby={`${id}-h`}>
       <h2 id={`${id}-h`}>Check your own table</h2>
+      {DEMO ? (
+        <p className="note" data-testid="demo-no-upload">
+          {DEMO_READ_ONLY} See the README's quick start.
+        </p>
+      ) : (
+        <>
       {health && !health.model_loaded && (
         <p className="note warn" data-testid="no-model">
           Lookup is off: the model is not loaded on this server. Search and the map still work.
@@ -140,6 +146,8 @@ function Upload({ health }: { health: HealthOut | null }) {
       <p className="small muted" style={{ marginBottom: 0 }}>
         The sketch holds salted hashes and summary numbers, never your values.
       </p>
+        </>
+      )}
     </section>
   );
 }

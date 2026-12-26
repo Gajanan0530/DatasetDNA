@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:22",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:22",
+   "hub": "openml",
+   "id": "openml:22",
+   "licence": "Public",
+   "n_cols": 48,
+   "n_rows": 2000,
+   "name": "mfeat-zernike",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/22",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:22"
+ ],
+ "siblings": []
+}

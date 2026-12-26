@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:54",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:54",
+   "hub": "openml",
+   "id": "openml:54",
+   "licence": "Public",
+   "n_cols": 19,
+   "n_rows": 846,
+   "name": "vehicle",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/54",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:54"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,18 @@
+{
+ "a": "openml:5",
+ "a_name": "arrhythmia",
+ "b": "openml:60",
+ "b_name": "waveform-5000",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.032645677906177076,
+ "p_related": 0.0012036284976783434,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

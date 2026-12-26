@@ -1,0 +1,142 @@
+{
+ "a": "openml:152",
+ "a_name": "Hyperplane_10_1E-3",
+ "b": "openml:153",
+ "b_name": "Hyperplane_10_1E-4",
+ "child": null,
+ "columns": {
+  "child": "openml:153",
+  "dropped_from_parent": [],
+  "new_in_child": [],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "att1",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att1",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att10",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att10",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att2",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att2",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att3",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att3",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att4",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att4",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att5",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att5",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att6",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att6",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att7",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att7",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att8",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att8",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "att9",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "att9",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "class",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "class",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:152"
+ },
+ "confidence": 0.939847082265079,
+ "direction_source": "undetermined",
+ "edge_type": "PARENT_OF",
+ "evidence": [
+  "if A is the parent: 100% of matched column pairs keep the same name from A to B",
+  "if B is the parent: 100% of matched column pairs keep the same name from B to A",
+  "the larger table has about 1,000,000 rows"
+ ],
+ "in_graph": "related",
+ "labels": [
+  "EXACT_COPY"
+ ],
+ "p_a_is_parent": 0.5,
+ "p_related": 0.939847082265079,
+ "parent": null,
+ "why_direction": "The model could not decide, and no upload dates break the tie."
+}

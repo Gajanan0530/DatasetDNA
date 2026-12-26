@@ -1,0 +1,20 @@
+{
+ "checked_not_linked": 24,
+ "children": [
+  {
+   "confidence": 0.7988163768654882,
+   "direction_source": "model",
+   "id": "openml:38",
+   "labels": [
+    "NUMERIC_TRANSFORM"
+   ],
+   "name": "sick",
+   "relation": "child",
+   "sibling_reason": null
+  }
+ ],
+ "id": "openml:57",
+ "parents": [],
+ "related": [],
+ "siblings": []
+}

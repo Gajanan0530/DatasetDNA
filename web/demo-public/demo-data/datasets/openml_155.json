@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:155",
+ "hub": "openml",
+ "id": "openml:155",
+ "licence": "Public",
+ "n_cols": 11,
+ "n_rows": 829201,
+ "name": "pokerhand",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/155",
+ "upload_date": "2014-04-10"
+}

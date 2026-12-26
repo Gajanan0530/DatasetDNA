@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:41",
+ "hub": "openml",
+ "id": "openml:41",
+ "licence": "Public",
+ "n_cols": 10,
+ "n_rows": 214,
+ "name": "glass",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/41",
+ "upload_date": "2014-04-06"
+}

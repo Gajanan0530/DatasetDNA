@@ -1,0 +1,18 @@
+{
+ "a": "openml:36",
+ "a_name": "segment",
+ "b": "openml:54",
+ "b_name": "vehicle",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9940823448317363,
+ "p_related": 0.0012058174953568162,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

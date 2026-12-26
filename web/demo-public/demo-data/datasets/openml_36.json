@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:36",
+ "hub": "openml",
+ "id": "openml:36",
+ "licence": "Public",
+ "n_cols": 20,
+ "n_rows": 2310,
+ "name": "segment",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/36",
+ "upload_date": "2014-04-06"
+}

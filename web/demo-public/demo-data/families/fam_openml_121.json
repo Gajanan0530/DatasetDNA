@@ -1,0 +1,72 @@
+{
+ "has_clear_root": false,
+ "id": "fam:openml:121",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:121",
+   "hub": "openml",
+   "id": "openml:121",
+   "licence": "Public",
+   "n_cols": 28,
+   "n_rows": 1000000,
+   "name": "BNG(colic.ORIG,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/121",
+   "upload_date": "2014-04-08"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:121",
+   "hub": "openml",
+   "id": "openml:25",
+   "licence": "Public",
+   "n_cols": 28,
+   "n_rows": 368,
+   "name": "colic",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/25",
+   "upload_date": "2014-04-06"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:121",
+   "hub": "openml",
+   "id": "openml:27",
+   "licence": "Public",
+   "n_cols": 23,
+   "n_rows": 368,
+   "name": "colic",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/27",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [
+  {
+   "child": "openml:25",
+   "confidence": 0.9811924996356715,
+   "direction_source": "model",
+   "parent": "openml:121"
+  }
+ ],
+ "related": [
+  {
+   "a": "openml:25",
+   "b": "openml:27",
+   "p_related": 0.9765457588355615
+  }
+ ],
+ "roots": [
+  "openml:121",
+  "openml:27"
+ ],
+ "siblings": [
+  {
+   "a": "openml:25",
+   "b": "openml:27",
+   "confidence": 0.9765457588355615,
+   "reason": "model_sibling"
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:42",
+ "hub": "openml",
+ "id": "openml:42",
+ "licence": "Public",
+ "n_cols": 36,
+ "n_rows": 683,
+ "name": "soybean",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/42",
+ "upload_date": "2014-04-06"
+}

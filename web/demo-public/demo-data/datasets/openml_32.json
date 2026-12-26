@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:32",
+ "hub": "openml",
+ "id": "openml:32",
+ "licence": "Public",
+ "n_cols": 17,
+ "n_rows": 10992,
+ "name": "pendigits",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/32",
+ "upload_date": "2014-04-06"
+}

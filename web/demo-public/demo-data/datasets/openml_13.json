@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:13",
+ "hub": "openml",
+ "id": "openml:13",
+ "licence": "Public",
+ "n_cols": 10,
+ "n_rows": 286,
+ "name": "breast-cancer",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/13",
+ "upload_date": "2014-04-06"
+}

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:144",
+ "hub": "openml",
+ "id": "openml:144",
+ "licence": "Public",
+ "n_cols": 30,
+ "n_rows": 1000000,
+ "name": "BNG(hypothyroid,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/144",
+ "upload_date": "2014-04-09"
+}

@@ -1,0 +1,12 @@
+{
+ "families_with_2_or_more": 7,
+ "feedback": 0,
+ "graph_build": 1,
+ "hubs": {
+  "openml": 96
+ },
+ "pairs_scored": 214,
+ "parent_links": 4,
+ "related_pairs": 11,
+ "tables": 96
+}

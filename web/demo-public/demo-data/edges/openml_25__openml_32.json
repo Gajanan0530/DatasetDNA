@@ -1,0 +1,18 @@
+{
+ "a": "openml:25",
+ "a_name": "colic",
+ "b": "openml:32",
+ "b_name": "pendigits",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.0020858433359906975,
+ "p_related": 0.00276283657294838,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

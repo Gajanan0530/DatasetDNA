@@ -1,0 +1,21 @@
+{
+ "checked_not_linked": 6,
+ "children": [
+  {
+   "confidence": 0.9992678486165807,
+   "direction_source": "model",
+   "id": "openml:150",
+   "labels": [
+    "ROW_SUBSET",
+    "COLUMN_SUBSET"
+   ],
+   "name": "covertype",
+   "relation": "child",
+   "sibling_reason": null
+  }
+ ],
+ "id": "openml:149",
+ "parents": [],
+ "related": [],
+ "siblings": []
+}

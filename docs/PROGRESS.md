@@ -513,3 +513,8 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - **`docs/CLAIMS.md`:** a drafted ledger of claims, each with evidence and authorship; waits for the owner's review.
 - **`docs/WRITEUP.md`:** a short-paper draft from committed results, marked as an assistant draft for the owner to rewrite.
 - **Release package** (`eval/build_release.py`, `make release`; `results/phase12_release.json`): 27 files, 354,095,961 bytes, 4,690 sketches. Checks pass: no raw data files, only expected metadata keys, under GitHub's asset limit. Checksums committed in `release/MANIFEST.sha256`; the package itself is gitignored and attached to the GitHub release by the owner.
+
+## After v1.0: the read-only live demo (branch `Caesar/pages-demo`, D-086)
+- `eval/export_demo.py` (`make demo-data`): 496 files, 269,203 bytes, from the 96-table crawl index. Tests: `tests/unit/test_export_demo.py`.
+- Static mode in the UI (`VITE_DEMO=1`, `make demo-build`): `StaticApi` in `web/src/api.ts`, a banner, hash routing, upload and feedback off. Tests: `web/src/staticApi.test.ts`, `web/e2e-demo/demo.spec.ts` (Playwright with axe).
+- Deploy: `.github/workflows/pages.yml`. The owner turns on Pages (Source: GitHub Actions) and adds the link to the repo's About box.

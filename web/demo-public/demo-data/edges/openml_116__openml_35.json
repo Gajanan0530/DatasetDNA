@@ -1,0 +1,18 @@
+{
+ "a": "openml:116",
+ "a_name": "BNG(bridges_version1,nominal,1000000)",
+ "b": "openml:35",
+ "b_name": "dermatology",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9529876506043462,
+ "p_related": 0.00029514842185737793,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

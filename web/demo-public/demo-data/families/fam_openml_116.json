@@ -1,0 +1,52 @@
+{
+ "has_clear_root": false,
+ "id": "fam:openml:116",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:116",
+   "hub": "openml",
+   "id": "openml:116",
+   "licence": "Public",
+   "n_cols": 13,
+   "n_rows": 1000000,
+   "name": "BNG(bridges_version1,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/116",
+   "upload_date": "2014-04-08"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:116",
+   "hub": "openml",
+   "id": "openml:117",
+   "licence": "Public",
+   "n_cols": 13,
+   "n_rows": 1000000,
+   "name": "BNG(bridges_version2,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/117",
+   "upload_date": "2014-04-08"
+  }
+ ],
+ "parents": [],
+ "related": [
+  {
+   "a": "openml:116",
+   "b": "openml:117",
+   "p_related": 0.9823904335396992
+  }
+ ],
+ "roots": [
+  "openml:116",
+  "openml:117"
+ ],
+ "siblings": [
+  {
+   "a": "openml:116",
+   "b": "openml:117",
+   "confidence": 0.9823904335396992,
+   "reason": "model_sibling"
+  }
+ ]
+}

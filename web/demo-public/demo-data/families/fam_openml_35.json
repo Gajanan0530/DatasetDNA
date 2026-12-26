@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:35",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:35",
+   "hub": "openml",
+   "id": "openml:35",
+   "licence": "Public",
+   "n_cols": 35,
+   "n_rows": 366,
+   "name": "dermatology",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/35",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:35"
+ ],
+ "siblings": []
+}

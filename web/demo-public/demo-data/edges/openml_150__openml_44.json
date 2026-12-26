@@ -1,0 +1,18 @@
+{
+ "a": "openml:150",
+ "a_name": "covertype",
+ "b": "openml:44",
+ "b_name": "spambase",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9721521804395987,
+ "p_related": 0.00016669068211827147,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

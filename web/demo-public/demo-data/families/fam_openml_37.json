@@ -1,0 +1,113 @@
+{
+ "has_clear_root": false,
+ "id": "fam:openml:37",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:37",
+   "hub": "openml",
+   "id": "openml:37",
+   "licence": "Public",
+   "n_cols": 9,
+   "n_rows": 768,
+   "name": "diabetes",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/37",
+   "upload_date": "2014-04-06"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:37",
+   "hub": "openml",
+   "id": "openml:49",
+   "licence": "Public",
+   "n_cols": 14,
+   "n_rows": 303,
+   "name": "heart-c",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/49",
+   "upload_date": "2014-04-06"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:37",
+   "hub": "openml",
+   "id": "openml:51",
+   "licence": "Public",
+   "n_cols": 14,
+   "n_rows": 294,
+   "name": "heart-h",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/51",
+   "upload_date": "2014-04-06"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:37",
+   "hub": "openml",
+   "id": "openml:53",
+   "licence": "Public",
+   "n_cols": 14,
+   "n_rows": 270,
+   "name": "heart-statlog",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/53",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [
+  {
+   "a": "openml:37",
+   "b": "openml:53",
+   "p_related": 0.6986466600742487
+  },
+  {
+   "a": "openml:49",
+   "b": "openml:51",
+   "p_related": 0.9948982873502459
+  },
+  {
+   "a": "openml:49",
+   "b": "openml:53",
+   "p_related": 0.9963758656487962
+  },
+  {
+   "a": "openml:51",
+   "b": "openml:53",
+   "p_related": 0.831208135088387
+  }
+ ],
+ "roots": [
+  "openml:37",
+  "openml:49",
+  "openml:51",
+  "openml:53"
+ ],
+ "siblings": [
+  {
+   "a": "openml:37",
+   "b": "openml:53",
+   "confidence": 0.6986466600742487,
+   "reason": "model_sibling"
+  },
+  {
+   "a": "openml:49",
+   "b": "openml:51",
+   "confidence": 0.9948982873502459,
+   "reason": "model_sibling"
+  },
+  {
+   "a": "openml:49",
+   "b": "openml:53",
+   "confidence": 0.9963758656487962,
+   "reason": "model_sibling"
+  },
+  {
+   "a": "openml:51",
+   "b": "openml:53",
+   "confidence": 0.831208135088387,
+   "reason": "model_sibling"
+  }
+ ]
+}

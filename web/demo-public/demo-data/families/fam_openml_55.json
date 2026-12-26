@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:55",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:55",
+   "hub": "openml",
+   "id": "openml:55",
+   "licence": "Public",
+   "n_cols": 20,
+   "n_rows": 155,
+   "name": "hepatitis",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/55",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:55"
+ ],
+ "siblings": []
+}

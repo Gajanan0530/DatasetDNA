@@ -1,0 +1,18 @@
+{
+ "a": "openml:57",
+ "a_name": "hypothyroid",
+ "b": "openml:60",
+ "b_name": "waveform-5000",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.22989571047395166,
+ "p_related": 0.00047977676123477986,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

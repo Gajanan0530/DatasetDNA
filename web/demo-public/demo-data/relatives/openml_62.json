@@ -1,0 +1,20 @@
+{
+ "checked_not_linked": 0,
+ "children": [],
+ "id": "openml:62",
+ "parents": [
+  {
+   "confidence": 0.9841740439053908,
+   "direction_source": "model",
+   "id": "openml:148",
+   "labels": [
+    "ROW_SUBSET"
+   ],
+   "name": "BNG(zoo,nominal,1000000)",
+   "relation": "parent",
+   "sibling_reason": null
+  }
+ ],
+ "related": [],
+ "siblings": []
+}

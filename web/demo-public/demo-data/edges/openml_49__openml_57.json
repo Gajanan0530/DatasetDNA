@@ -1,0 +1,18 @@
+{
+ "a": "openml:49",
+ "a_name": "heart-c",
+ "b": "openml:57",
+ "b_name": "hypothyroid",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.008463288047926369,
+ "p_related": 0.08351650354884721,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

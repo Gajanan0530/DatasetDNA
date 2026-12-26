@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:139",
+ "hub": "openml",
+ "id": "openml:139",
+ "licence": "Public",
+ "n_cols": 33,
+ "n_rows": 1000000,
+ "name": "BNG(trains)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/139",
+ "upload_date": "2014-04-09"
+}

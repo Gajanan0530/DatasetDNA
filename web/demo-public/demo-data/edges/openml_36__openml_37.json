@@ -1,0 +1,18 @@
+{
+ "a": "openml:36",
+ "a_name": "segment",
+ "b": "openml:37",
+ "b_name": "diabetes",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9969948194985268,
+ "p_related": 0.0023179395839557607,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

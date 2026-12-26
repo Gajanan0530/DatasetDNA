@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:3",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:3",
+   "hub": "openml",
+   "id": "openml:3",
+   "licence": "Public",
+   "n_cols": 37,
+   "n_rows": 3196,
+   "name": "kr-vs-kp",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/3",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:3"
+ ],
+ "siblings": []
+}

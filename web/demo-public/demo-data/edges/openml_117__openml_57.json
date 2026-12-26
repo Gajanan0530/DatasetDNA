@@ -1,0 +1,18 @@
+{
+ "a": "openml:117",
+ "a_name": "BNG(bridges_version2,nominal,1000000)",
+ "b": "openml:57",
+ "b_name": "hypothyroid",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9456315904565081,
+ "p_related": 0.0002742383911462954,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

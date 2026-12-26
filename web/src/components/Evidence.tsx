@@ -4,7 +4,7 @@
 
 import { useState } from "react";
 
-import { ApiError, api } from "../api";
+import { ApiError, DEMO, api } from "../api";
 import { directionSourceLabel, isLow, pct, transformLabel } from "../logic";
 import type { EdgeOut, Verdict } from "../types";
 import { ConfidenceMeter, LowBadge } from "./bits";
@@ -167,6 +167,11 @@ const CHOICES: { v: Verdict; label: string }[] = [
 ];
 
 export function Feedback({ edge }: { edge: EdgeOut }) {
+  if (DEMO) return null; // read-only demo: nothing is stored (D-086)
+  return <FeedbackButtons edge={edge} />;
+}
+
+function FeedbackButtons({ edge }: { edge: EdgeOut }) {
   const [sent, setSent] = useState<Verdict | null>(null);
   const [msg, setMsg] = useState<string>("");
   const [busy, setBusy] = useState(false);

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:20",
+ "hub": "openml",
+ "id": "openml:20",
+ "licence": "Public",
+ "n_cols": 241,
+ "n_rows": 2000,
+ "name": "mfeat-pixel",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/20",
+ "upload_date": "2014-04-06"
+}

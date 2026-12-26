@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:134",
+ "hub": "openml",
+ "id": "openml:134",
+ "licence": "Public",
+ "n_cols": 36,
+ "n_rows": 1000000,
+ "name": "BNG(soybean)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/134",
+ "upload_date": "2014-04-09"
+}

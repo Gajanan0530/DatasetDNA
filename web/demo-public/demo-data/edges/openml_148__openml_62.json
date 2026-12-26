@@ -1,0 +1,209 @@
+{
+ "a": "openml:148",
+ "a_name": "BNG(zoo,nominal,1000000)",
+ "b": "openml:62",
+ "b_name": "zoo",
+ "child": "openml:62",
+ "columns": {
+  "child": "openml:62",
+  "dropped_from_parent": [
+   "legs"
+  ],
+  "new_in_child": [
+   "legs"
+  ],
+  "orientation": "decided",
+  "pairs": [
+   {
+    "child": "airborne",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "airborne",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "animal",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "animal",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "aquatic",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "aquatic",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "backbone",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "backbone",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "breathes",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "breathes",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "catsize",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "catsize",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "domestic",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "domestic",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "eggs",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "eggs",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "feathers",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "feathers",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "fins",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "fins",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "hair",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "hair",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "milk",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "milk",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "predator",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "predator",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "tail",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "tail",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "toothed",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "toothed",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "type",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "type",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "venomous",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "venomous",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:148"
+ },
+ "confidence": 0.9841740439053908,
+ "direction_source": "model",
+ "edge_type": "PARENT_OF",
+ "evidence": [
+  "if B is the parent: A has 9900.99 times as many rows as B",
+  "if A is the parent: B has 0.00 times as many rows as A",
+  "if A is the parent: 92% of B's columns (weighted) match A's columns exactly",
+  "if B is the parent: A has 9900.99 times as many rows as B",
+  "if A is the parent: B has 0.00 times as many rows as A",
+  "the row ratio differs by -9900.99 between reading A as parent and B as parent"
+ ],
+ "in_graph": "parent_link",
+ "labels": [
+  "ROW_SUBSET"
+ ],
+ "p_a_is_parent": 0.984245394989946,
+ "p_related": 0.9999275068139324,
+ "parent": "openml:148",
+ "why_direction": "The model gives 98% that BNG(zoo,nominal,1000000) (openml:148) is the parent of zoo (openml:62)."
+}

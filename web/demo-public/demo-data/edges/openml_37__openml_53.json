@@ -1,0 +1,129 @@
+{
+ "a": "openml:37",
+ "a_name": "diabetes",
+ "b": "openml:53",
+ "b_name": "heart-statlog",
+ "child": null,
+ "columns": {
+  "child": "openml:53",
+  "dropped_from_parent": [],
+  "new_in_child": [
+   "class",
+   "fasting_blood_sugar",
+   "serum_cholestoral",
+   "sex",
+   "slope"
+  ],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "age",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "age",
+    "score": 0.8461538461538461,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "chest",
+    "factor": 0.06726111000643058,
+    "n_bins": null,
+    "offset": -1.5285498929267693,
+    "parent": "pres",
+    "score": 0.6914068435827693,
+    "step": null,
+    "transform": "scaled"
+   },
+   {
+    "child": "exercise_induced_angina",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "class",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "maximum_heart_rate_achieved",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "insu",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "number_of_major_vessels",
+    "factor": null,
+    "n_bins": 4,
+    "offset": null,
+    "parent": "mass",
+    "score": 1.0,
+    "step": null,
+    "transform": "binned"
+   },
+   {
+    "child": "oldpeak",
+    "factor": 0.06252682898179182,
+    "n_bins": null,
+    "offset": -0.2796214576212851,
+    "parent": "skin",
+    "score": 0.7041052752212942,
+    "step": null,
+    "transform": "scaled"
+   },
+   {
+    "child": "resting_blood_pressure",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "plas",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "resting_electrocardiographic_results",
+    "factor": null,
+    "n_bins": 3,
+    "offset": null,
+    "parent": "pedi",
+    "score": 1.0,
+    "step": null,
+    "transform": "binned"
+   },
+   {
+    "child": "thal",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "preg",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:37"
+ },
+ "confidence": 0.6986466600742487,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "if B is the parent: A has 2.84 times as many rows as B",
+  "10% of column names are shared by the two tables",
+  "if A is the parent: B has 0.35 times as many rows as A",
+  "if B is the parent: A has 2.84 times as many rows as B",
+  "if A is the parent: B has 0.35 times as many rows as A",
+  "the value containment differs by +0.20 between reading A as parent and B as parent"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.9973845804264999,
+ "p_related": 0.6986466600742487,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

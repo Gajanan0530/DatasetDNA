@@ -1,0 +1,18 @@
+{
+ "a": "openml:39",
+ "a_name": "ecoli",
+ "b": "openml:41",
+ "b_name": "glass",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9247783216765554,
+ "p_related": 0.002674329602402306,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

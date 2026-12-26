@@ -132,4 +132,126 @@ export class Api {
   }
 }
 
-export const api = new Api();
+// ------------------------------------------------------------------ the read-only demo
+
+/** The public demo on GitHub Pages (D-086) reads files exported by `eval/export_demo.py`. */
+export const DEMO = import.meta.env.VITE_DEMO === "1";
+export const DEMO_READ_ONLY =
+  "This is a read-only demo of an index of public OpenML tables. To check your own table, run DatasetDNA on your machine.";
+
+/** An id as a file name: the same rule as `file_id` in eval/export_demo.py. */
+export function fileId(id: string): string {
+  return id.replace(/[:/]/g, "_");
+}
+
+/** The server's search: id or name contains `q` (case ignored), in id order. */
+export function searchList(all: DatasetListOut, q: string, limit: number): DatasetListOut {
+  const needle = q.trim().toLowerCase();
+  const hits = all.items.filter((d) => !needle || d.id.toLowerCase().includes(needle) || d.name.toLowerCase().includes(needle));
+  return { items: hits.slice(0, Math.max(1, Math.min(limit, 200))), total: hits.length };
+}
+
+type GraphFilter = Parameters<Api["graph"]>[0];
+
+/** The server's map filters: nodes by hub and family size, links by kind and confidence between kept nodes. */
+export function filterGraph(g: GraphOut, f: GraphFilter): GraphOut {
+  const nodes = g.nodes.filter((n) => (!f.hub || n.hub === f.hub) && n.family_size >= (f.familyMin ?? 1));
+  const keep = new Set(nodes.map((n) => n.id));
+  const links = g.links.filter(
+    (l) =>
+      keep.has(l.source) &&
+      keep.has(l.target) &&
+      (!f.kind || f.kind === "all" || l.kind === f.kind) &&
+      l.confidence >= (f.minConfidence ?? 0),
+  );
+  return { nodes, links, total_nodes: nodes.length, truncated: false };
+}
+
+export class StaticApi {
+  private readonly base: string;
+  private readonly fetcher: Fetch;
+  private readonly cache = new Map<string, Promise<unknown>>();
+
+  constructor(base: string, fetcher: Fetch = (...a) => fetch(...a)) {
+    this.base = base;
+    this.fetcher = fetcher;
+  }
+
+  private file<T>(path: string): Promise<T> {
+    let hit = this.cache.get(path);
+    if (!hit) {
+      hit = (async () => {
+        let res: Response;
+        try {
+          res = await this.fetcher(this.base + path);
+        } catch {
+          throw new ApiError(0, "offline", "The demo data could not be loaded.");
+        }
+        const notFound = new ApiError(404, "not_found", "no such table, pair or family in this index");
+        if (res.status === 404) throw notFound;
+        if (!res.ok) throw new ApiError(res.status, "http_error", `The demo data answered ${res.status}.`);
+        try {
+          return await res.json();
+        } catch {
+          throw notFound; // a host that answers a missing file with the app's own page
+        }
+      })();
+      hit.catch(() => this.cache.delete(path));
+      this.cache.set(path, hit);
+    }
+    return hit as Promise<T>;
+  }
+
+  private readOnly<T>(): Promise<T> {
+    return Promise.reject(new ApiError(403, "demo_read_only", DEMO_READ_ONLY));
+  }
+
+  health(): Promise<HealthOut> {
+    return this.file("health.json");
+  }
+
+  stats(): Promise<StatsOut> {
+    return this.file("stats.json");
+  }
+
+  async search(q: string, limit = 20): Promise<DatasetListOut> {
+    return searchList(await this.file<DatasetListOut>("datasets.json"), q, limit);
+  }
+
+  dataset(id: string): Promise<DatasetOut> {
+    return this.file(`datasets/${fileId(id)}.json`);
+  }
+
+  relatives(id: string): Promise<RelativesOut> {
+    return this.file(`relatives/${fileId(id)}.json`);
+  }
+
+  edge(a: string, b: string): Promise<EdgeOut> {
+    const [x, y] = a < b ? [a, b] : [b, a];
+    return this.file(`edges/${fileId(x)}__${fileId(y)}.json`);
+  }
+
+  family(id: string): Promise<FamilyOut> {
+    return this.file(`families/${fileId(id)}.json`);
+  }
+
+  async graph(f: GraphFilter): Promise<GraphOut> {
+    return filterGraph(await this.file<GraphOut>("graph.json"), f);
+  }
+
+  lookupFile(_file: File): Promise<LookupOut> {
+    return this.readOnly();
+  }
+
+  lookupSketch(_text: string): Promise<LookupOut> {
+    return this.readOnly();
+  }
+
+  feedback(_a: string, _b: string, _verdict: Verdict, _shown: { edge_type: EdgeType; parent: string | null }): Promise<{ stored: boolean }> {
+    return this.readOnly();
+  }
+}
+
+export type Client = Pick<Api, keyof Api>;
+
+export const api: Client = DEMO ? new StaticApi(`${import.meta.env.BASE_URL}demo-data/`) : new Api();

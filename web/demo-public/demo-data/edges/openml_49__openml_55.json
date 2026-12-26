@@ -1,0 +1,18 @@
+{
+ "a": "openml:49",
+ "a_name": "heart-c",
+ "b": "openml:55",
+ "b_name": "hepatitis",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.8703363190168062,
+ "p_related": 0.0005566155584480146,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

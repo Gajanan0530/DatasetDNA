@@ -1,0 +1,18 @@
+{
+ "a": "openml:12",
+ "a_name": "mfeat-factors",
+ "b": "openml:5",
+ "b_name": "arrhythmia",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9917803591873161,
+ "p_related": 0.00035311893763617067,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

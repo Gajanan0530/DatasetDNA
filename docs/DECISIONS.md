@@ -447,3 +447,10 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 ### D-085: Code licence, MIT (owner's choice delegated, 2026-12-26)
 - The owner asked for the licence that suits the project best. MIT: the shortest common permissive licence, widely understood by employers and reviewers, compatible with the project's dependencies (BSD, MIT, Apache-2.0), and the code holds no patentable invention that would call for Apache-2.0's patent grant. Copyright holder: the owner.
 - It covers the code only. Base tables and their sketches keep their source licences (D-018, D-082). The `v1.0` tag predates the file; the licence applies from this commit on `main`.
+
+### D-086: A read-only live demo on GitHub Pages (owner approved the plan, 2026-12-26)
+- **What:** a static build of the UI (`VITE_DEMO=1`) reads files exported by `eval/export_demo.py` instead of a server. It is deployed to GitHub Pages by `.github/workflows/pages.yml` on every push to `main`, after the unit tests and a Playwright click-through with axe checks.
+- **Why static:** a public server would accept strangers' uploads. The demo has no server: uploads and feedback are off and say so, and nothing is stored.
+- **The files:** the real Flask app answers every GET endpoint over the crawl index through its test client, so each file is the API's own output. Each is validated against its response schema (unknown keys fail), tables whose licence the release leaves out are refused (D-082), and the total is capped at 2 MB. They hold hub metadata, column names, aggregate statistics and verdicts, never sketches or cell values. They are committed in `web/demo-public/demo-data/` because CI has no crawl index; this is API output like `results/`, not raw data. A normal build ships none of them.
+- **Routing:** Pages has no fallback for app routes, so the demo uses hash links (`/#/dataset/openml:49`). The normal build is unchanged.
+- **Refreshing:** after a new crawl, run `make demo-data`, check and commit.

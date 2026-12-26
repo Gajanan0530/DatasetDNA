@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:124",
+ "hub": "openml",
+ "id": "openml:124",
+ "licence": "Public",
+ "n_cols": 16,
+ "n_rows": 1000000,
+ "name": "BNG(credit-a,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/124",
+ "upload_date": "2014-04-08"
+}

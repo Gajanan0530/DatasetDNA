@@ -1,0 +1,165 @@
+{
+ "a": "openml:49",
+ "a_name": "heart-c",
+ "b": "openml:51",
+ "b_name": "heart-h",
+ "child": null,
+ "columns": {
+  "child": "openml:51",
+  "dropped_from_parent": [
+   "ca"
+  ],
+  "new_in_child": [],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "age",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "age",
+    "score": 0.8461538461538461,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "chest_pain",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "cp",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "chol",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "chol",
+    "score": 0.8,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "exang",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "exang",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "fbs",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "fbs",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "num",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "num",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "oldpeak",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "oldpeak",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "restecg",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "restecg",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "sex",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "sex",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "slope",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "slope",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "thal",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thal",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "thalach",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thalach",
+    "score": 0.9090909090909091,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "trestbps",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "trestbps",
+    "score": 0.9,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:49"
+ },
+ "confidence": 0.9948982873502459,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "if B is the parent: A has 1.03 times as many rows as B",
+  "80% of column names are shared by the two tables",
+  "if A is the parent: B has 0.97 times as many rows as A",
+  "the value cover differs by +0.25 between reading A as parent and B as parent",
+  "if B is the parent: A has 1.03 times as many rows as B",
+  "if A is the parent: B has 0.97 times as many rows as A"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.9796738108635937,
+ "p_related": 0.9948982873502459,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

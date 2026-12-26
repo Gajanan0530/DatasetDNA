@@ -1,0 +1,18 @@
+{
+ "a": "openml:40",
+ "a_name": "sonar",
+ "b": "openml:59",
+ "b_name": "ionosphere",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.372643669616874,
+ "p_related": 0.0007093200955854514,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

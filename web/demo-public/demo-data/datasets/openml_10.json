@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:10",
+ "hub": "openml",
+ "id": "openml:10",
+ "licence": "Public",
+ "n_cols": 19,
+ "n_rows": 148,
+ "name": "lymph",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/10",
+ "upload_date": "2014-04-06"
+}

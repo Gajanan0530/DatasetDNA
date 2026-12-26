@@ -1,0 +1,21 @@
+{
+ "checked_not_linked": 6,
+ "children": [],
+ "id": "openml:150",
+ "parents": [
+  {
+   "confidence": 0.9992678486165807,
+   "direction_source": "model",
+   "id": "openml:149",
+   "labels": [
+    "ROW_SUBSET",
+    "COLUMN_SUBSET"
+   ],
+   "name": "CovPokElec",
+   "relation": "parent",
+   "sibling_reason": null
+  }
+ ],
+ "related": [],
+ "siblings": []
+}

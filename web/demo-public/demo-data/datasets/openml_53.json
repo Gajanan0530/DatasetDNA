@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:37",
+ "hub": "openml",
+ "id": "openml:53",
+ "licence": "Public",
+ "n_cols": 14,
+ "n_rows": 270,
+ "name": "heart-statlog",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/53",
+ "upload_date": "2014-04-06"
+}

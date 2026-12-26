@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:38",
+ "hub": "openml",
+ "id": "openml:57",
+ "licence": "Public",
+ "n_cols": 30,
+ "n_rows": 3772,
+ "name": "hypothyroid",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/57",
+ "upload_date": "2014-04-06"
+}

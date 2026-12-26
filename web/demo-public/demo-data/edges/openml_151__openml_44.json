@@ -1,0 +1,18 @@
+{
+ "a": "openml:151",
+ "a_name": "electricity",
+ "b": "openml:44",
+ "b_name": "spambase",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9573245729965874,
+ "p_related": 0.0014608186495752367,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

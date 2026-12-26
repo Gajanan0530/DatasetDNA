@@ -1,0 +1,45 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:148",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:148",
+   "hub": "openml",
+   "id": "openml:148",
+   "licence": "Public",
+   "n_cols": 18,
+   "n_rows": 1000000,
+   "name": "BNG(zoo,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/148",
+   "upload_date": "2014-04-09"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:148",
+   "hub": "openml",
+   "id": "openml:62",
+   "licence": "Public",
+   "n_cols": 18,
+   "n_rows": 101,
+   "name": "zoo",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/62",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [
+  {
+   "child": "openml:62",
+   "confidence": 0.9841740439053908,
+   "direction_source": "model",
+   "parent": "openml:148"
+  }
+ ],
+ "related": [],
+ "roots": [
+  "openml:148"
+ ],
+ "siblings": []
+}

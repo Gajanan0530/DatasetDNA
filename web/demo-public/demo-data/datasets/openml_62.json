@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:148",
+ "hub": "openml",
+ "id": "openml:62",
+ "licence": "Public",
+ "n_cols": 18,
+ "n_rows": 101,
+ "name": "zoo",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/62",
+ "upload_date": "2014-04-06"
+}

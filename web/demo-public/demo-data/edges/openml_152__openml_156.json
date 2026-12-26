@@ -1,0 +1,18 @@
+{
+ "a": "openml:152",
+ "a_name": "Hyperplane_10_1E-3",
+ "b": "openml:156",
+ "b_name": "RandomRBF_0_0",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.4193444691943718,
+ "p_related": 0.0023071848888685555,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

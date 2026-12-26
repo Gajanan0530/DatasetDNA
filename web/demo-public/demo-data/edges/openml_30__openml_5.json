@@ -1,0 +1,18 @@
+{
+ "a": "openml:30",
+ "a_name": "page-blocks",
+ "b": "openml:5",
+ "b_name": "arrhythmia",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9889489268313422,
+ "p_related": 0.0022451687668907684,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

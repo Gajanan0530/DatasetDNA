@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:50",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:50",
+   "hub": "openml",
+   "id": "openml:50",
+   "licence": "Public",
+   "n_cols": 10,
+   "n_rows": 958,
+   "name": "tic-tac-toe",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/50",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:50"
+ ],
+ "siblings": []
+}

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:23",
+ "hub": "openml",
+ "id": "openml:23",
+ "licence": "Public",
+ "n_cols": 10,
+ "n_rows": 1473,
+ "name": "cmc",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/23",
+ "upload_date": "2014-04-06"
+}

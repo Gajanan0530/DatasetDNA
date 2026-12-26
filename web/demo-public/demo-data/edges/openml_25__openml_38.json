@@ -1,0 +1,18 @@
+{
+ "a": "openml:25",
+ "a_name": "colic",
+ "b": "openml:38",
+ "b_name": "sick",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.004151902855116342,
+ "p_related": 0.001241357840113807,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

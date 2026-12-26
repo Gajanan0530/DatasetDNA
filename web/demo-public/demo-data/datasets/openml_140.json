@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:140",
+ "hub": "openml",
+ "id": "openml:140",
+ "licence": "Public",
+ "n_cols": 14,
+ "n_rows": 1000000,
+ "name": "BNG(heart-statlog,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/140",
+ "upload_date": "2014-04-09"
+}

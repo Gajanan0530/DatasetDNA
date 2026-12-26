@@ -1,0 +1,18 @@
+{
+ "a": "openml:29",
+ "a_name": "credit-approval",
+ "b": "openml:44",
+ "b_name": "spambase",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.004265239469855089,
+ "p_related": 0.00017466494158279512,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

@@ -2,7 +2,9 @@
 
 Reconstructs the lineage ("family tree") of public tabular datasets from their contents alone. For each pair of related tables it reports the **relationship type**, the **direction** (which table came first), a **calibrated confidence** and the **evidence** (column names and aggregate statistics, never cell values).
 
-**Status:** v1.0. All phases are done; Phase 12 (write-up and release) is under review. Every number below links the committed result file it comes from, and a test (`eval/trace_numbers.py`) fails if one does not match.
+**Live demo:** [gajanan0530.github.io/DatasetDNA](https://gajanan0530.github.io/DatasetDNA/). It is read-only: you can search the OpenML tables from the project's crawl, open a table's family tree and evidence, and browse the map. Uploads and feedback need the app running on your machine (see the quick start).
+
+**Status:** v1.0. All phases are done and approved. Every number below links the committed result file it comes from, and a test (`eval/trace_numbers.py`) fails if one does not match.
 
 ## The problem
 

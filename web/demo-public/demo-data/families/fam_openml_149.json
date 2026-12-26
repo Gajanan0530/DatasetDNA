@@ -1,0 +1,45 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:149",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:149",
+   "hub": "openml",
+   "id": "openml:149",
+   "licence": "Public",
+   "n_cols": 73,
+   "n_rows": 1455525,
+   "name": "CovPokElec",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/149",
+   "upload_date": "2014-04-10"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:149",
+   "hub": "openml",
+   "id": "openml:150",
+   "licence": "Public",
+   "n_cols": 55,
+   "n_rows": 581012,
+   "name": "covertype",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/150",
+   "upload_date": "2014-04-10"
+  }
+ ],
+ "parents": [
+  {
+   "child": "openml:150",
+   "confidence": 0.9992678486165807,
+   "direction_source": "model",
+   "parent": "openml:149"
+  }
+ ],
+ "related": [],
+ "roots": [
+  "openml:149"
+ ],
+ "siblings": []
+}

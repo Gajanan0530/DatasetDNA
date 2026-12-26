@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:115",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:115",
+   "hub": "openml",
+   "id": "openml:115",
+   "licence": "Public",
+   "n_cols": 65,
+   "n_rows": 1000000,
+   "name": "BNG(mfeat-karhunen,nominal,1000000)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/115",
+   "upload_date": "2014-04-08"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:115"
+ ],
+ "siblings": []
+}

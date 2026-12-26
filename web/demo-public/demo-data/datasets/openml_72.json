@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:72",
+ "hub": "openml",
+ "id": "openml:72",
+ "licence": "Public",
+ "n_cols": 37,
+ "n_rows": 1000000,
+ "name": "BNG(kr-vs-kp)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/72",
+ "upload_date": "2014-04-08"
+}

@@ -1,0 +1,597 @@
+{
+ "a": "openml:149",
+ "a_name": "CovPokElec",
+ "b": "openml:150",
+ "b_name": "covertype",
+ "child": "openml:150",
+ "columns": {
+  "child": "openml:150",
+  "dropped_from_parent": [
+   "r1",
+   "r2",
+   "r3",
+   "r4",
+   "r5",
+   "s1",
+   "s2",
+   "s3",
+   "s4",
+   "s5"
+  ],
+  "new_in_child": [],
+  "orientation": "decided",
+  "pairs": [
+   {
+    "child": "Aspect",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Aspect",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Elevation",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Elevation",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Hillshade_3pm",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Hillshade_3pm",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Hillshade_9am",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Hillshade_9am",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Hillshade_Noon",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Hillshade_Noon",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Horizontal_Distance_To_Fire_Points",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Horizontal_Distance_To_Fire_Points",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Horizontal_Distance_To_Hydrology",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Horizontal_Distance_To_Hydrology",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Horizontal_Distance_To_Roadways",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Horizontal_Distance_To_Roadways",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Slope",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Slope",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type1",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type1",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type10",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type10",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type11",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type11",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type12",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type12",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type13",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type13",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type14",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type14",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type15",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type15",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type16",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type16",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type17",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type17",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type18",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type18",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type19",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type19",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type2",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type2",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type20",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type20",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type21",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type21",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type22",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type22",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type23",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type23",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type24",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type24",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type25",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type25",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type26",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type26",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type27",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type27",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type28",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type28",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type29",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type29",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type3",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type3",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type30",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type30",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type31",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type31",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type32",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type32",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type33",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type33",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type34",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type34",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type35",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type35",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type36",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type36",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type37",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type37",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type38",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type38",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type39",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type39",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type4",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type4",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type40",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type40",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type5",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type5",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type6",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type6",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type7",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type7",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type8",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type8",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Soil_Type9",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Soil_Type9",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Vertical_Distance_To_Hydrology",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Vertical_Distance_To_Hydrology",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Wilderness_Area1",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Wilderness_Area1",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Wilderness_Area2",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Wilderness_Area2",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Wilderness_Area3",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Wilderness_Area3",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "Wilderness_Area4",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Wilderness_Area4",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "class",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "class",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:149"
+ },
+ "confidence": 0.9992678486165807,
+ "direction_source": "model",
+ "edge_type": "PARENT_OF",
+ "evidence": [
+  "85% of column names are shared by the two tables",
+  "if B is the parent: A has 2.51 times as many rows as B",
+  "if A is the parent: B has 0.40 times as many rows as A",
+  "if B is the parent: A has 2.51 times as many rows as B",
+  "if B is the parent: A's matched columns keep 1.6 fewer decimals than B's",
+  "the value cover differs by +0.28 between reading A as parent and B as parent"
+ ],
+ "in_graph": "parent_link",
+ "labels": [
+  "ROW_SUBSET",
+  "COLUMN_SUBSET"
+ ],
+ "p_a_is_parent": 0.999387150737408,
+ "p_related": 0.9998806247201204,
+ "parent": "openml:149",
+ "why_direction": "The model gives 100% that CovPokElec (openml:149) is the parent of covertype (openml:150)."
+}

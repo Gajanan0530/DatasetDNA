@@ -1,0 +1,18 @@
+{
+ "a": "openml:59",
+ "a_name": "ionosphere",
+ "b": "openml:60",
+ "b_name": "waveform-5000",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.005091978523005545,
+ "p_related": 0.00025941834170233215,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

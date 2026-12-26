@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:60",
+ "hub": "openml",
+ "id": "openml:60",
+ "licence": "Public",
+ "n_cols": 41,
+ "n_rows": 5000,
+ "name": "waveform-5000",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/60",
+ "upload_date": "2014-04-06"
+}

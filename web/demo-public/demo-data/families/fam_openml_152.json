@@ -1,0 +1,45 @@
+{
+ "has_clear_root": false,
+ "id": "fam:openml:152",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:152",
+   "hub": "openml",
+   "id": "openml:152",
+   "licence": "Public",
+   "n_cols": 11,
+   "n_rows": 1000000,
+   "name": "Hyperplane_10_1E-3",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/152",
+   "upload_date": "2014-04-10"
+  },
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:152",
+   "hub": "openml",
+   "id": "openml:153",
+   "licence": "Public",
+   "n_cols": 11,
+   "n_rows": 1000000,
+   "name": "Hyperplane_10_1E-4",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/153",
+   "upload_date": "2014-04-10"
+  }
+ ],
+ "parents": [],
+ "related": [
+  {
+   "a": "openml:152",
+   "b": "openml:153",
+   "p_related": 0.939847082265079
+  }
+ ],
+ "roots": [
+  "openml:152",
+  "openml:153"
+ ],
+ "siblings": []
+}

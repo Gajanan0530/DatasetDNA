@@ -1,0 +1,18 @@
+{
+ "a": "openml:29",
+ "a_name": "credit-approval",
+ "b": "openml:38",
+ "b_name": "sick",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.005956050124771351,
+ "p_related": 0.00022180313674792333,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

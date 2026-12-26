@@ -1,0 +1,142 @@
+{
+ "a": "openml:25",
+ "a_name": "colic",
+ "b": "openml:27",
+ "b_name": "colic",
+ "child": null,
+ "columns": {
+  "child": "openml:27",
+  "dropped_from_parent": [
+   "Age",
+   "Hospital_Number",
+   "abdomen",
+   "abdominal_distension",
+   "abdominocentesis_appearance",
+   "capillary_refill_time",
+   "mucous_membranes",
+   "nasogastric_reflux",
+   "nasogastric_tube",
+   "outcome",
+   "pain",
+   "pathology_cp_data",
+   "peripheral_pulse",
+   "peristalsis",
+   "rectal_examination_-_feces",
+   "site_of_lesion",
+   "subtype_of_lesion",
+   "surgery",
+   "surgical_lesion",
+   "temperature_of_extremities",
+   "type_of_lesion"
+  ],
+  "new_in_child": [
+   "Age",
+   "abdomen",
+   "abdominal_distension",
+   "abdominocentesis_appearance",
+   "capillary_refill_time",
+   "mucous_membranes",
+   "nasogastric_reflux",
+   "nasogastric_tube",
+   "outcome",
+   "pain",
+   "peripheral_pulse",
+   "peristalsis",
+   "rectal_examination",
+   "surgery",
+   "surgical_lesion",
+   "temp_extremities"
+  ],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "abdomcentesis_total_protein",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "abdomcentesis_total_protein",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "nasogastric_reflux_PH",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "nasogastric_reflux_PH",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "packed_cell_volume",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "packed_cell_volume",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "pulse",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "pulse",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "rectal_temperature",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "rectal_temperature",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "respiratory_rate",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "respiratory_rate",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "total_protein",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "total_protein",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:25"
+ },
+ "confidence": 0.9765457588355615,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "70% of column names are shared by the two tables",
+  "if A is the parent: 100% of matched column pairs keep the same name from A to B",
+  "the smaller table has about 368 rows",
+  "the value cover differs by +0.19 between reading A as parent and B as parent",
+  "the value containment differs by +0.48 between reading A as parent and B as parent",
+  "if B is the parent: A has 1.22 times as many columns as B"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.6657521424987081,
+ "p_related": 0.9765457588355615,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

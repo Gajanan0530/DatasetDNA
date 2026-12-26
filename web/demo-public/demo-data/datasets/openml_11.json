@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:11",
+ "hub": "openml",
+ "id": "openml:11",
+ "licence": "Public",
+ "n_cols": 5,
+ "n_rows": 625,
+ "name": "balance-scale",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/11",
+ "upload_date": "2014-04-06"
+}

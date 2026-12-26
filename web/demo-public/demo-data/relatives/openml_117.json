@@ -1,0 +1,18 @@
+{
+ "checked_not_linked": 9,
+ "children": [],
+ "id": "openml:117",
+ "parents": [],
+ "related": [],
+ "siblings": [
+  {
+   "confidence": 0.9823904335396992,
+   "direction_source": null,
+   "id": "openml:116",
+   "labels": [],
+   "name": "BNG(bridges_version1,nominal,1000000)",
+   "relation": "sibling",
+   "sibling_reason": "model_sibling"
+  }
+ ]
+}

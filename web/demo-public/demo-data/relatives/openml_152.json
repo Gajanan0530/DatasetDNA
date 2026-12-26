@@ -1,0 +1,18 @@
+{
+ "checked_not_linked": 1,
+ "children": [],
+ "id": "openml:152",
+ "parents": [],
+ "related": [
+  {
+   "confidence": 0.939847082265079,
+   "direction_source": null,
+   "id": "openml:153",
+   "labels": [],
+   "name": "Hyperplane_10_1E-4",
+   "relation": "related",
+   "sibling_reason": null
+  }
+ ],
+ "siblings": []
+}

@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:30",
+ "hub": "openml",
+ "id": "openml:30",
+ "licence": "Public",
+ "n_cols": 11,
+ "n_rows": 5473,
+ "name": "page-blocks",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/30",
+ "upload_date": "2014-04-06"
+}

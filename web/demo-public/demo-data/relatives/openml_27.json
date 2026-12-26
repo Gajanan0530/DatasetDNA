@@ -1,0 +1,18 @@
+{
+ "checked_not_linked": 13,
+ "children": [],
+ "id": "openml:27",
+ "parents": [],
+ "related": [],
+ "siblings": [
+  {
+   "confidence": 0.9765457588355615,
+   "direction_source": null,
+   "id": "openml:25",
+   "labels": [],
+   "name": "colic",
+   "relation": "sibling",
+   "sibling_reason": "model_sibling"
+  }
+ ]
+}

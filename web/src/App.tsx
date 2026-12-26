@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, createBrowserRouter, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, createBrowserRouter, createHashRouter, useLocation } from "react-router-dom";
+
+import { DEMO } from "./api";
 
 import { Dataset } from "./pages/Dataset";
 import { Home } from "./pages/Home";
@@ -53,9 +55,11 @@ function Layout() {
               <li>
                 <NavLink to="/map">Map</NavLink>
               </li>
-              <li>
-                <a href="/api/docs">API</a>
-              </li>
+              {!DEMO && (
+                <li>
+                  <a href="/api/docs">API</a>
+                </li>
+              )}
             </ul>
           </nav>
           <span className="spacer" />
@@ -69,6 +73,15 @@ function Layout() {
           </select>
         </div>
       </header>
+      {DEMO && (
+        <div className="demo-banner" role="note" data-testid="demo-banner">
+          <div className="inner">
+            <strong>Read-only demo.</strong> An index of public OpenML tables, exported from the project's crawl. Uploads and
+            feedback are off here; to check your own table,{" "}
+            <a href="https://github.com/Gajanan0530/DatasetDNA#quick-start">run DatasetDNA on your machine</a>.
+          </div>
+        </div>
+      )}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
@@ -93,7 +106,8 @@ function NotFound() {
   );
 }
 
-export const router = createBrowserRouter([
+// GitHub Pages has no fallback for app routes, so the demo uses hash links (/#/map).
+export const router = (DEMO ? createHashRouter : createBrowserRouter)([
   {
     element: <Layout />,
     children: [

@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:120",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:120",
+   "hub": "openml",
+   "id": "openml:120",
+   "licence": "Public",
+   "n_cols": 23,
+   "n_rows": 1000000,
+   "name": "BNG(mushroom)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/120",
+   "upload_date": "2014-04-08"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:120"
+ ],
+ "siblings": []
+}

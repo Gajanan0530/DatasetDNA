@@ -1,0 +1,18 @@
+{
+ "a": "openml:37",
+ "a_name": "diabetes",
+ "b": "openml:44",
+ "b_name": "spambase",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.0045439166143386766,
+ "p_related": 0.02168600696295385,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

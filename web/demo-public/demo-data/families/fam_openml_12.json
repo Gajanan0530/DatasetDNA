@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:12",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:12",
+   "hub": "openml",
+   "id": "openml:12",
+   "licence": "Public",
+   "n_cols": 217,
+   "n_rows": 2000,
+   "name": "mfeat-factors",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/12",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:12"
+ ],
+ "siblings": []
+}

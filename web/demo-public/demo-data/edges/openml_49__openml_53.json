@@ -1,0 +1,173 @@
+{
+ "a": "openml:49",
+ "a_name": "heart-c",
+ "b": "openml:53",
+ "b_name": "heart-statlog",
+ "child": null,
+ "columns": {
+  "child": "openml:53",
+  "dropped_from_parent": [],
+  "new_in_child": [],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "age",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "age",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "chest",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "cp",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "class",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "exang",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "exercise_induced_angina",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "fbs",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "fasting_blood_sugar",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "sex",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "maximum_heart_rate_achieved",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thalach",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "number_of_major_vessels",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "ca",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "oldpeak",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "oldpeak",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "resting_blood_pressure",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "trestbps",
+    "score": 0.9375,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "resting_electrocardiographic_results",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thal",
+    "score": 0.7947194719471948,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "serum_cholestoral",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "chol",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "sex",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "num",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "slope",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "slope",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "thal",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "restecg",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   }
+  ],
+  "parent": "openml:49"
+ },
+ "confidence": 0.9963758656487962,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "if B is the parent: A has 1.12 times as many rows as B",
+  "22% of column names are shared by the two tables",
+  "if A is the parent: B has 0.89 times as many rows as A",
+  "if B is the parent: A's matched columns have 1.02 times as many distinct values as B's",
+  "if A is the parent: B has 0.89 times as many rows as A",
+  "if B is the parent: A has 1.12 times as many rows as B"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.9446782577688435,
+ "p_related": 0.9963758656487962,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

@@ -1,0 +1,18 @@
+{
+ "a": "openml:8",
+ "a_name": "liver-disorders",
+ "b": "openml:9",
+ "b_name": "autos",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.930226717432266,
+ "p_related": 0.0005792294543024941,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

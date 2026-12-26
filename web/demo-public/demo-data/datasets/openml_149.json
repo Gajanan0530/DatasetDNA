@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:149",
+ "hub": "openml",
+ "id": "openml:149",
+ "licence": "Public",
+ "n_cols": 73,
+ "n_rows": 1455525,
+ "name": "CovPokElec",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/149",
+ "upload_date": "2014-04-10"
+}

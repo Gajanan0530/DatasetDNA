@@ -1,0 +1,18 @@
+{
+ "a": "openml:12",
+ "a_name": "mfeat-factors",
+ "b": "openml:36",
+ "b_name": "segment",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.5430187841305736,
+ "p_related": 0.0006230532654872876,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

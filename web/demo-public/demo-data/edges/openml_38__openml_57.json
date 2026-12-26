@@ -1,0 +1,315 @@
+{
+ "a": "openml:38",
+ "a_name": "sick",
+ "b": "openml:57",
+ "b_name": "hypothyroid",
+ "child": "openml:38",
+ "columns": {
+  "child": "openml:38",
+  "dropped_from_parent": [],
+  "new_in_child": [],
+  "orientation": "decided",
+  "pairs": [
+   {
+    "child": "Class",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "Class",
+    "score": 0.5,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "FTI",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "FTI",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "FTI_measured",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "FTI_measured",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "I131_treatment",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "I131_treatment",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "T3",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "T3",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "T3_measured",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "T3_measured",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "T4U",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "T4U",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "T4U_measured",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "T4U_measured",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "TSH",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "TSH",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "TSH_measured",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "TSH_measured",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "TT4",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "TT4",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "TT4_measured",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "TT4_measured",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "age",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "age",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "goitre",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "goitre",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "hypopituitary",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "hypopituitary",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "lithium",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "lithium",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "on_antithyroid_medication",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "on_antithyroid_medication",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "on_thyroxine",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "on_thyroxine",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "pregnant",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "pregnant",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "psych",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "psych",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "query_hyperthyroid",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "query_hyperthyroid",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "query_hypothyroid",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "query_hypothyroid",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "query_on_thyroxine",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "query_on_thyroxine",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "referral_source",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "referral_source",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "sex",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "sex",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "sick",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "sick",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "thyroid_surgery",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thyroid_surgery",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "tumor",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "tumor",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:57"
+ },
+ "confidence": 0.7988163768654882,
+ "direction_source": "model",
+ "edge_type": "PARENT_OF",
+ "evidence": [
+  "if A is the parent: 97% of B's columns (weighted) match A's columns exactly",
+  "if B is the parent: 100% of matched column pairs keep the same name from B to A",
+  "if A is the parent: 100% of matched column pairs keep the same name from A to B",
+  "the value cover differs by -0.03 between reading A as parent and B as parent",
+  "if B is the parent: A's matched columns have 0.99 times as many distinct values as B's",
+  "if A is the parent: B's matched columns have 1.00 times as many distinct values as A's"
+ ],
+ "in_graph": "parent_link",
+ "labels": [
+  "NUMERIC_TRANSFORM"
+ ],
+ "p_a_is_parent": 0.19356598545179232,
+ "p_related": 0.9905539231415145,
+ "parent": "openml:57",
+ "why_direction": "The model gives 81% that hypothyroid (openml:57) is the parent of sick (openml:38)."
+}

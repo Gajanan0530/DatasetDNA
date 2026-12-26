@@ -1,4 +1,4 @@
-.PHONY: install test test-cov test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots trace ai-usage release
+.PHONY: install test test-cov test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots trace ai-usage release demo-data demo-build
 
 install:
 	uv sync
@@ -74,3 +74,11 @@ ai-usage:
 # Builds the benchmark release package (hashes and sketches only) from the local caches.
 release:
 	uv run python -m eval.build_release
+
+# The read-only demo on GitHub Pages (D-086): export the API's answers over the crawl
+# index, then build the static site into web/dist.
+demo-data:
+	uv run python -m eval.export_demo
+
+demo-build:
+	cd web && VITE_DEMO=1 npm run build

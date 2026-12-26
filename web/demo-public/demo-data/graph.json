@@ -1,0 +1,757 @@
+{
+ "links": [
+  {
+   "confidence": 0.9811924996356715,
+   "direction_source": "model",
+   "kind": "parent",
+   "source": "openml:121",
+   "target": "openml:25"
+  },
+  {
+   "confidence": 0.9841740439053908,
+   "direction_source": "model",
+   "kind": "parent",
+   "source": "openml:148",
+   "target": "openml:62"
+  },
+  {
+   "confidence": 0.9992678486165807,
+   "direction_source": "model",
+   "kind": "parent",
+   "source": "openml:149",
+   "target": "openml:150"
+  },
+  {
+   "confidence": 0.7988163768654882,
+   "direction_source": "model",
+   "kind": "parent",
+   "source": "openml:57",
+   "target": "openml:38"
+  },
+  {
+   "confidence": 0.9823904335396992,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:116",
+   "target": "openml:117"
+  },
+  {
+   "confidence": 0.939847082265079,
+   "direction_source": null,
+   "kind": "related",
+   "source": "openml:152",
+   "target": "openml:153"
+  },
+  {
+   "confidence": 0.9765457588355615,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:25",
+   "target": "openml:27"
+  },
+  {
+   "confidence": 0.6986466600742487,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:37",
+   "target": "openml:53"
+  },
+  {
+   "confidence": 0.9948982873502459,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:49",
+   "target": "openml:51"
+  },
+  {
+   "confidence": 0.9963758656487962,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:49",
+   "target": "openml:53"
+  },
+  {
+   "confidence": 0.831208135088387,
+   "direction_source": null,
+   "kind": "sibling",
+   "source": "openml:51",
+   "target": "openml:53"
+  }
+ ],
+ "nodes": [
+  {
+   "family_id": "fam:openml:10",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:10",
+   "name": "lymph"
+  },
+  {
+   "family_id": "fam:openml:11",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:11",
+   "name": "balance-scale"
+  },
+  {
+   "family_id": "fam:openml:115",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:115",
+   "name": "BNG(mfeat-karhunen,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:116",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:116",
+   "name": "BNG(bridges_version1,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:116",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:117",
+   "name": "BNG(bridges_version2,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:119",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:119",
+   "name": "BNG(cmc,nominal,55296)"
+  },
+  {
+   "family_id": "fam:openml:12",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:12",
+   "name": "mfeat-factors"
+  },
+  {
+   "family_id": "fam:openml:120",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:120",
+   "name": "BNG(mushroom)"
+  },
+  {
+   "family_id": "fam:openml:121",
+   "family_size": 3,
+   "hub": "openml",
+   "id": "openml:121",
+   "name": "BNG(colic.ORIG,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:122",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:122",
+   "name": "BNG(colic,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:123",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:123",
+   "name": "BNG(optdigits)"
+  },
+  {
+   "family_id": "fam:openml:124",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:124",
+   "name": "BNG(credit-a,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:125",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:125",
+   "name": "BNG(page-blocks,nominal,295245)"
+  },
+  {
+   "family_id": "fam:openml:126",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:126",
+   "name": "BNG(credit-g,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:127",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:127",
+   "name": "BNG(pendigits,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:128",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:128",
+   "name": "BNG(cylinder-bands,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:129",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:129",
+   "name": "BNG(dermatology,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:13",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:13",
+   "name": "breast-cancer"
+  },
+  {
+   "family_id": "fam:openml:131",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:131",
+   "name": "BNG(sick,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:132",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:132",
+   "name": "BNG(sonar,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:133",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:133",
+   "name": "BNG(glass,nominal,137781)"
+  },
+  {
+   "family_id": "fam:openml:134",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:134",
+   "name": "BNG(soybean)"
+  },
+  {
+   "family_id": "fam:openml:135",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:135",
+   "name": "BNG(spambase)"
+  },
+  {
+   "family_id": "fam:openml:136",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:136",
+   "name": "BNG(heart-c,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:137",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:137",
+   "name": "BNG(tic-tac-toe)"
+  },
+  {
+   "family_id": "fam:openml:138",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:138",
+   "name": "BNG(heart-h,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:139",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:139",
+   "name": "BNG(trains)"
+  },
+  {
+   "family_id": "fam:openml:14",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:14",
+   "name": "mfeat-fourier"
+  },
+  {
+   "family_id": "fam:openml:140",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:140",
+   "name": "BNG(heart-statlog,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:141",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:141",
+   "name": "BNG(vehicle,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:142",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:142",
+   "name": "BNG(hepatitis,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:143",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:143",
+   "name": "BNG(vote)"
+  },
+  {
+   "family_id": "fam:openml:144",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:144",
+   "name": "BNG(hypothyroid,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:146",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:146",
+   "name": "BNG(ionosphere)"
+  },
+  {
+   "family_id": "fam:openml:147",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:147",
+   "name": "BNG(waveform-5000,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:148",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:148",
+   "name": "BNG(zoo,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:149",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:149",
+   "name": "CovPokElec"
+  },
+  {
+   "family_id": "fam:openml:15",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:15",
+   "name": "breast-w"
+  },
+  {
+   "family_id": "fam:openml:149",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:150",
+   "name": "covertype"
+  },
+  {
+   "family_id": "fam:openml:151",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:151",
+   "name": "electricity"
+  },
+  {
+   "family_id": "fam:openml:152",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:152",
+   "name": "Hyperplane_10_1E-3"
+  },
+  {
+   "family_id": "fam:openml:152",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:153",
+   "name": "Hyperplane_10_1E-4"
+  },
+  {
+   "family_id": "fam:openml:154",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:154",
+   "name": "LED(50000)"
+  },
+  {
+   "family_id": "fam:openml:155",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:155",
+   "name": "pokerhand"
+  },
+  {
+   "family_id": "fam:openml:156",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:156",
+   "name": "RandomRBF_0_0"
+  },
+  {
+   "family_id": "fam:openml:16",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:16",
+   "name": "mfeat-karhunen"
+  },
+  {
+   "family_id": "fam:openml:18",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:18",
+   "name": "mfeat-morphological"
+  },
+  {
+   "family_id": "fam:openml:20",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:20",
+   "name": "mfeat-pixel"
+  },
+  {
+   "family_id": "fam:openml:22",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:22",
+   "name": "mfeat-zernike"
+  },
+  {
+   "family_id": "fam:openml:23",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:23",
+   "name": "cmc"
+  },
+  {
+   "family_id": "fam:openml:24",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:24",
+   "name": "mushroom"
+  },
+  {
+   "family_id": "fam:openml:121",
+   "family_size": 3,
+   "hub": "openml",
+   "id": "openml:25",
+   "name": "colic"
+  },
+  {
+   "family_id": "fam:openml:26",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:26",
+   "name": "nursery"
+  },
+  {
+   "family_id": "fam:openml:121",
+   "family_size": 3,
+   "hub": "openml",
+   "id": "openml:27",
+   "name": "colic"
+  },
+  {
+   "family_id": "fam:openml:28",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:28",
+   "name": "optdigits"
+  },
+  {
+   "family_id": "fam:openml:29",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:29",
+   "name": "credit-approval"
+  },
+  {
+   "family_id": "fam:openml:3",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:3",
+   "name": "kr-vs-kp"
+  },
+  {
+   "family_id": "fam:openml:30",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:30",
+   "name": "page-blocks"
+  },
+  {
+   "family_id": "fam:openml:31",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:31",
+   "name": "credit-g"
+  },
+  {
+   "family_id": "fam:openml:32",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:32",
+   "name": "pendigits"
+  },
+  {
+   "family_id": "fam:openml:35",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:35",
+   "name": "dermatology"
+  },
+  {
+   "family_id": "fam:openml:36",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:36",
+   "name": "segment"
+  },
+  {
+   "family_id": "fam:openml:37",
+   "family_size": 4,
+   "hub": "openml",
+   "id": "openml:37",
+   "name": "diabetes"
+  },
+  {
+   "family_id": "fam:openml:38",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:38",
+   "name": "sick"
+  },
+  {
+   "family_id": "fam:openml:39",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:39",
+   "name": "ecoli"
+  },
+  {
+   "family_id": "fam:openml:40",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:40",
+   "name": "sonar"
+  },
+  {
+   "family_id": "fam:openml:41",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:41",
+   "name": "glass"
+  },
+  {
+   "family_id": "fam:openml:42",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:42",
+   "name": "soybean"
+  },
+  {
+   "family_id": "fam:openml:43",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:43",
+   "name": "haberman"
+  },
+  {
+   "family_id": "fam:openml:44",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:44",
+   "name": "spambase"
+  },
+  {
+   "family_id": "fam:openml:46",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:46",
+   "name": "splice"
+  },
+  {
+   "family_id": "fam:openml:48",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:48",
+   "name": "tae"
+  },
+  {
+   "family_id": "fam:openml:37",
+   "family_size": 4,
+   "hub": "openml",
+   "id": "openml:49",
+   "name": "heart-c"
+  },
+  {
+   "family_id": "fam:openml:5",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:5",
+   "name": "arrhythmia"
+  },
+  {
+   "family_id": "fam:openml:50",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:50",
+   "name": "tic-tac-toe"
+  },
+  {
+   "family_id": "fam:openml:37",
+   "family_size": 4,
+   "hub": "openml",
+   "id": "openml:51",
+   "name": "heart-h"
+  },
+  {
+   "family_id": "fam:openml:37",
+   "family_size": 4,
+   "hub": "openml",
+   "id": "openml:53",
+   "name": "heart-statlog"
+  },
+  {
+   "family_id": "fam:openml:54",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:54",
+   "name": "vehicle"
+  },
+  {
+   "family_id": "fam:openml:55",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:55",
+   "name": "hepatitis"
+  },
+  {
+   "family_id": "fam:openml:56",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:56",
+   "name": "vote"
+  },
+  {
+   "family_id": "fam:openml:38",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:57",
+   "name": "hypothyroid"
+  },
+  {
+   "family_id": "fam:openml:59",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:59",
+   "name": "ionosphere"
+  },
+  {
+   "family_id": "fam:openml:6",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:6",
+   "name": "letter"
+  },
+  {
+   "family_id": "fam:openml:60",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:60",
+   "name": "waveform-5000"
+  },
+  {
+   "family_id": "fam:openml:61",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:61",
+   "name": "iris"
+  },
+  {
+   "family_id": "fam:openml:148",
+   "family_size": 2,
+   "hub": "openml",
+   "id": "openml:62",
+   "name": "zoo"
+  },
+  {
+   "family_id": "fam:openml:7",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:7",
+   "name": "audiology"
+  },
+  {
+   "family_id": "fam:openml:70",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:70",
+   "name": "BNG(anneal,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:71",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:71",
+   "name": "BNG(anneal.ORIG,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:72",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:72",
+   "name": "BNG(kr-vs-kp)"
+  },
+  {
+   "family_id": "fam:openml:73",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:73",
+   "name": "BNG(labor,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:74",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:74",
+   "name": "BNG(letter,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:76",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:76",
+   "name": "BNG(lymph,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:77",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:77",
+   "name": "BNG(breast-cancer,nominal,1000000)"
+  },
+  {
+   "family_id": "fam:openml:8",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:8",
+   "name": "liver-disorders"
+  },
+  {
+   "family_id": "fam:openml:9",
+   "family_size": 1,
+   "hub": "openml",
+   "id": "openml:9",
+   "name": "autos"
+  }
+ ],
+ "total_nodes": 96,
+ "truncated": false
+}

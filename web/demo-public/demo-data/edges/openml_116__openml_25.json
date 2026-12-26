@@ -1,0 +1,18 @@
+{
+ "a": "openml:116",
+ "a_name": "BNG(bridges_version1,nominal,1000000)",
+ "b": "openml:25",
+ "b_name": "colic",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9914577785116849,
+ "p_related": 0.00021884340094214245,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

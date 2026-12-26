@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:133",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:133",
+   "hub": "openml",
+   "id": "openml:133",
+   "licence": "Public",
+   "n_cols": 10,
+   "n_rows": 137781,
+   "name": "BNG(glass,nominal,137781)",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/133",
+   "upload_date": "2014-04-09"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:133"
+ ],
+ "siblings": []
+}

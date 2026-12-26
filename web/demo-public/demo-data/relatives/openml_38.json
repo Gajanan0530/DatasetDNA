@@ -1,0 +1,20 @@
+{
+ "checked_not_linked": 25,
+ "children": [],
+ "id": "openml:38",
+ "parents": [
+  {
+   "confidence": 0.7988163768654882,
+   "direction_source": "model",
+   "id": "openml:57",
+   "labels": [
+    "NUMERIC_TRANSFORM"
+   ],
+   "name": "hypothyroid",
+   "relation": "parent",
+   "sibling_reason": null
+  }
+ ],
+ "related": [],
+ "siblings": []
+}

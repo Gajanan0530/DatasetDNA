@@ -1,0 +1,18 @@
+{
+ "a": "openml:29",
+ "a_name": "credit-approval",
+ "b": "openml:53",
+ "b_name": "heart-statlog",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9926654173138032,
+ "p_related": 0.004394827765456695,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

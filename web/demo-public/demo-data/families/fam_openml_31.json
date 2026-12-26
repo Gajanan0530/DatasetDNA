@@ -1,0 +1,25 @@
+{
+ "has_clear_root": true,
+ "id": "fam:openml:31",
+ "members": [
+  {
+   "date_year_only": false,
+   "family_id": "fam:openml:31",
+   "hub": "openml",
+   "id": "openml:31",
+   "licence": "Public",
+   "n_cols": 21,
+   "n_rows": 1000,
+   "name": "credit-g",
+   "publishable": false,
+   "source_url": "https://www.openml.org/d/31",
+   "upload_date": "2014-04-06"
+  }
+ ],
+ "parents": [],
+ "related": [],
+ "roots": [
+  "openml:31"
+ ],
+ "siblings": []
+}

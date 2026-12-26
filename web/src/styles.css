@@ -122,7 +122,7 @@ p { margin: 0 0 0.75rem; }
 .site-header {
   background: var(--surface); border-bottom: 1px solid var(--hairline);
 }
-.site-header .inner, main, .site-footer .inner {
+.site-header .inner, .demo-banner .inner, main, .site-footer .inner {
   max-width: 72rem; margin: 0 auto; padding: 0 1.25rem;
 }
 .site-header .inner { display: flex; align-items: center; gap: 1.5rem; min-height: 3.5rem; }
@@ -246,3 +246,7 @@ table.data code { font-size: 0.85rem; }
   .meter .fill { background: CanvasText; }
   .badge.low { border: 2px solid CanvasText; }
 }
+
+/* The read-only demo on GitHub Pages (D-086). */
+.demo-banner { background: var(--warn-bg); border-bottom: 1px solid var(--warn); font-size: 0.9rem; }
+.demo-banner .inner { padding-top: 0.5rem; padding-bottom: 0.5rem; }

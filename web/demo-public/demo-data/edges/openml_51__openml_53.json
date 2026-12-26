@@ -1,0 +1,147 @@
+{
+ "a": "openml:51",
+ "a_name": "heart-h",
+ "b": "openml:53",
+ "b_name": "heart-statlog",
+ "child": null,
+ "columns": {
+  "child": "openml:53",
+  "dropped_from_parent": [
+   "slope",
+   "thal"
+  ],
+  "new_in_child": [
+   "age",
+   "maximum_heart_rate_achieved",
+   "oldpeak"
+  ],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "chest",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "chest_pain",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "class",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "fbs",
+    "score": 0.7782312925170068,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "exercise_induced_angina",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "sex",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "fasting_blood_sugar",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "num",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "number_of_major_vessels",
+    "factor": null,
+    "n_bins": 4,
+    "offset": null,
+    "parent": "age",
+    "score": 1.0,
+    "step": null,
+    "transform": "binned"
+   },
+   {
+    "child": "resting_blood_pressure",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "thalach",
+    "score": 0.9,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "resting_electrocardiographic_results",
+    "factor": null,
+    "n_bins": 3,
+    "offset": null,
+    "parent": "trestbps",
+    "score": 0.9965986394557823,
+    "step": null,
+    "transform": "binned"
+   },
+   {
+    "child": "serum_cholestoral",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "chol",
+    "score": 0.8,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "sex",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "exang",
+    "score": 0.7972789115646259,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "slope",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "oldpeak",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "thal",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "restecg",
+    "score": 0.7972789115646259,
+    "step": null,
+    "transform": "recoded"
+   }
+  ],
+  "parent": "openml:51"
+ },
+ "confidence": 0.831208135088387,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "if B is the parent: A has 1.09 times as many rows as B",
+  "if B is the parent: 65% of A's columns (weighted) match B's columns exactly",
+  "23% of column names are shared by the two tables"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.41519661227658466,
+ "p_related": 0.831208135088387,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

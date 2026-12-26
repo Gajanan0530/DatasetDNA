@@ -1,0 +1,18 @@
+{
+ "a": "openml:40",
+ "a_name": "sonar",
+ "b": "openml:57",
+ "b_name": "hypothyroid",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.02838153102900077,
+ "p_related": 0.00012394829238832563,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

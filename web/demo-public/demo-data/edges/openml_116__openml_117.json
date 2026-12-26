@@ -1,0 +1,149 @@
+{
+ "a": "openml:116",
+ "a_name": "BNG(bridges_version1,nominal,1000000)",
+ "b": "openml:117",
+ "b_name": "BNG(bridges_version2,nominal,1000000)",
+ "child": null,
+ "columns": {
+  "child": "openml:117",
+  "dropped_from_parent": [
+   "LANES",
+   "LENGTH"
+  ],
+  "new_in_child": [
+   "ERECTED",
+   "LOCATION"
+  ],
+  "orientation": "assumed",
+  "pairs": [
+   {
+    "child": "CLEAR-G",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "CLEAR-G",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "IDENTIF",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "IDENTIF",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "LANES",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "LOCATION",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "LENGTH",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "SPAN",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "MATERIAL",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "MATERIAL",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "PURPOSE",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "PURPOSE",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "REL-L",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "REL-L",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "RIVER",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "RIVER",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "SPAN",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "ERECTED",
+    "score": 0.8,
+    "step": null,
+    "transform": "recoded"
+   },
+   {
+    "child": "T-OR-D",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "T-OR-D",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   },
+   {
+    "child": "TYPE",
+    "factor": null,
+    "n_bins": null,
+    "offset": null,
+    "parent": "TYPE",
+    "score": 1.0,
+    "step": null,
+    "transform": "exact"
+   }
+  ],
+  "parent": "openml:116"
+ },
+ "confidence": 0.9823904335396992,
+ "direction_source": "undetermined",
+ "edge_type": "SIBLING",
+ "evidence": [
+  "if B is the parent: 83% of A's columns (weighted) match B's columns exactly",
+  "if A is the parent: 72% of B's columns (weighted) match A's columns exactly",
+  "if A is the parent: matched columns of B and A have a mean match score of 0.99",
+  "if A is the parent: B's matched columns keep 1.0 fewer decimals than A's",
+  "the decimal loss differs by +1.00 between reading A as parent and B as parent",
+  "the value cover differs by -0.11 between reading A as parent and B as parent"
+ ],
+ "in_graph": "sibling",
+ "labels": [],
+ "p_a_is_parent": 0.18421635119650787,
+ "p_related": 0.9823904335396992,
+ "parent": null,
+ "why_direction": "No direction: siblings share a source, neither came from the other."
+}

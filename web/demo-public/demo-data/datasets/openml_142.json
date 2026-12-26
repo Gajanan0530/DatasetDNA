@@ -1,0 +1,13 @@
+{
+ "date_year_only": false,
+ "family_id": "fam:openml:142",
+ "hub": "openml",
+ "id": "openml:142",
+ "licence": "Public",
+ "n_cols": 20,
+ "n_rows": 1000000,
+ "name": "BNG(hepatitis,nominal,1000000)",
+ "publishable": false,
+ "source_url": "https://www.openml.org/d/142",
+ "upload_date": "2014-04-09"
+}

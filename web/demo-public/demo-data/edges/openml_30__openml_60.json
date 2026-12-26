@@ -1,0 +1,18 @@
+{
+ "a": "openml:30",
+ "a_name": "page-blocks",
+ "b": "openml:60",
+ "b_name": "waveform-5000",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9032696922263469,
+ "p_related": 0.00016395816197067525,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}

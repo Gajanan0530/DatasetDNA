@@ -1,0 +1,18 @@
+{
+ "a": "openml:151",
+ "a_name": "electricity",
+ "b": "openml:36",
+ "b_name": "segment",
+ "child": null,
+ "columns": null,
+ "confidence": null,
+ "direction_source": "undetermined",
+ "edge_type": "UNRELATED",
+ "evidence": [],
+ "in_graph": "not_linked",
+ "labels": [],
+ "p_a_is_parent": 0.9579306309415809,
+ "p_related": 0.0002992273216061553,
+ "parent": null,
+ "why_direction": "No direction: the tables were judged unrelated."
+}
