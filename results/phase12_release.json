@@ -1,0 +1,41 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-26T08:08:50+00:00",
+    "git_dirty": false,
+    "git_sha": "fa4344f0c783208aebb3508a5153548c94616f0f",
+    "seed": 20260101
+  },
+  "result": {
+    "base_tables_by_release_basis": {
+      "None": 4,
+      "openml_public_label": 187,
+      "publishable_licence": 187
+    },
+    "bytes": 354095961,
+    "checks": {
+      "metadata_keys_expected": true,
+      "no_raw_data_files": true,
+      "under_asset_limit": true
+    },
+    "files": 27,
+    "manifest_sha256": "12afec6db8ee9c29cc0ff59a1d17171b8a9f49152ec4a9f209f62d7f87cf8999",
+    "sketches": 4690,
+    "sketches_by_source": {
+      "v2_test": {
+        "left_out_licence": 16,
+        "openml_public_label": 260,
+        "publishable_licence": 113
+      },
+      "v2_train_val": {
+        "left_out_hidden_copy": 1251,
+        "left_out_licence": 50,
+        "openml_public_label": 1863,
+        "publishable_licence": 342
+      },
+      "v3_uci": {
+        "publishable_licence": 2112
+      }
+    },
+    "version": "v1.0"
+  }
+}
