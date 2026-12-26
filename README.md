@@ -122,9 +122,6 @@ All logged in `docs/NEGATIVE_RESULTS.md`:
 - **Evidence wording** is plain but sometimes awkward; rewording is candidate work.
 - **The crawl covers OpenML only** so far; UCI and PMLB are used in the families and cross-hub tests.
 
-## Who wrote what
-
-The project owner wrote the 19 owner modules by hand: canonicalization, fingerprints, LSH, alignment, features, models, metrics, graph and checkpointing. Claude Code wrote everything else: tooling, tests, the evaluation harness, the API, the UI and the docs. See `docs/OWNERSHIP.md` and `AI_USAGE.md`.
 
 ## License
 
@@ -132,5 +129,5 @@ The code is under the MIT License (`LICENSE`). It does not cover the datasets: e
 
 ## More
 
-- Spec: `docs/SPEC.md` (full: `docs/MASTER_PROMPT.md`). Progress: `docs/PROGRESS.md`. Decisions: `docs/DECISIONS.md`.
+- Spec: `docs/SPEC.md`. Progress: `docs/PROGRESS.md`. Decisions: `docs/DECISIONS.md`.
 - API: `docs/API.md`. UI: `docs/UI.md`. Crawling: `docs/CRAWL.md`. Security: `docs/SECURITY.md`. Model cards: `docs/model_cards/`.
