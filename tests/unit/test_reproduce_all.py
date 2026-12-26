@@ -202,9 +202,8 @@ def test_compare_only_reads_the_finished_steps_back(tmp_path: Path) -> None:
 
 def test_logged_commands_hold_no_machine_path() -> None:
     root = Path("/home/someone/clone")
-    cmd = f"benchmark.build_benchmark --manifest-root {root}/data/cache/m --registry x.yaml"
-    assert (
-        ra.portable(cmd, root)
-        == "benchmark.build_benchmark --manifest-root data/cache/m --registry x.yaml"
-    )
+    # Joined with Path, as the stages do, so the separator is the platform's own.
+    cmd = f"benchmark.build_benchmark --manifest-root {root / 'data' / 'cache' / 'm'} --registry x"
+    rel = Path("data", "cache", "m")
+    assert ra.portable(cmd, root) == f"benchmark.build_benchmark --manifest-root {rel} --registry x"
     assert ra.portable(f"x --dir {root}", root) == "x --dir ."
