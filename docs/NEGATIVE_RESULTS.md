@@ -164,3 +164,8 @@ Result: `results/phase11_reproduce.json` (every rebuildable result matches; D-07
 - **pillow CVE-2026-137940** has no fixed release. Accepted: dev-only, not in the server or the image, `ImageMath` unused (D-077).
 - **The golden false friend C still fails locally** (Phase 4 entry above), so the local coverage run exits 1 (`results/phase11_coverage.json`, run `local`).
 - **My own slip during the rebuild:** I watched the wrong process id, thought the run had died and started a second copy. I stopped it within a minute, before it wrote anything.
+
+## Phase 12: what the release work showed up (2026-12-26)
+- **My licence question was wrong at first.** In the plan I offered OpenML's "Public" as an open licence. D-018 (Phase 1) had already decided it is the upload's visibility, not a licence. I corrected the question; the owner then chose to include those tables in the release package anyway (D-082), and the package README says what "Public" means.
+- **The first README draft held numbers no result stores:** sums of counts (for example 5 parent links plus 6 sibling links written as 11) and an example confidence. The tracer flagged them; one sum had passed only because the same number appears elsewhere in that file. Sums were removed and the rest checked by hand (D-083).
+- **The first package build marked its own provenance dirty,** because it wrote the committed checksum file before the result. Fixed by writing the result first.

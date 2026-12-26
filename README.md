@@ -100,6 +100,10 @@ Over 2241 indexed tables, the true parent is among the top 10 candidates for 0.7
 - On 96 indexed tables, a lookup by file takes 109.25 ms at p95 ([results/phase11_performance.json](results/phase11_performance.json)).
 - The security and privacy audit passes all its checks ([results/phase11_security_audit.json](results/phase11_security_audit.json)).
 
+## Benchmark release
+
+The v1.0 package holds the frozen pair manifests, the base-table registries and 4690 table sketches: salted hashes, column names and aggregate statistics, no cell values ([results/phase12_release.json](results/phase12_release.json)). Tables with GPL, non-commercial or unknown licences appear by ID and sha256 only (D-081, D-082). Checksums: `release/MANIFEST.sha256`. Build it with `make release`.
+
 ## Related work
 
 - **SimClone** (Yang et al., arXiv 2407.12802) detects tabular clones from value similarity with supervised classifiers. It gives a clone or not-clone answer with no direction. DatasetDNA reimplements it from the paper as its published baseline (D-051).
