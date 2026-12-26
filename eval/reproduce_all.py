@@ -20,7 +20,7 @@ Stages, in phase order (D-076):
    hub listings, and rebuilding them would drop the pins.
 3. ``benchmarks`` and ``spot_checks`` (Phase 1), then Phases 2 to 7.
 
-Two known differences are checked, not hidden:
+Three known differences are checked, not hidden:
 
 * Bundles stamp the commit that trained them, so a rebuild has other bytes. Putting the
   committed stamp back must give the committed sha256 (``identical_apart_from_code_sha``).
@@ -28,10 +28,15 @@ Two known differences are checked, not hidden:
 * The committed Phase 3 recall, detection and diagnostics lack one base that had not
   finished sketching. They rerun on a corpus copy without it
   (``identical_on_committed_inputs``); the full-rebuild differences are listed too.
+* Two Phase 1 results were written just before ff1baa9 changed how skips are reported:
+  it added `incomplete_parquet` and lengthened the skip reasons. Only that field, and
+  reasons whose committed text starts the rebuilt one, are excused
+  (``identical_apart_from_later_reporting``, `LATER_REPORTING`).
 
 Not reproduced, by design: the registry summaries (live listings) and every Phase 8
 result (a crawl of what OpenML served that day; its data is never committed). The frozen
-test split is not scored again: `phase5_test_run --rerun-identical` re-checks it.
+test split is not scored again: `phase5_test_run --rerun-identical` re-checks it, and the
+file counts as ``identical_by_rerun_check`` only if the run's log shows that step passed.
 
 Each finished step leaves a stamp in `data/cache/reproduce/`, so a stopped run resumes.
 
@@ -517,6 +522,48 @@ KNOWN_EDITS: dict[str, list[tuple[bytes, bytes]]] = {
 }
 
 
+# Results written just before a commit changed how they report, not what they find
+# (NEGATIVE_RESULTS, Phase 11). Excused only as listed: a field the commit added, or a
+# reason under ``longer`` whose committed text is the exact start of the rebuilt one.
+LATER_REPORTING: dict[str, dict[str, Any]] = {
+    "results/phase1_fetch_all.json": {"commit": "ff1baa9", "added": ["incomplete_parquet"]},
+    "results/benchmark_v2_stats.json": {"commit": "ff1baa9", "longer": "skipped_bases."},
+}
+# Results that are checked by a rerun, never rewritten (D-049): the step that checks.
+RERUN_CHECKED = {"results/phase5_test.json": "eval.phase5_test_run --rerun-identical"}
+MISSING = object()
+
+
+def is_placeholder(path: str) -> bool:
+    """A file such as ``results/.gitkeep``: it keeps the folder in git, not a result."""
+    return Path(path).name.startswith(".")
+
+
+def rerun_checked(path: str, ran: set[str]) -> dict[str, Any]:
+    step = RERUN_CHECKED[path]
+    return {"status": "identical_by_rerun_check" if step in ran else "not_written", "by": step}
+
+
+def later_reporting(path: str, old: Any, new: Any, where: list[str]) -> bool:
+    rule = LATER_REPORTING.get(path)
+    if not rule or not where:
+        return False
+    for w in where:
+        o, n = get(old, w), get(new, w)
+        added = w in rule.get("added", []) and o is MISSING
+        prefix = rule.get("longer")
+        longer = (
+            prefix is not None
+            and w.startswith(prefix)
+            and isinstance(o, str)
+            and isinstance(n, str)
+            and n.startswith(o)
+        )
+        if not (added or longer):
+            return False
+    return True
+
+
 def compare_markdown(path: str, rebuilt: bytes) -> dict[str, Any]:
     new, old = no_stamp(rebuilt), no_stamp(committed(path))
     if new == old:
@@ -539,6 +586,14 @@ def at(x: Any, path: str) -> Any:
     return x
 
 
+def get(x: Any, path: str) -> Any:
+    """``at``, or ``MISSING`` where one side lacks the path."""
+    try:
+        return at(x, path)
+    except (KeyError, IndexError, TypeError):
+        return MISSING
+
+
 def compare_json(
     path: str, new_file: Path | None = None, restamped: dict[str, str] | None = None
 ) -> dict[str, Any]:
@@ -551,13 +606,19 @@ def compare_json(
     where = diff_paths(o, n)
     status = "identical" if not where else "differs"
     stamps = restamped or {}
-    if where and all(isinstance(at(n, w), str) and stamps.get(at(n, w)) == at(o, w) for w in where):
+    if where and all(
+        isinstance(get(n, w), str) and stamps.get(get(n, w)) == get(o, w) for w in where
+    ):
         status = "identical_apart_from_code_sha"
-    return {
+    out: dict[str, Any] = {
         "status": status,
         "differs_at": where,
         "timing_fields_left_out": len(set(dropped)),
     }
+    if status == "differs" and later_reporting(path, o, n, where):
+        out["status"] = "identical_apart_from_later_reporting"
+        out["reporting_changed_in"] = LATER_REPORTING[path]["commit"]
+    return out
 
 
 def compare_phase3_as_committed(path: str) -> dict[str, Any]:
@@ -598,12 +659,20 @@ def compare_manifests(scratch: Path = SCRATCH_MANIFESTS) -> dict[str, Any]:
     return out
 
 
-def compare(written_since: float, restamped: dict[str, str] | None = None) -> dict[str, Any]:
+def compare(
+    written_since: float,
+    restamped: dict[str, str] | None = None,
+    ran: set[str] | None = None,
+) -> dict[str, Any]:
+    """``ran`` holds the commands this run's log shows as passed."""
     tracked = [p for p in git("ls-files").splitlines()]
     files: dict[str, Any] = {}
     for p in sorted(tracked):
         full = REPO_ROOT / p
-        if p in SELF or LATER_PHASES.match(p):
+        if p in SELF or LATER_PHASES.match(p) or is_placeholder(p):
+            continue
+        if p in RERUN_CHECKED:
+            files[p] = rerun_checked(p, ran or set())
             continue
         if p in NOT_REPRODUCED:
             files[p] = {"status": "not_reproduced", "reason": NOT_REPRODUCED[p]}
@@ -642,6 +711,11 @@ def compare(written_since: float, restamped: dict[str, str] | None = None) -> di
 # --------------------------------------------------------------------------- main
 
 
+def logged_steps(stamps: Path) -> list[dict[str, Any]]:
+    """The finished steps, read back from their stamps (for ``--compare-only``)."""
+    return [json.loads(f.read_text(encoding="utf-8")) for f in sorted(stamps.glob("*.done"))]
+
+
 def main(argv: Sequence[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=(__doc__ or "").split("\n")[0])
     ap.add_argument("--plan-only", action="store_true", help="measure the downloads and stop")
@@ -673,6 +747,8 @@ def main(argv: Sequence[str] | None = None) -> None:
         log.append({"step": "plan", **p})
         for st in stages():
             run_stage(st, log)
+    else:
+        log = logged_steps(stamp_dir())
     report = {
         "head": git("rev-parse", "HEAD").strip(),
         "python": sys.version.split()[0],
@@ -687,6 +763,7 @@ def main(argv: Sequence[str] | None = None) -> None:
                 for e in log
                 if e.get("status") == "identical_apart_from_code_sha"
             },
+            {e["command"] for e in log if "command" in e},
         ),
     }
     from datasetdna.results import write_result

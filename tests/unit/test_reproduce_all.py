@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Mapping
 from pathlib import Path
 
 import pytest
@@ -135,3 +136,65 @@ def test_phase3_trims_only_keys_the_left_out_base_alone_sketched() -> None:
     assert got == {"x0", "x1", "x1:h"}  # y0 is also sketched by y's own group
     with pytest.raises(SystemExit):
         ra.phase3_keys_only_in("z", groups, ":h")
+
+
+def _committed_json(monkeypatch: pytest.MonkeyPatch, result: Mapping[str, object]) -> None:
+    import json
+
+    monkeypatch.setattr(ra, "committed", lambda p: json.dumps({"result": result}).encode())
+
+
+def _rebuilt(tmp_path: Path, result: Mapping[str, object]) -> Path:
+    import json
+
+    new = tmp_path / "r.json"
+    new.write_text(json.dumps({"result": result}), encoding="utf-8")
+    return new
+
+
+def test_a_field_added_by_later_reporting_code_is_reported(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    path = "results/phase1_fetch_all.json"
+    _committed_json(monkeypatch, {"n": 2})
+    new = _rebuilt(tmp_path, {"n": 2, "incomplete_parquet": ["a"]})
+    out = ra.compare_json(path, new)
+    assert out["status"] == "identical_apart_from_later_reporting"
+    assert out["reporting_changed_in"] == ra.LATER_REPORTING[path]["commit"]
+    # Only for the file it was added to, and never with another difference.
+    assert ra.compare_json("results/other.json", new)["status"] == "differs"
+    new = _rebuilt(tmp_path, {"n": 3, "incomplete_parquet": ["a"]})
+    assert ra.compare_json(path, new)["status"] == "differs"
+
+
+def test_a_longer_skip_reason_must_start_with_the_committed_one(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path
+) -> None:
+    path = "results/benchmark_v2_stats.json"
+    _committed_json(monkeypatch, {"skipped_bases": {"b": "load failed: ArrowInvalid"}})
+    longer = {"skipped_bases": {"b": "load failed: ArrowInvalid: could not open"}}
+    out = ra.compare_json(path, _rebuilt(tmp_path, longer))
+    assert out["status"] == "identical_apart_from_later_reporting"
+    other = {"skipped_bases": {"b": "load failed: KeyError: x"}}
+    assert ra.compare_json(path, _rebuilt(tmp_path, other))["status"] == "differs"
+    extra = {"skipped_bases": {"b": "load failed: ArrowInvalid", "c": "load failed"}}
+    assert ra.compare_json(path, _rebuilt(tmp_path, extra))["status"] == "differs"
+
+
+def test_the_test_result_counts_only_if_its_rerun_check_passed() -> None:
+    path = "results/phase5_test.json"
+    assert ra.rerun_checked(path, {ra.RERUN_CHECKED[path]})["status"] == "identical_by_rerun_check"
+    assert ra.rerun_checked(path, set())["status"] == "not_written"
+
+
+def test_placeholder_files_are_not_results() -> None:
+    assert ra.is_placeholder("results/.gitkeep")
+    assert not ra.is_placeholder("results/phase2_golden.json")
+
+
+def test_compare_only_reads_the_finished_steps_back(tmp_path: Path) -> None:
+    import json
+
+    (tmp_path / "phase5.2.done").write_text(json.dumps({"command": "a --rerun-identical"}))
+    (tmp_path / "started").write_text("1.0")
+    assert ra.logged_steps(tmp_path) == [{"command": "a --rerun-identical"}]
