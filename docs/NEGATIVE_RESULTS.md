@@ -149,3 +149,18 @@ Result: `results/phase8_privacy_recheck.json` (first run, `pass: false`).
 - **Evidence wording is hard to read in the UI.** The Phase 4 evidence sentences say "A" and "B" and can repeat (two features give the same sentence); some read oddly, such as "B has 0.00 times as many rows as A" for zoo against its million-row BNG table. The UI now drops repeats and says which table is A and which is B. The sentences themselves are unchanged; rewording them is candidate work.
 - **No real low-confidence link.** On the Phase 8 crawl index every link is at 0.699 or above, so the low-confidence state is shown from the test fixture.
 - **The first force layout of the map overlapped labels** and shrank them as the graph spread. Replaced by one tree layout per family, packed in rows.
+
+## Phase 11: what the fresh-clone rebuild showed up (2026-12-26)
+Result: `results/phase11_reproduce.json` (every rebuildable result matches; D-078 lists what is excused and why).
+- **My UCI size estimate was wrong.** I first counted the converted cache, not the CSV downloads; UCI sends no file sizes. The owner raised the hard stop from about 1.2 GB to 2.2 GB before any download (D-076). The rebuild downloaded 1,651,641,032 bytes.
+- **Bundles stamp the commit that trained them.** The rebuilt Phase 4 bundle differed from the frozen one in 35 bytes: the stored `code_sha`. Putting the committed stamp back gives exactly the frozen sha256 `c8cf8b70…`; the UCI bundle behaves the same. A model's file hash therefore depends on the commit it was trained at, not only on its inputs.
+- **The committed Phase 3 numbers lack one base.** They were computed before `openml:42705` finished sketching (Phase 3 entry above). The full rebuild includes it, so recall, detection and diagnostics differ; rerun without it, all three are identical. The committed numbers are kept for now; whether to update them is the owner's call.
+- **Two Phase 1 results were written by older reporting code.** `phase1_fetch_all` and `benchmark_v2_stats` were written about an hour before ff1baa9 added `incomplete_parquet` and lengthened the skip reasons. The same two bases (`openml:41147`, `openml:41169`, unreadable Parquet) are skipped either way.
+- **Benchmark v1 needs its own code.** v2 changed the generator on purpose (D-022), so v1 is rebuilt at the commit that froze it, in a throwaway worktree. My first version deleted a folder that did not exist at that commit and crashed.
+- **v3-uci was first rebuilt from the wrong registry** (the OpenML one), and the v2 spot-check title had been edited by hand after the script wrote it. Both are now handled and reported, not hidden.
+- **The identical test rerun did not save its predictions,** so the error analysis crashed in a fresh clone; the original checkout still had the file from the first run.
+- **Bugs found while hardening:** `datasetdna serve` needed a dev-only library (`rapidfuzz`) through an evaluation import; a bundle with a wrong hash crashed the server; urllib would also open `file://` URLs.
+- **Docker in this container** needed the proxy's CA certificate and could not pull from ghcr.io; the image was built and checked here and on CI.
+- **pillow CVE-2026-137940** has no fixed release. Accepted: dev-only, not in the server or the image, `ImageMath` unused (D-077).
+- **The golden false friend C still fails locally** (Phase 4 entry above), so the local coverage run exits 1 (`results/phase11_coverage.json`, run `local`).
+- **My own slip during the rebuild:** I watched the wrong process id, thought the run had died and started a second copy. I stopped it within a minute, before it wrote anything.

@@ -405,3 +405,12 @@ The owner approved the Phase 6 plan and chose:
 - **URLs:** only http and https are opened (urllib would also open `file://`).
 - **Audits in CI:** pip-audit and npm audit on every push. CVE-2026-137940 (pillow, dev-only, `ImageMath` unused, no fix released) is accepted, with the reason in `eval/phase11_security_audit.py` and `docs/SECURITY.md`.
 - **Coverage floor:** CI fails on Linux below 80%: the total measured without data caches (`results/phase11_coverage.json`, run `no_caches`), rounded down to a whole percent. On Windows and macOS the suite runs without the floor.
+
+### D-078: What the fresh-clone comparison excuses, and how each is proved (assistant, under D-076)
+Each is reported in `results/phase11_reproduce.json` under its own status, never as plain `identical`. The owner may object at the Phase 11 review.
+- **`identical_apart_from_code_sha`** (Phase 4 validation and golden, Phase 6 cross-hub): the rebuilt bundle with the committed commit stamp swapped back must hash to the committed sha256, and the stamp must occur exactly once. Only the bundle-hash fields may differ.
+- **`identical_on_committed_inputs`** (the three Phase 3 results): rerun on a copy of the corpus without `openml:42705`; the full-rebuild differences are listed beside it.
+- **`identical_apart_from_later_reporting`** (`phase1_fetch_all`, `benchmark_v2_stats`): only the field ff1baa9 added, and skip reasons whose committed text is the exact start of the rebuilt one.
+- **`identical_apart_from_known_edits`** (`phase1_spot_check_v2.md`): the one hand-edited title line.
+- **`identical_by_rerun_check`** (`phase5_test.json`): only if the run's log shows `phase5_test_run --rerun-identical` passed. The file is never rewritten (D-049).
+- Placeholder files such as `results/.gitkeep` are not results. Logged commands are stored with paths relative to the clone.
