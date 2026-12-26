@@ -1,0 +1,224 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-26T02:03:41+00:00",
+    "git_dirty": false,
+    "git_sha": "c1be42b6ecea957a655329d9b0b822530e34a5a1",
+    "seed": 20260101
+  },
+  "result": {
+    "checks": {
+      "crawl_index": {
+        "checks": {
+          "cell_values": true,
+          "ledger_reasons": true,
+          "raw_files": true,
+          "sketch_metadata": true
+        },
+        "pass": true,
+        "tables_indexed": 96
+      },
+      "large_files": {
+        "largest_bytes": 1330572,
+        "limit_bytes": 5000000,
+        "over": {},
+        "pass": true
+      },
+      "privacy_tests": {
+        "modules": [
+          "tests/api/test_privacy.py",
+          "tests/unit/test_privacy_audit.py"
+        ],
+        "pass": true,
+        "passed": 15,
+        "summary": "15 passed in 2.34s"
+      },
+      "python_dependencies": {
+        "accepted": {
+          "CVE-2026-137940": "pillow ImageMath integer overflow. pillow is dev-only (via matplotlib, for figures); it is not in the server install or the Docker image, and ImageMath is never used. No fixed release on 2026-12-25."
+        },
+        "packages": 106,
+        "pass": true,
+        "vulnerable": {}
+      },
+      "secrets": {
+        "commits_scanned": 252,
+        "hits_by_pattern": {},
+        "lines_scanned": 86288,
+        "pass": true
+      },
+      "tracked_data": {
+        "allowed_fixtures": 0,
+        "data_files": [],
+        "pass": true
+      },
+      "web_dependencies": {
+        "packages": 258,
+        "pass": true,
+        "vulnerabilities": {
+          "critical": 0,
+          "high": 0,
+          "info": 0,
+          "low": 0,
+          "moderate": 0,
+          "total": 0
+        }
+      }
+    },
+    "code": {
+      "by_rule": {
+        "S101": 6,
+        "S301": 1,
+        "S310": 4,
+        "S311": 1,
+        "S603": 7,
+        "S607": 4
+      },
+      "findings": 23,
+      "in_assistant_files": [
+        {
+          "file": "benchmark/generate.py",
+          "line": 252,
+          "owner": false,
+          "rule": "S101"
+        },
+        {
+          "file": "benchmark/openml_source.py",
+          "line": 54,
+          "owner": false,
+          "rule": "S310"
+        },
+        {
+          "file": "benchmark/openml_source.py",
+          "line": 87,
+          "owner": false,
+          "rule": "S310"
+        },
+        {
+          "file": "datasetdna/cli.py",
+          "line": 203,
+          "owner": false,
+          "rule": "S310"
+        },
+        {
+          "file": "datasetdna/cli.py",
+          "line": 209,
+          "owner": false,
+          "rule": "S310"
+        },
+        {
+          "file": "datasetdna/crawl/crawler.py",
+          "line": 313,
+          "owner": false,
+          "rule": "S101"
+        },
+        {
+          "file": "datasetdna/crawl/crawler.py",
+          "line": 330,
+          "owner": false,
+          "rule": "S101"
+        },
+        {
+          "file": "datasetdna/results.py",
+          "line": 21,
+          "owner": false,
+          "rule": "S607"
+        },
+        {
+          "file": "datasetdna/results.py",
+          "line": 26,
+          "owner": false,
+          "rule": "S607"
+        },
+        {
+          "file": "eval/phase11_security_audit.py",
+          "line": 66,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/phase5_errors.py",
+          "line": 161,
+          "owner": false,
+          "rule": "S101"
+        },
+        {
+          "file": "eval/privacy_recheck.py",
+          "line": 45,
+          "owner": false,
+          "rule": "S311"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 218,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 275,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 440,
+          "owner": false,
+          "rule": "S101"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 443,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 460,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 461,
+          "owner": false,
+          "rule": "S607"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 466,
+          "owner": false,
+          "rule": "S603"
+        },
+        {
+          "file": "eval/reproduce_all.py",
+          "line": 467,
+          "owner": false,
+          "rule": "S607"
+        },
+        {
+          "file": "eval/reproduce_eval.py",
+          "line": 147,
+          "owner": false,
+          "rule": "S603"
+        }
+      ],
+      "in_owner_files": [
+        {
+          "file": "datasetdna/fingerprint/table_sketch.py",
+          "line": 183,
+          "owner": true,
+          "rule": "S101"
+        },
+        {
+          "file": "datasetdna/models/train.py",
+          "line": 352,
+          "owner": true,
+          "rule": "S301"
+        }
+      ],
+      "rules": "ruff S (bandit)"
+    },
+    "pass": true,
+    "tracked_files": 398
+  }
+}
