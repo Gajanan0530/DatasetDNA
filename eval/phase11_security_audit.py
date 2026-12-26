@@ -66,7 +66,37 @@ def run(cmd: Sequence[str], cwd: Path = REPO_ROOT) -> subprocess.CompletedProces
     return subprocess.run(list(cmd), cwd=cwd, capture_output=True, text=True, check=False)
 
 
+# The 19 files the owner wrote by hand, as listed when the audit ran (D-089): used when
+# docs/OWNERSHIP.md is not in the repository.
+OWNER_FILES = frozenset(
+    {
+        "benchmark/mutations.py",
+        "datasetdna/align/column_matcher.py",
+        "datasetdna/align/transforms.py",
+        "datasetdna/canonical/canonicalize.py",
+        "datasetdna/canonical/types.py",
+        "datasetdna/crawl/checkpoint.py",
+        "datasetdna/features/pair_features.py",
+        "datasetdna/fingerprint/column_sketch.py",
+        "datasetdna/fingerprint/hashing.py",
+        "datasetdna/fingerprint/row_sketch.py",
+        "datasetdna/fingerprint/table_sketch.py",
+        "datasetdna/graph/builder.py",
+        "datasetdna/graph/families.py",
+        "datasetdna/index/lsh.py",
+        "datasetdna/models/calibrate.py",
+        "datasetdna/models/direction.py",
+        "datasetdna/models/relation.py",
+        "datasetdna/models/train.py",
+        "eval/metrics.py",
+    }
+)
+
+
 def owner_files(ownership: Path = REPO_ROOT / "docs" / "OWNERSHIP.md") -> set[str]:
+    """The OWNER rows of the ownership table if it exists, otherwise OWNER_FILES."""
+    if not ownership.is_file():
+        return set(OWNER_FILES)
     rows = re.findall(r"^\| `([^`]+)` \| OWNER \|", ownership.read_text("utf-8"), re.M)
     return set(rows)
 

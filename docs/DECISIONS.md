@@ -461,3 +461,7 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 
 ### D-088: AI_USAGE.md is written by hand (owner, 2026-12-26)
 - At the owner's request, the generator `eval/ai_usage.py`, its test and the `make ai-usage` target are removed. The owner writes `AI_USAGE.md` by hand. It must still state the real split (`CLAUDE.md`); `docs/OWNERSHIP.md` and git history remain the record it can be checked against. This replaces the generated part of D-081 and D-083.
+
+### D-089: Working files removed from the repository (owner, 2026-12-26)
+- At the owner's request, `AI_USAGE.md`, `CLAUDE.md`, `.claude/settings.json`, `docs/MASTER_PROMPT.md` and `docs/OWNERSHIP.md` are removed from the repository; the owner is writing replacements. Earlier versions stay in git history.
+- So nothing breaks: the security audit keeps its own copy of the 19 owner files (`OWNER_FILES` in `eval/phase11_security_audit.py`) and uses `docs/OWNERSHIP.md` only when it exists; `tests/unit/test_ownership_guardrails.py`, which only checked that OWNERSHIP and `.claude/settings.json` agree, is removed. Links to these files in other docs stay broken until the replacements land.

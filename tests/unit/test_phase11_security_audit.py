@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+from pathlib import Path
+
 from eval import phase11_security_audit as sa
 
 FAKE = {
@@ -36,8 +38,14 @@ def test_data_files_are_refused_unless_fixtures() -> None:
     assert out["allowed_fixtures"] == 1 and out["pass"] is False
 
 
-def test_owner_files_come_from_the_ownership_table() -> None:
-    owners = sa.owner_files()
+def test_owner_files_without_an_ownership_table(tmp_path: Path) -> None:
+    owners = sa.owner_files(tmp_path / "missing.md")
     assert "datasetdna/models/train.py" in owners
     assert "eval/phase11_security_audit.py" not in owners
     assert len(owners) == 19
+
+
+def test_owner_files_read_an_ownership_table_when_there_is_one(tmp_path: Path) -> None:
+    table = tmp_path / "OWNERSHIP.md"
+    table.write_text("| `a/b.py` | OWNER | x |\n| `c.py` | ASSISTANT | y |\n", encoding="utf-8")
+    assert sa.owner_files(table) == {"a/b.py"}
