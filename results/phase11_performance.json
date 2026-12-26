@@ -1,0 +1,285 @@
+{
+  "provenance": {
+    "created_utc": "2026-12-26T02:02:50+00:00",
+    "git_dirty": false,
+    "git_sha": "db1cabbc16be43d22aae810634e43fdccb3f670b",
+    "seed": 20260101
+  },
+  "result": {
+    "fingerprint": {
+      "cols": 10,
+      "rows": 100000,
+      "rows_per_second": 10006,
+      "seconds_best_of_3": 9.993
+    },
+    "indexes": {
+      "phase8_crawl": {
+        "edges_in_graph": 214,
+        "endpoints": {
+          "GET /api/datasets/{id}": {
+            "n": 50,
+            "p50_ms": 0.18,
+            "p95_ms": 0.29,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets/{id}/relatives": {
+            "n": 50,
+            "p50_ms": 0.18,
+            "p95_ms": 0.24,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets?q=": {
+            "n": 50,
+            "p50_ms": 0.22,
+            "p95_ms": 0.35,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/edges/{a}/{b}": {
+            "n": 50,
+            "p50_ms": 0.19,
+            "p95_ms": 2.82,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/graph": {
+            "n": 50,
+            "p50_ms": 0.41,
+            "p95_ms": 0.5,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/health": {
+            "n": 50,
+            "p50_ms": 0.14,
+            "p95_ms": 0.19,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/stats": {
+            "n": 50,
+            "p50_ms": 0.17,
+            "p95_ms": 0.22,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (file)": {
+            "n": 10,
+            "p50_ms": 93.29,
+            "p95_ms": 109.25,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (sketch)": {
+            "n": 10,
+            "p50_ms": 8.37,
+            "p95_ms": 84.71,
+            "statuses": [
+              200
+            ]
+          }
+        },
+        "lookup_calls": 50,
+        "tables": 96
+      },
+      "synthetic_1000": {
+        "build": {
+          "build_seconds": {
+            "score": 24.3,
+            "sketch": 75.6
+          },
+          "candidate_pairs": 8694,
+          "edges": 8694,
+          "scored_with": "frozen bundle",
+          "tables": 1000
+        },
+        "edges_in_graph": 8694,
+        "endpoints": {
+          "GET /api/datasets/{id}": {
+            "n": 50,
+            "p50_ms": 0.23,
+            "p95_ms": 0.28,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets/{id}/relatives": {
+            "n": 50,
+            "p50_ms": 1.52,
+            "p95_ms": 1.96,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets?q=": {
+            "n": 50,
+            "p50_ms": 0.54,
+            "p95_ms": 0.72,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/edges/{a}/{b}": {
+            "n": 50,
+            "p50_ms": 1.0,
+            "p95_ms": 1.36,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/graph": {
+            "n": 50,
+            "p50_ms": 14.9,
+            "p95_ms": 187.67,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/health": {
+            "n": 50,
+            "p50_ms": 0.15,
+            "p95_ms": 0.19,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/stats": {
+            "n": 50,
+            "p50_ms": 0.87,
+            "p95_ms": 0.93,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (file)": {
+            "n": 10,
+            "p50_ms": 109.48,
+            "p95_ms": 112.58,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (sketch)": {
+            "n": 10,
+            "p50_ms": 24.47,
+            "p95_ms": 24.98,
+            "statuses": [
+              200
+            ]
+          }
+        },
+        "lookup_calls": 50,
+        "tables": 1000
+      },
+      "synthetic_10000": {
+        "build": {
+          "build_seconds": {
+            "score": 252.7,
+            "sketch": 730.9
+          },
+          "candidate_pairs": 92307,
+          "edges": 92307,
+          "scored_with": "frozen bundle",
+          "tables": 10000
+        },
+        "edges_in_graph": 92307,
+        "endpoints": {
+          "GET /api/datasets/{id}": {
+            "n": 50,
+            "p50_ms": 0.86,
+            "p95_ms": 0.91,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets/{id}/relatives": {
+            "n": 50,
+            "p50_ms": 16.18,
+            "p95_ms": 17.17,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/datasets?q=": {
+            "n": 50,
+            "p50_ms": 9.91,
+            "p95_ms": 11.45,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/edges/{a}/{b}": {
+            "n": 50,
+            "p50_ms": 8.76,
+            "p95_ms": 9.43,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/graph": {
+            "n": 50,
+            "p50_ms": 139.46,
+            "p95_ms": 1066.32,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/health": {
+            "n": 50,
+            "p50_ms": 0.15,
+            "p95_ms": 0.23,
+            "statuses": [
+              200
+            ]
+          },
+          "GET /api/stats": {
+            "n": 50,
+            "p50_ms": 13.5,
+            "p95_ms": 14.18,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (file)": {
+            "n": 10,
+            "p50_ms": 119.71,
+            "p95_ms": 121.97,
+            "statuses": [
+              200
+            ]
+          },
+          "POST /api/lookup (sketch)": {
+            "n": 10,
+            "p50_ms": 36.28,
+            "p95_ms": 36.74,
+            "statuses": [
+              200
+            ]
+          }
+        },
+        "lookup_calls": 50,
+        "tables": 10000
+      }
+    },
+    "machine": {
+      "cpus": 4,
+      "machine": "x86_64",
+      "memory_bytes": 16868503552,
+      "platform": "Linux-6.18.44-fc-v5705-x86_64-with-glibc2.39",
+      "python": "3.12.13"
+    },
+    "method": "Flask test client in process; p50/p95 over seeded calls after warm-up",
+    "model": "frozen bundle",
+    "seed": 20261225
+  }
+}
