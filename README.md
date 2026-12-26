@@ -124,6 +124,10 @@ All logged in `docs/NEGATIVE_RESULTS.md`:
 
 The project owner wrote the 19 owner modules by hand: canonicalization, fingerprints, LSH, alignment, features, models, metrics, graph and checkpointing. Claude Code wrote everything else: tooling, tests, the evaluation harness, the API, the UI and the docs. See `docs/OWNERSHIP.md`, `AI_USAGE.md` and the claims ledger `docs/CLAIMS.md`.
 
+## License
+
+The code is under the MIT License (`LICENSE`). It does not cover the datasets: each base table keeps its own licence, listed in the benchmark registries and in the release package's `LICENSES.md` (D-082, D-085).
+
 ## More
 
 - Spec: `docs/SPEC.md` (full: `docs/MASTER_PROMPT.md`). Progress: `docs/PROGRESS.md`. Decisions: `docs/DECISIONS.md`.

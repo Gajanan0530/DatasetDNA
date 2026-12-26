@@ -443,3 +443,7 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 ### D-084: Phase 12 approved; v1.0 (owner, 2026-12-26)
 - The owner approved Phase 12 (write-up and release) on 2026-12-26: `make trace` reports no untraced number, and CI is green on all jobs. `main` is created from the final Phase 12 commit. The session could not push the `v1.0` tag (the connection was cut on every try while branch pushes worked), so the owner creates and pushes it.
 - Still open, the owner's to do: review `docs/CLAIMS.md` row by row (it stays marked as a draft until then), rewrite `docs/WRITEUP.md` in their own words, choose a code licence (no LICENSE file yet), make `main` the default branch and publish the GitHub release with the package attached.
+
+### D-085: Code licence, MIT (owner's choice delegated, 2026-12-26)
+- The owner asked for the licence that suits the project best. MIT: the shortest common permissive licence, widely understood by employers and reviewers, compatible with the project's dependencies (BSD, MIT, Apache-2.0), and the code holds no patentable invention that would call for Apache-2.0's patent grant. Copyright holder: the owner.
+- It covers the code only. Base tables and their sketches keep their source licences (D-018, D-082). The `v1.0` tag predates the file; the licence applies from this commit on `main`.

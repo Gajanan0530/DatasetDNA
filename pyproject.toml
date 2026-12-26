@@ -3,6 +3,7 @@ name = "datasetdna"
 version = "0.0.1"
 description = "Reconstructs the lineage of public tabular datasets from their contents."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "flask>=3",
