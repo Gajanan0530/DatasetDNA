@@ -518,3 +518,4 @@ Newest entry first. Each phase entry follows the phase report template in `docs/
 - `eval/export_demo.py` (`make demo-data`): 496 files, 269,203 bytes, from the 96-table crawl index. Tests: `tests/unit/test_export_demo.py`.
 - Static mode in the UI (`VITE_DEMO=1`, `make demo-build`): `StaticApi` in `web/src/api.ts`, a banner, hash routing, upload and feedback off. Tests: `web/src/staticApi.test.ts`, `web/e2e-demo/demo.spec.ts` (Playwright with axe).
 - Deploy: `.github/workflows/pages.yml`. The owner turns on Pages (Source: GitHub Actions) and adds the link to the repo's About box.
+- 2026-12-26: the owner's rewritten `docs/WRITEUP.md` committed; `docs/CLAIMS.md` removed (D-087). `make trace`: 0 untraced numbers.

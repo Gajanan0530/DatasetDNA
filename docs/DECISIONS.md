@@ -454,3 +454,7 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 - **The files:** the real Flask app answers every GET endpoint over the crawl index through its test client, so each file is the API's own output. Each is validated against its response schema (unknown keys fail), tables whose licence the release leaves out are refused (D-082), and the total is capped at 2 MB. They hold hub metadata, column names, aggregate statistics and verdicts, never sketches or cell values. They are committed in `web/demo-public/demo-data/` because CI has no crawl index; this is API output like `results/`, not raw data. A normal build ships none of them.
 - **Routing:** Pages has no fallback for app routes, so the demo uses hash links (`/#/dataset/openml:49`). The normal build is unchanged.
 - **Refreshing:** after a new crawl, run `make demo-data`, check and commit.
+
+### D-087: The owner's write-up; no claims ledger in the repository (owner, 2026-12-26)
+- `docs/WRITEUP.md` is now the owner's own text, committed with the owner as author. Claude Code only converted it to Markdown: headings, bullet lists, the two tables, links on the result paths, and code marks around the direction formula. One sentence changed, at the owner's review: "It was reimplemented straight from the paper", because the SimClone baseline code is by Claude Code (`AI_USAGE.md`).
+- `docs/CLAIMS.md` is removed at the owner's decision. The number check (`make trace`) now covers `README.md` and `docs/WRITEUP.md`, and also accepts written dates such as "26 Dec 2026".

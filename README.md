@@ -124,7 +124,7 @@ All logged in `docs/NEGATIVE_RESULTS.md`:
 
 ## Who wrote what
 
-The project owner wrote the 19 owner modules by hand: canonicalization, fingerprints, LSH, alignment, features, models, metrics, graph and checkpointing. Claude Code wrote everything else: tooling, tests, the evaluation harness, the API, the UI and the docs. See `docs/OWNERSHIP.md`, `AI_USAGE.md` and the claims ledger `docs/CLAIMS.md`.
+The project owner wrote the 19 owner modules by hand: canonicalization, fingerprints, LSH, alignment, features, models, metrics, graph and checkpointing. Claude Code wrote everything else: tooling, tests, the evaluation harness, the API, the UI and the docs. See `docs/OWNERSHIP.md` and `AI_USAGE.md`.
 
 ## License
 

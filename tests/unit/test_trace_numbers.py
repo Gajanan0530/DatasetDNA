@@ -71,7 +71,7 @@ def test_fenced_code_is_skipped(repo: Path) -> None:
 
 
 def test_the_release_docs_trace() -> None:
-    """The exit gate: README, WRITEUP and CLAIMS hold no untraced number."""
+    """The exit gate: README and WRITEUP hold no untraced number."""
     out = [u for d in tn.DOCS for u in tn.untraced(tn.REPO_ROOT / d, tn.REPO_ROOT)]
     assert out == [], "\n".join(str(u) for u in out)
 
@@ -88,3 +88,7 @@ def test_a_row_index_is_not_a_measurement(repo: Path) -> None:
 
 def test_numbered_headings_and_section_references_are_labels(repo: Path) -> None:
     assert check(repo, "## 5.1 Results\n\nAs Section 5.3 shows.\n") == []
+
+
+def test_written_dates_are_labels(repo: Path) -> None:
+    assert check(repo, "26 Dec 2026 · a byline\n\nOn 3 March 2025 it ran.\n") == []

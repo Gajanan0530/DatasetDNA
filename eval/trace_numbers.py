@@ -24,7 +24,7 @@ from pathlib import Path
 from typing import Any
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-DOCS = ("README.md", "docs/WRITEUP.md", "docs/CLAIMS.md")
+DOCS = ("README.md", "docs/WRITEUP.md")  # docs/CLAIMS.md removed by the owner (D-087)
 
 LINK = re.compile(r"results/[\w./-]+\.(?:json|md)")
 NUMBER = re.compile(r"(?<![\w.@/-])-?\d[\d,]*(?:\.\d+)?%?(?![\w@/])")
@@ -42,6 +42,7 @@ EXEMPT = [
     re.compile(p)
     for p in (
         r"\b\d{4}-\d{2}-\d{2}\b",  # dates
+        r"\b\d{1,2} (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{4}\b",  # 26 Dec
         r"\bD-\d+\b",  # decision IDs
         r"\b[Pp]hases? \d+(?:\s*(?:to|-|\u2013|and)\s*\d+)?\b",
         r"\b\d+ phases\b",
