@@ -1,4 +1,4 @@
-.PHONY: install test test-cov test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots trace ai-usage release demo-data demo-build
+.PHONY: install test test-cov test-owner lint format-check eval eval-write reproduce demo clean-data golden web web-test e2e screenshots trace release demo-data demo-build
 
 install:
 	uv sync
@@ -66,10 +66,6 @@ clean-data:
 # Phase 12 (D-081): every measured number in the release docs traces to results/.
 trace:
 	uv run python -m eval.trace_numbers
-
-# Regenerates AI_USAGE.md from docs/OWNERSHIP.md and git history.
-ai-usage:
-	uv run python -m eval.ai_usage
 
 # Builds the benchmark release package (hashes and sketches only) from the local caches.
 release:

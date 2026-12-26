@@ -458,3 +458,6 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 ### D-087: The owner's write-up; no claims ledger in the repository (owner, 2026-12-26)
 - `docs/WRITEUP.md` is now the owner's own text, committed with the owner as author. Claude Code only converted it to Markdown: headings, bullet lists, the two tables, links on the result paths, and code marks around the direction formula. One sentence changed, at the owner's review: "It was reimplemented straight from the paper", because the SimClone baseline code is by Claude Code (`AI_USAGE.md`).
 - `docs/CLAIMS.md` is removed at the owner's decision. The number check (`make trace`) now covers `README.md` and `docs/WRITEUP.md`, and also accepts written dates such as "26 Dec 2026".
+
+### D-088: AI_USAGE.md is written by hand (owner, 2026-12-26)
+- At the owner's request, the generator `eval/ai_usage.py`, its test and the `make ai-usage` target are removed. The owner writes `AI_USAGE.md` by hand. It must still state the real split (`CLAUDE.md`); `docs/OWNERSHIP.md` and git history remain the record it can be checked against. This replaces the generated part of D-081 and D-083.
