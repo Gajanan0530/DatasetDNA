@@ -418,3 +418,6 @@ Each is reported in `results/phase11_reproduce.json` under its own status, never
 ### D-079: Phase 11 approved (owner, 2026-12-26)
 - The owner approved Phase 11 (hardening) on 2026-12-26: the fresh clone reproduces every rebuildable result (`results/phase11_reproduce.json`, D-078), and CI is green on Ubuntu, Windows and macOS.
 - Open: whether to update the committed Phase 3 numbers to the full corpus with `openml:42705` (which would also update D-038 and the docs that quote them). Until the owner decides, the committed numbers stay as they are. Also open: the two ruff findings in owner files (`table_sketch.py:183`, `train.py:352`), the owner's call.
+
+### D-080: The committed Phase 3 numbers stay unchanged (owner, 2026-12-26)
+- The owner decided to keep the committed Phase 3 results (recall, transform detection, diagnostics), computed without `openml:42705`. They match a rerun on those inputs (`identical_on_committed_inputs`, D-078); the full-rebuild differences stay listed in `results/phase11_reproduce.json` and NEGATIVE_RESULTS. D-038 and the docs are unchanged. Closes the first open item of D-079.
