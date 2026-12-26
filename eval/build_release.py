@@ -233,10 +233,11 @@ def main(argv: Sequence[str] | None = None) -> None:
     info = build(out_dir, cache)
     if not all(info["checks"].values()):
         raise SystemExit(f"release checks failed: {info['checks']}")
+    print(out_dir)
+    # The result first: a new file outside results/ would mark its provenance dirty.
+    print(write_result(RESULT_NAME, info))
     (REPO_ROOT / "release").mkdir(exist_ok=True)
     shutil.copy2(out_dir / "MANIFEST.sha256", REPO_ROOT / "release" / "MANIFEST.sha256")
-    print(out_dir)
-    print(write_result(RESULT_NAME, info))
 
 
 if __name__ == "__main__":
